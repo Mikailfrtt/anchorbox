@@ -1,0 +1,75 @@
+﻿ANCHORBOX v3.0 — NASIL KULLANILIR
+=================================
+İnternetsiz film, müzik, belge ve dosya paylaşım portalı: gemi, şantiye, kamp, okul… internetin
+olmadığı her yerde. (English: see README.md)
+
+1) İLK KURULUM (bir kez)
+   • "Guvenlik Duvari Izni (bir kez calistir).bat" → çift tıkla, "Evet" de.
+   • Masaüstündeki "Anchorbox" kısayoluna (ya da Anchorbox.exe'ye) çift tıkla.
+     Portal adres çubuğu olmayan ayrı bir uygulama penceresinde açılır. Siyah pencere yoktur.
+   • Portal saatin yanındaki ÇAPA simgesinde yaşar (görünmüyorsa ^ okuna tıkla):
+       - Simgeye tıkla       → portal penceresi açılır / öne gelir
+       - Sağ tık → "Portalı kapat" → portal tamamen kapanır (telefonların bağlantısı kesilir)
+     Portal penceresini X ile kapatmak portalı KAPATMAZ; telefonlar bağlı kalmaya devam eder.
+   • Portal zaten açıksa tekrar tıklamak ikinci bir portal açmaz, sadece pencereyi açar.
+   • Bir sorun olursa ayrıntılar _veri\portal.log dosyasında yazar.
+   • Ayarlar → Laptop: "Windows açılınca portalı başlat" ve "Kapak kapanınca uyumasın
+     (fişe takılıyken)" düğmeleri. İkisini de açarsan laptop açık durduğu sürece portal hep çalışır.
+   • Ayarlar → Yedekleme: USB bellek tak, sürücüsüne bas. Ayarlar, pano, kaldığın yer kayıtları ve
+     Android uygulamasının imza anahtarı yedeklenir (filmler gibi içerik değil). Ayda bir yap.
+   • Ana sayfada QR kod ve telefon adresi görünür.
+
+2) İÇERİK (klasörler ilk açılışta oluşur; Windows dili Türkçe değilse İngilizce adlarla)
+   • Filmler     (Movies)    →  Film Adı (2019).mp4   (+ aynı adla .srt altyazı, .jpg afiş)
+   • Diziler     (Series)    →  Dizi Adı\Season 01\Dizi Adı S01E01.mp4   (+ Dizi Adı\poster.jpg)
+   • Müzik       (Music)     →  her albüm bir klasör (kapak: cover.jpg)
+   • Fotoğraflar (Photos)    →  her albüm bir klasör
+   • Kitaplar (Books), Belgeler (Documents), Araçlar (Tools: kendi HTML araçların)
+   • SSD/harici disk: Ayarlar → "Klasör ekle" ile bir bölüme bağla.
+   Dosya ekleyince portalda sağ üstteki yenile düğmesine bas.
+
+3) HAZIRLIK (laptopta, internet varken)
+   • Dönüştür sekmesi → "Filmleri tara" → "Hepsini dönüştür".
+     Telefonda oynamayan MKV/x265/AC3 filmleri MP4'e çevirir, gömülü altyazıyı .srt yapar,
+     Türkçe sesi öne alır. Orijinaller _Orijinaller klasörüne taşınır; kontrol edince silebilirsin.
+   • "Eksik afişleri oluştur" → afişsiz filmlere filmden bir kare koyar.
+   • Ayarlar → Portal şifresi ve Belgeler/Araçlar şifresi koy (ortak Wi-Fi'da önerilir).
+
+4) TELEFONDA
+   • Aynı Wi-Fi ya da hotspot → QR'ı okut → (şifre) → Menü → "Ana ekrana ekle".
+   • Sabit adres: http://anchorbox.local:8080 — laptopun IP'si değişse de çalışır
+     (eski adres gemiportali.local da çalışır). iPhone'da kesin, Android'de sürüme bağlı.
+   • Her telefon kaldığı yeri kendisi hatırlar; Menü → "Kaldığın yeri eşitle" ile cihazlar arası.
+     Oynamayan dosyada "VLC'de aç" (Android/iPhone).
+   • Pano: duyuru ve mesajlar. Yükle: telefondan laptopa dosya/fotoğraf.
+   • AKTAR (Menü → Aktar): cihazdan cihaza fotoğraf, video, dosya ya da yazı gönder.
+       - Portalı açık olan her telefon/tablet/laptop listede görünür; uygulama gerekmez.
+       - Dosya seç → cihaza dokun → karşı taraf "Kabul et" der → "Kaydet" ile indirir.
+       - "Laptop"a gönderilenler laptopta "Gelen Dosyalar" (Incoming) klasörüne kaydedilir
+         (bu klasör portal kütüphanesinde görünmez, yalnızca laptopta durur).
+       - LocalSend uygulaması olan telefonlar laptopu "Anchorbox" adıyla görür;
+         oradan da gönderip alabilirsin. Laptopta LocalSend uygulaması açıksa bu uyum kapanır.
+       - Alıcının ekranı açık, portal sayfası açık olmalı. Aktarımlar laptopta 24 saat saklanır.
+       - Gelen dosya penceresinde "Bu cihazı engelle" var; "Başkalarına görün" kapatılırsa
+         telefon listelerde görünmez (yine de gönderebilir).
+   • ANDROID UYGULAMASI (isteğe bağlı): telefonda portalı aç → Menü → "Android uygulaması".
+       - İnen Anchorbox.apk'yı aç, "bilinmeyen kaynaklara izin ver" de, kur.
+       - Laptopu kendisi bulur. Ekran kilitliyken de gelen dosya bildirimi gelir; bildirimden
+         Kabul et dersen dosya telefona iner (foto/video Galeri'de, diğerleri İndirilenler'de).
+       - Galeride Paylaş → "Anchorbox" ile cihaz seçip gönderebilirsin.
+       - Filmin "İndir" düğmesi filmi telefona indirir; laptop yokken uygulamada "İndirdiklerim".
+       - iPhone için uygulama yok; iPhone'lar Safari'den kullanır (arka planda almak için LocalSend).
+       - Portalı güncelleyince uygulama "yeni sürüm var" der; İndir'e basıp güncelle.
+   • DİL / LANGUAGE: Menü → "Dil / Language". Telefonun dili Türkçe değilse portal kendiliğinden
+     İngilizce açılır. Android uygulaması da telefonun diline uyar.
+
+5) ARAÇLAR
+   • Araçlar klasörüne koyduğun HTML araçlar (hesaplayıcılar, kontrol listeleri, tablolar…)
+     yeni sekmede, internetsiz açılır. Belgeler/Araçlar şifresiyle korunabilir.
+
+İPUÇLARI
+   • Ortak Wi-Fi'da cihazlar birbirini görmezse telefonun hotspot'unu kullan.
+   • Portal açıkken laptop uyumaz; kapak için Ayarlar → Laptop düğmesini kullan.
+   • Aynı anda 3–5 kişi rahat izler.
+
+İnternet gerektirmez. ⚓

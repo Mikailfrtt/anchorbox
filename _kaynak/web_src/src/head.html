@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d18">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anchorbox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Anchorbox</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('gp_theme');if(t==='night'){document.documentElement.dataset.theme='night';}}catch(e){}</script>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div id="boot" class="boot" aria-hidden="true"><div class="boot-in"><div class="boot-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 12H3a9 9 0 0 0 18 0h-2M8 10h8"/></svg></div><div class="boot-name">Anchorbox</div><div class="boot-sub">Çevrimdışı · yalnızca bu ağda</div><div class="boot-bar"><i></i></div></div></div>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Ana menü"></aside>
+  <div class="col">
+    <div id="offline" class="offline" role="status" hidden></div>
+    <header class="top" id="top">
+      <button class="ibtn" id="backBtn" aria-label="Geri" hidden></button>
+      <a class="brand" id="brand" href="#/" aria-label="Ana sayfa"></a>
+      <h1 class="ttl" id="ttl"></h1>
+      <form class="search" id="searchbox" role="search" onsubmit="return false"><span id="searchIc"></span><input id="q" type="search" placeholder="Film, dizi, şarkı, belge ara…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Ara"><button type="button" class="ibtn sm" id="qClr" aria-label="Aramayı temizle" hidden></button></form>
+      <button class="ibtn" id="searchBtn" aria-label="Ara"></button>
+      <button class="ibtn dsk" id="qrBtn" aria-label="Telefonla bağlan"></button>
+      <button class="ibtn" id="refreshBtn" aria-label="Yenile"></button>
+    </header>
+    <div class="ptr" id="ptr" aria-hidden="true"></div>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="bnav" id="bnav" aria-label="Alt menü"></nav>
+  <div class="mini" id="mini" hidden>
+    <div class="mini-prog"><i id="miniBar"></i></div>
+    <button class="mini-main" id="miniOpen" aria-label="Çalan parçayı aç"><span class="mini-cover" id="miniCover"></span><span class="mini-meta"><b id="miniTitle"></b><span id="miniAlbum"></span></span></button>
+    <button class="ibtn" id="miniPlay" aria-label="Oynat / durdur"></button>
+    <button class="ibtn" id="miniNext" aria-label="Sonraki"></button>
+  </div>
+</div>
+<audio id="audio" preload="metadata" playsinline></audio>
+<div id="np" class="np" hidden role="dialog" aria-label="Şimdi çalıyor"></div>
+<div id="lb" class="lb" hidden role="dialog" aria-label="Fotoğraf görüntüleyici">
+  <div class="lb-stage" id="lbStage"><img id="lbImg" class="lb-img" alt="" draggable="false"></div>
+  <div class="lb-top"><button class="ibtn" id="lbClose" aria-label="Kapat"></button><span id="lbInfo" class="lb-info"></span><a class="ibtn" id="lbDl" aria-label="İndir" download></a></div>
+  <button class="lb-nav l" id="lbPrev" aria-label="Önceki"></button><button class="lb-nav r" id="lbNext" aria-label="Sonraki"></button>
+</div>
+<div id="sheet" class="sheet-wrap" hidden></div>
+<div id="dlg" class="dlg-wrap" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/static/qrcode.js"></script>
+<!--JS-->
+</body>
+</html>

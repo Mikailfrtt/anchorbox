@@ -1,0 +1,15 @@
+# Yalnızca kaynak kod, belgeler ve testler izlenir. Filmler, fotoğraflar, Yüklenenler, Gelen Dosyalar,
+# ayarlar.json, _veri ve exe'ler ASLA depoya girmez (her şey önce dışlanır, sonra izinliler eklenir).
+/*
+!/.gitignore
+!/_kaynak/
+!/NASIL KULLANILIR.txt
+!/Guvenlik Duvari Izni (bir kez calistir).bat
+!/Anchorbox.ico
+!/README.md
+!/LICENSE
+!/docs/
+/_kaynak/web_src/out/
+*.exe
+*.log
+/_kaynak/android/out/

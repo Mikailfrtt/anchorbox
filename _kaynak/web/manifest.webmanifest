@@ -1,0 +1,60 @@
+{
+  "id": "/",
+  "name": "Anchorbox",
+  "short_name": "Anchorbox",
+  "description": "İnternetsiz film, dizi, müzik, fotoğraf, belge ve dosya paylaşım portalı · Offline media & file sharing",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "categories": [
+    "entertainment",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Filmler",
+      "url": "/#/filmler"
+    },
+    {
+      "name": "Müzik",
+      "url": "/#/muzik"
+    },
+    {
+      "name": "Pano",
+      "url": "/#/pano"
+    },
+    {
+      "name": "Yükle",
+      "url": "/#/yukle"
+    }
+  ]
+}
