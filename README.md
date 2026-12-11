@@ -28,6 +28,20 @@ other. No installation on phones, no accounts, no cloud, no internet.
   gallery, downloads films for offline viewing.
 - **Clean, Apple-style interface** with **light, dark and night** (dim red, for night shifts) themes that follow the
   device setting; large touch targets, keyboard-friendly, undo for deletions.
+- **Wi-Fi radio** — talk to everyone on the network by channel: push-to-talk, tap-to-talk, or an **open line**
+  where several people talk at once like a phone call. Voice messages for someone asleep or on watch, and
+  spoken announcements to every channel from the laptop. Listen in any browser; talk from the laptop or the
+  Android app.
+- **Ship** — voyage board (from/to, distance to go, ETA, weather; live position, speed and course from an
+  NMEA feed over UDP/TCP), **ship time and clock-change announcements**, watch schedule with reminders
+  15 minutes before your watch, text announcements pushed to every phone, and a **slop chest** ledger with
+  monthly totals and CSV export.
+- **Fun** — movie night (synced playback), shared jukebox, quiz game, polls, countdowns, birthdays, photo
+  wall and small games (2048, Sudoku, Memory).
+- **For me** — EPUB reader, private journal, an outbox to send when you reach port, offline Wikipedia
+  (Kiwix), flashcards, shift and sleep log, cabin workouts, and **automatic photo backup** from Android
+  phones to the laptop.
+- **Lounge screen** for a TV: big clock, voyage, announcements, countdowns, photo slideshow and a QR code.
 - **Board** (announcements), **upload** from phones, **watch-progress sync**, "mark as watched", photo slideshow,
   **Turkish / English** UI (automatic by device language), **USB backup**.
 - Single Go binary using only the standard library; runs in the system tray; fixed address
@@ -97,7 +111,14 @@ internet gerekmez.
 - **Aktar:** cihazdan cihaza dosya ve yazı gönderme; LocalSend uyumlu.
 - **Android uygulaması:** kilitliyken bildirim, Paylaş menüsü, galeriye kaydetme.
 - Açık, koyu ve gece (vardiya için kırmızı tonlu) tema; cihaz ayarını izler. Silmede "Geri al".
-- Pano, telefondan yükleme, kaldığın yeri eşitleme, "izlendi" işareti, slayt gösterisi.
+- **Telsiz (Wi-Fi):** kanallarla bas-konuş, dokun-konuş ya da herkesin aynı anda konuştuğu **açık hat**;
+  uyuyana ya da nöbettekine sesli mesaj, laptoptan bütün kanallara sesli anons.
+- **Gemi:** seyir panosu (nereden-nereye, kalan mil, ETA, hava; NMEA ile canlı konum, hız, rota), **gemi saati
+  ve saat değişimi duyurusu**, nöbet çizelgesi ve nöbetten 15 dk önce hatırlatma, herkese anons, **kantin defteri**.
+- **Eğlence:** film gecesi, ortak müzik, bilgi yarışması, anket, geri sayım, doğum günleri, oyunlar.
+- **Kendim için:** kitap okuyucu, günlük, limana gönder kutusu, çevrimdışı Vikipedi, kelime kartları,
+  vardiya ve uyku, antrenman, Android'den laptopa **otomatik fotoğraf yedeği**.
+- **Salon ekranı** (TV için), pano, telefondan yükleme, kaldığın yeri eşitleme, "izlendi" işareti, slayt gösterisi.
 - Türkçe/İngilizce arayüz, USB'ye yedekleme.
 
 **Kullanım:**

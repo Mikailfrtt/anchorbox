@@ -15,7 +15,10 @@ function playQueue(q, i, album, cover, shuffle){
 }
 function loadTrack(){
   const t = curTrack(); if (!t) return;
-  audio.src = fileURL(t.path); audio.play().catch(() => {});
+  audio.src = fileURL(t.path);
+  const sp = store.get('gp_apos', {})[t.path];
+  if (sp && sp > 30) audio.addEventListener('loadedmetadata', function f(){ audio.removeEventListener('loadedmetadata', f); if (audio.duration > 900 && sp < audio.duration - 30){ audio.currentTime = sp; toast(`${fmtTime(sp)}'den devam ediliyor`, 2200, 'play'); } });
+  audio.play().catch(() => {});
   $('#mini').hidden = false; document.body.classList.add('hasmini');
   updateMini(); updateNP(); markPlaying(); setMedia(t);
 }
@@ -33,6 +36,7 @@ function stopPlayer(){
   audio.pause(); audio.removeAttribute('src'); audio.load(); AP.queue = []; AP.order = []; AP.pos = -1;
   $('#mini').hidden = true; document.body.classList.remove('hasmini'); closeNP(true); markPlaying();
   try{ if ('mediaSession' in navigator) navigator.mediaSession.metadata = null; }catch(e){}
+  appMedia(true);
 }
 function toggleShuffle(){
   AP.shuffle = !AP.shuffle; const cur = AP.order[AP.pos];
@@ -73,16 +77,28 @@ try{
     ms.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 10); });
   }
 }catch(e){}
-audio.addEventListener('play', () => { updateMini(); updateNP(); markPlaying(); });
-audio.addEventListener('pause', () => { updateMini(); updateNP(); markPlaying(); });
+audio.addEventListener('play', () => { updateMini(); updateNP(); markPlaying(); appMedia(); });
+audio.addEventListener('pause', () => { updateMini(); updateNP(); markPlaying(); appMedia(); });
+// Android uygulaması (1.1+): müzik çalarken arka planda kesilmez; bildirim ve kilit ekranından denetlenir
+function appMedia(stop){
+  try{ if (!window.GPApp || typeof GPApp.media !== 'function') return; const t = stop ? null : curTrack();
+    GPApp.media(!!t && !audio.paused, t ? trackName(t.title) : '', t ? (t.album || '') : ''); }catch(e){}
+}
+window.GPMedia = c => {
+  if (c === 'play') audio.play().catch(() => {}); else if (c === 'pause') audio.pause();
+  else if (c === 'next') stepTrack(1); else if (c === 'prev') stepTrack(-1); else if (c === 'stop') stopPlayer();
+};
 audio.addEventListener('ended', () => stepTrack(1, true));
 audio.addEventListener('error', () => { if (audio.getAttribute('src')){ toast('Bu parça çalınamadı, sıradakine geçiliyor', 2200, 'alert'); setTimeout(() => stepTrack(1, true), 600); } });
 audio.addEventListener('loadedmetadata', updateProgress);
 let pgT = 0;
 audio.addEventListener('timeupdate', () => { if (pgT) return; pgT = setTimeout(() => { pgT = 0; updateProgress(); }, 250); });
 function setRange(el, v, max){ el.max = max; el.value = v; el.style.setProperty('--p', (max ? 100 * v / max : 0) + '%'); }
+let aposT = 0;
 function updateProgress(){
   const d = audio.duration, c = audio.currentTime || 0;
+  // 15 dakikadan uzun parçalarda (sesli kitap, podcast) kaldığın yer saklanır
+  if (d > 900 && Date.now() - aposT > 5000){ aposT = Date.now(); const t = curTrack(); if (t){ const A = store.get('gp_apos', {}); if (c > d - 30) delete A[t.path]; else A[t.path] = Math.floor(c); const ks = Object.keys(A); if (ks.length > 200) delete A[ks[0]]; store.set('gp_apos', A); } }
   $('#miniBar').style.width = (d && isFinite(d) ? 100 * c / d : 0) + '%';
   const s = $('#npSeek'); if (s && !s._drag){ setRange(s, c, isFinite(d) ? d : 0); $('#npCur').textContent = fmtTime(c); $('#npDur').textContent = isFinite(d) ? fmtTime(d) : '0:00'; }
   try{ if ('mediaSession' in navigator && isFinite(d) && d > 0) navigator.mediaSession.setPositionState({duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(c, d)}); }catch(e){}

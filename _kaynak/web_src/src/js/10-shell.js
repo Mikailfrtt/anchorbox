@@ -6,8 +6,8 @@ function route(){
   return { head: dec(parts[0]||''), arg: parts.slice(1).map(dec).join('/') };
 }
 const TITLES = {'':'Anchorbox', filmler:'Filmler', diziler:'Diziler', dizi:'Dizi', izle:'Oynatıcı', muzik:'Müzik', album:'Albüm', fotograflar:'Fotoğraflar', foto:'Albüm',
-  kitaplar:'Kitaplar', belgeler:'Belgeler', araclar:'Araçlar', pano:'Pano', aktar:'Aktar', yukle:'Yükle', yuklenenler:'Yüklenenler', donustur:'Dönüştür', ayarlar:'Ayarlar'};
-const DETAIL = new Set(['dizi','izle','album','foto']);
+  kitaplar:'Kitaplar', belgeler:'Belgeler', araclar:'Araçlar', pano:'Pano', aktar:'Aktar', yukle:'Yükle', yuklenenler:'Yüklenenler', donustur:'Dönüştür', ayarlar:'Ayarlar', eglence:'Eğlence', kendim:'Kendim için', oku:'Kitap', salon:'Salon ekranı', telsiz:'Telsiz', gemi:'Gemi'};
+const DETAIL = new Set(['dizi','izle','album','foto','oku']);
 function setTitle(t){ $('#ttl').textContent = t; document.title = (t && t !== 'Anchorbox' ? t + ' · ' : '') + 'Anchorbox'; }
 function activeKey(head, arg){
   switch(head){
@@ -15,6 +15,7 @@ function activeKey(head, arg){
     case 'izle': return arg.startsWith('dizi/') ? 'diziler' : 'filmler';
     case 'album': return 'muzik';
     case 'foto': return 'fotograflar';
+    case 'oku': return 'kendim';
     default: return head;
   }
 }
@@ -26,6 +27,9 @@ function parentHash(head, arg){
   }
   if (head === 'album') return '#/muzik';
   if (head === 'foto') return '#/fotograflar';
+  if (head === 'eglence' && arg) return arg.startsWith('oyun/') ? '#/eglence/oyunlar' : '#/eglence';
+  if (head === 'kendim' && arg) return arg.startsWith('antrenman/') ? '#/kendim/antrenman' : '#/kendim';
+  if (head === 'oku') return '#/kendim/oku';
   return '#/';
 }
 function goBack(){ const {head, arg} = route(); if (S.hist.length > 1) history.back(); else location.hash = parentHash(head, arg); }
@@ -42,10 +46,14 @@ function navItems(){
     {k:'kitaplar', t:'Kitaplar', ic:'book', n:n(l => l.books.length)},
     {g:'Belgeler', k:'belgeler', t:'Belgeler', ic:'doc', n:locked ? null : n(l => l.docs.length), lock:locked},
     {k:'araclar', t:'Araçlar', ic:'gauge', n:locked ? null : n(l => l.tools.length), lock:locked},
+    {g:'Gemi', k:'gemi', t:'Gemi', ic:'anchor'},
     {g:'Paylaşım', k:'aktar', t:'Aktar', ic:'swap', n:AK.pend || null},
+    {k:'telsiz', t:'Telsiz', ic:'radio'},
     {k:'pano', t:'Pano', ic:'chat', on:!!info.board_on},
     {k:'yukle', t:'Yükle', ic:'upload', on:!!info.uploads_on},
     {k:'yuklenenler', t:'Yüklenenler', ic:'inbox', n:n(l => l.uploads.length)},
+    {g:'Eğlence', k:'eglence', t:'Eğlence', ic:'star'},
+    {k:'kendim', t:'Kendim için', ic:'user'},
     {g:'Laptop', k:'donustur', t:'Dönüştür', ic:'convert', on:isLocal},
     {k:'ayarlar', t:'Ayarlar', ic:'gear', on:isLocal}
   ].filter(i => i.on === undefined || i.on);
@@ -58,6 +66,7 @@ function drawSide(key){
     html += `<a class="ni ${key === i.k ? 'on' : ''}" href="#/${i.k}" ${key === i.k ? 'aria-current="page"' : ''}>${icon(i.ic)}<span>${i.t}</span>${i.lock ? icon('lock','lk') : (i.n != null ? `<span class="n">${i.n}</span>` : '')}</a>`;
   });
   html += `<div class="sb-foot"><button class="ni" id="sbQr">${icon('qr')}<span>Telefonla bağlan</span></button>
+    <a class="ni" href="#/salon">${icon('tv')}<span>Salon ekranı</span></a>
     <button class="ni" id="sbPrefs">${icon('gear')}<span>Tercihler</span><span class="n">${esc(themeLabel())}</span></button>
     <div class="sb-ver">Sürüm ${esc((S.info && S.info.version) || '')} · internet gerekmez</div></div>`;
   $('#side').innerHTML = html;
@@ -73,7 +82,7 @@ function drawBnav(key){
   $('#bnMore').onclick = openMenu;
 }
 function drawChrome(){
-  const {head, arg} = route(), key = activeKey(head, arg), detail = DETAIL.has(head);
+  const {head, arg} = route(), key = activeKey(head, arg), detail = DETAIL.has(head) || ((head === 'eglence' || head === 'kendim') && !!arg);
   drawSide(key); drawBnav(key);
   $('#backBtn').hidden = !detail;
   const home = head === '' && !S.q;
@@ -127,6 +136,12 @@ function render(){
     case 'aktar': return renderAktar();
     case 'yuklenenler': return renderFiles(S.lib.uploads, 'Yüklenenler', 'inbox', D('uploads'), 'Telefonlardan Yükle sekmesiyle gönderilen dosyalar.', isLocal);
     case 'yukle': return renderUpload();
+    case 'eglence': return renderEg(arg);
+    case 'salon': return renderSalon();
+    case 'telsiz': return renderTelsiz();
+    case 'gemi': return renderGemi(arg);
+    case 'kendim': return renderKendim(arg);
+    case 'oku': return renderReader(arg);
     case 'donustur': return isLocal ? renderConvert() : notFound();
     case 'ayarlar': return isLocal ? renderSettings() : notFound();
     default: return notFound();
@@ -262,7 +277,9 @@ function openMenu(){
   const w = openSheet(`<h3>Daha Fazla</h3>
     ${grp('Kütüphane', pick(['fotograflar', 'diziler', 'kitaplar'], 'var(--orange)'))}
     ${grp('Belgeler', pick(['belgeler', 'araclar'], 'var(--blue)'))}
-    ${grp('Paylaşım', pick(['pano', 'yukle', 'yuklenenler'], 'var(--green)'))}
+    ${grp('Gemi', pick(['gemi'], 'var(--tint)'))}
+    ${grp('Eğlence ve kendim', pick(['eglence'], '#E5484D') + pick(['kendim'], '#30A46C'))}
+    ${grp('Paylaşım', pick(['telsiz', 'pano', 'yukle', 'yuklenenler'], 'var(--green)'))}
     ${grp('Laptop', pick(['donustur', 'ayarlar'], 'var(--label-3)'))}
     <p class="gh">Bu cihaz</p><div class="group">
       <button class="cell ic-l" id="mlQr"><span class="ib" style="--c:var(--tint)">${icon('qr')}</span><span class="ct"><b>Başka telefonu bağla</b><small>QR kodu göster</small></span>${icon('chev', 'chev')}</button>
@@ -298,7 +315,7 @@ function openInstall(){
 // ---------- Çek-yenile (telefon) ----------
 (function(){
   const el = $('#ptr'); let y0 = null, x0 = 0, dy = 0, on = false;
-  const skip = () => ['izle','pano','yukle','donustur','ayarlar','aktar'].includes(route().head) || document.body.classList.contains('noscroll') || !$('#np').hidden || !$('#lb').hidden;
+  const skip = () => ['izle','pano','yukle','donustur','ayarlar','aktar','eglence','kendim','oku','salon','telsiz','gemi'].includes(route().head) || document.body.classList.contains('noscroll') || !$('#np').hidden || !$('#lb').hidden;
   const reset = () => { on = false; y0 = null; el.classList.remove('pull', 'spin'); el.style.height = '0px'; el.innerHTML = ''; };
   window.addEventListener('touchstart', e => {
     if (e.touches.length !== 1 || window.scrollY > 0 || skip() || e.target.closest('.row, .chip-row, input, textarea')){ y0 = null; return; }

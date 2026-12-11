@@ -100,6 +100,7 @@ function renderHome(){
   const tip = (!standalone() && (isIOS || isAndroid) && !store.get('gp_tip', false))
     ? `<div class="tip" id="tipCard"><span class="ib">${icon('share')}</span><div><b>Uygulama gibi kullan</b><p>Menü → <b>Ana ekrana ekle</b> ile portal tam ekran açılır.</p><button class="btn sm ghost" id="tipGo" style="margin-top:8px">Nasıl yapılır?</button></div><button class="ibtn sm x" id="tipX" aria-label="Kapat">${icon('x')}</button></div>` : '';
   view.innerHTML = `${missing}<div class="greet"><h1>${greeting()}</h1><p>${total ? `${L.films.length} film, ${eps} bölüm, ${tracks} şarkı ve ${photos} fotoğraf hazır` : 'Portal çalışıyor'}</p></div>
+    <div id="homeGemi"></div><div id="homeEg"></div>
     <div class="home-top">${lead}${isLocal ? connectCard() : ''}</div>
     <div class="sh"><h2>Kütüphane</h2></div>
     <div class="tiles">${tiles.map(([k, ic, n, l]) => `<a class="tile" href="#/${k}"><span class="ib">${icon(ic)}</span><div><b>${n}</b><span>${l}</span></div></a>`).join('')}</div>
@@ -114,6 +115,8 @@ function renderHome(){
       <p class="lead" style="margin:6px 0 10px">Laptoptaki portal klasörünün içinde şu klasörler var. Dosyaları içine at, sonra yenile düğmesine bas:</p>
       <p class="lead">🎬 <code>${D('films')}</code> → <code>Film Adı (2019).mp4</code><br>📺 <code>${D('series')}</code> → <code>Dizi Adı/Season 01/Dizi Adı S01E01.mp4</code><br>🎵 <code>${D('music')}</code> → albüm başına bir klasör<br>📷 <code>${D('photos')}</code> → albüm başına bir klasör<br>📚 <code>${D('books')}</code>, 📄 <code>${D('docs')}</code>, ⚙️ <code>${D('tools')}</code> (HTML araçların)</p>
       <p class="lead" style="margin:0">Başka bir diskteki (SSD) klasörleri <a href="#/ayarlar" style="color:var(--gold2)">Ayarlar</a>'dan ekleyebilirsin.</p></div>` : ''}`;
+  egLoad().then(() => { const el = $('#homeEg'); if (el) el.innerHTML = egLive(); });
+  gmLoad().then(() => { const el = $('#homeGemi'); if (el) el.innerHTML = gmHome(); });
   const tg = $('#tipGo'); if (tg) tg.onclick = openInstall;
   const tx = $('#tipX'); if (tx) tx.onclick = () => { store.set('gp_tip', true); $('#tipCard').parentElement.remove(); };
   // sabitlenmiş duyuru (varsa)
@@ -210,9 +213,11 @@ function renderPlayer(arg){
         ${canPip ? `<button class="tb" id="tPip" aria-label="Küçük pencere">${icon('pip')}</button>` : ''}
         ${vlcBtn.replace('class="btn vlc"', 'class="btn vlc sm"')}
         <button class="tb" id="tDone" aria-pressed="${!!(prog(it.path) || {}).done}">${icon('check')}<span id="tDoneL">${(prog(it.path) || {}).done ? 'İzlendi' : 'İzlendi say'}</span></button>
+        <button class="tb" id="tParty">${icon('popcorn')}<span id="tPartyL">Film gecesi başlat</span></button>
         <a class="tb" href="${fileURL(it.path)}?dl=1">${icon('download')}<span>İndir</span></a>
         <button class="tb" data-aksend="${esc(it.path)}" data-akname="${esc(it.path.split('/').pop())}" data-aksize="${it.size || 0}" aria-label="Aktar ile başka cihaza gönder">${icon('send')}<span>Gönder</span></button>
       </div>
+      <div id="partyBar" class="eg-pbar" hidden></div>
       <div id="vmsg" class="vmsg" hidden></div>
       <div id="resume" class="resume" hidden></div>
       <div class="wt"><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div>
@@ -275,4 +280,5 @@ function renderPlayer(arg){
   };
   document.addEventListener('keydown', onKey);
   S.ios.push({disconnect: () => document.removeEventListener('keydown', onKey)});
+  egPartyBind(vid, it, kind, title);
 }

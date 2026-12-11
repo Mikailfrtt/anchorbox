@@ -67,6 +67,36 @@ olmadığı her yerde. (English: see README.md)
    • Araçlar klasörüne koyduğun HTML araçlar (hesaplayıcılar, kontrol listeleri, tablolar…)
      yeni sekmede, internetsiz açılır. Belgeler/Araçlar şifresiyle korunabilir.
 
+6) TELSİZ (Menü → Telsiz)
+   • Kanal seç (Genel, Köprüüstü, Makine, Mutfak) → "Telsizi aç". Her tarayıcı dinleyebilir.
+   • Konuşmak: laptopta tarayıcıdan ya da telefonda Android uygulamasından.
+       - Bas-konuş: düğmeyi basılı tutarken konuşursun.
+       - Dokun-konuş: bir kez dokun, istediğin kadar konuş, bitince tekrar dokun.
+       - Açık hat: telefon görüşmesi gibi, hattakiler aynı anda konuşup duyar (kulaklık önerilir).
+   • Sesli mesaj: uyuyan ya da nöbetteki birine 60 sn'ye kadar kayıt bırak; 7 gün saklanır.
+   • Laptopta "Herkese anons · basılı tut" bütün kanallara konuşur.
+   • "Ses testi" telefonun sesinin açık olup olmadığını gösterir. Resmî telsizlerin yerine geçmez.
+
+7) GEMİ (Menü → Gemi) — bilgileri yalnızca laptop değiştirir, telefonlar görür
+   • Seyir: nereden-nereye, kalan mil, ETA, hava, not. Köprüüstü sistemi ya da bir NMEA çoklayıcısı
+     ağa yayın yapıyorsa (genelde UDP 10110) "Düzenle → Otomatik konum" ile konum, hız ve rota
+     kendiliğinden gelir; varış koordinatını girersen kalan mil ve ETA hesaplanır.
+   • Gemi saati: UTC farkını ayarla. "Saat değişimi duyur" ile ileri/geri alınacak saati gir;
+     telefonlara bildirim gider, zamanı gelince Salon ekranı ve portal saati kendiliğinden ayarlanır.
+   • Nöbet: çizelgeyi gir. Herkes "Adım"ı seçer; "15 dk önce hatırlat" açıksa Android uygulaması
+     kilit ekranında bile hatırlatır.
+   • Anons: yazdığın duyuru bütün telefonlarda bildirim olarak çıkar.
+   • Kantin: ürün ve fiyatları gir, satışları kişiye yaz; ay sonunda kişi başı toplam, "Ödendi"
+     işareti ve CSV tablo. Telefonlar yalnızca fiyat listesini görür.
+
+8) FOTOĞRAF YEDEĞİ (Android uygulaması → Kendim için → Fotoğraf yedeği)
+   • Açınca telefonun yeni fotoğrafları (istersen videoları da) laptopa kopyalanır:
+     "Telefon Yedekleri\<cihaz adı>\<yıl-ay>" klasörüne. Aynı fotoğraf iki kez gönderilmez,
+     telefondan hiçbir şey silinmez.
+
+9) SALON EKRANI (laptopta Menü → Salon ekranı): TV'ye bağlı laptopta büyük saat, seyir, anons,
+   geri sayım, doğum günü, fotoğraf gösterisi ve bağlanma QR kodu.
+
 İPUÇLARI
    • Ortak Wi-Fi'da cihazlar birbirini görmezse telefonun hotspot'unu kullan.
    • Portal açıkken laptop uyumaz; kapak için Ayarlar → Laptop düğmesini kullan.

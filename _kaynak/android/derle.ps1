@@ -20,7 +20,8 @@ $src = $work
 $out = Join-Path $work 'out'
 New-Item -ItemType Directory -Force "$out\gen", "$out\classes", "$out\dex" | Out-Null
 
-function Run($exe, [string[]]$a) { & $exe @a; if ($LASTEXITCODE -ne 0) { throw "$exe başarısız ($LASTEXITCODE)" } }
+# javac'ın stderr'e yazdığı "Note:" satırları hata sayılmasın; başarı çıkış koduna göre değerlendirilir
+function Run($exe, [string[]]$a) { $ErrorActionPreference = 'Continue'; & $exe @a 2>&1 | ForEach-Object { "$_" }; if ($LASTEXITCODE -ne 0) { throw "$exe başarısız ($LASTEXITCODE)" } }
 
 Write-Host '1/6 kaynaklar'
 Run "$bt\aapt2.exe" @('compile', '--dir', "$src\res", '-o', "$out\res.zip")

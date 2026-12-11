@@ -9,6 +9,9 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.net.Uri;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -44,9 +47,9 @@ import java.util.Set;
  * Paylaş menüsünden gönderilenleri, alıcı kabul edince yükler (kopan yükleme kaldığı yerden sürer).
  */
 public class PortalService extends Service {
-    static final String A_START = "baslat", A_STOP = "durdur", A_ACCEPT = "kabul", A_REJECT = "ret";
-    static final String CH_LINK = "baglanti", CH_IN = "gelen", CH_XFER = "aktarim";
-    static final int N_FG = 1;
+    static final String A_START = "baslat", A_STOP = "durdur", A_ACCEPT = "kabul", A_REJECT = "ret", A_MEDIA = "medya";
+    static final String CH_LINK = "baglanti", CH_IN = "gelen", CH_XFER = "aktarim", CH_MEDIA = "muzik";
+    static final int N_FG = 1, N_MEDIA = 2;
 
     static volatile PortalService inst;
     static volatile boolean uiVisible;
@@ -62,7 +65,10 @@ public class PortalService extends Service {
     private Thread sse;
     private HttpURLConnection sseConn;
     private WifiManager.WifiLock wifiLock;
-    private PowerManager.WakeLock wakeLock;
+    private PowerManager.WakeLock wakeLock, mediaLock;
+    private MediaSession session;
+    private boolean mPlaying;
+    private String mTitle = "", mSub = "";
 
     static void start(Context c) {
         Intent i = new Intent(c, PortalService.class).setAction(A_START);
@@ -81,6 +87,9 @@ public class PortalService extends Service {
             in.enableVibration(true);
             nm.createNotificationChannel(in);
             nm.createNotificationChannel(new NotificationChannel(CH_XFER, Net.L("Aktarım ilerlemesi", "Transfer progress"), NotificationManager.IMPORTANCE_LOW));
+            NotificationChannel mu = new NotificationChannel(CH_MEDIA, Net.L("Müzik", "Music"), NotificationManager.IMPORTANCE_LOW);
+            mu.setShowBadge(false);
+            nm.createNotificationChannel(mu);
         }
         WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         if (wm != null) {
@@ -90,12 +99,15 @@ public class PortalService extends Service {
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
         wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "anchorbox:aktar");
         wakeLock.setReferenceCounted(false);
+        mediaLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "anchorbox:muzik");
+        mediaLock.setReferenceCounted(false);
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         String a = intent == null ? A_START : String.valueOf(intent.getAction());
         startFg();
         if (A_STOP.equals(a)) { stopSelf(); return START_NOT_STICKY; }
+        if (A_MEDIA.equals(a)) { sendCmd(intent.getStringExtra("cmd")); return START_STICKY; }
         if (A_ACCEPT.equals(a) || A_REJECT.equals(a)) {
             String id = intent.getStringExtra("id");
             boolean ok = A_ACCEPT.equals(a);
@@ -104,6 +116,7 @@ public class PortalService extends Service {
         }
         if (!running) {
             running = true;
+            new Thread(() -> { while (running) { sleep(30 * 60 * 1000L); if (running && connected) Backup.kick(this); } }, "yedek-zamanlayici").start();
             if (wifiLock != null) wifiLock.acquire();
             sse = new Thread(this::loop, "gp-sse");
             sse.start();
@@ -117,13 +130,87 @@ public class PortalService extends Service {
         try { if (sseConn != null) sseConn.disconnect(); } catch (Exception ignored) { }
         if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();
         if (wakeLock.isHeld()) wakeLock.release();
+        if (mediaLock.isHeld()) mediaLock.release();
+        if (session != null) session.release();
+        getSystemService(NotificationManager.class).cancel(N_MEDIA);
         super.onDestroy();
     }
 
     private void startFg() {
         Notification n = fgNote();
-        if (Build.VERSION.SDK_INT >= 29) startForeground(N_FG, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
-        else startForeground(N_FG, n);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int type = ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC;
+            if (mPlaying) type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+            try { startForeground(N_FG, n, type); }
+            catch (Exception e) { startForeground(N_FG, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC); }
+        } else startForeground(N_FG, n);
+    }
+
+    // ---------- Müzik: arka planda çalma, bildirim ve kilit ekranı denetimi ----------
+
+    static void media(boolean playing, String title, String sub) {
+        PortalService s = inst;
+        if (s != null) s.main.post(() -> s.setMedia(playing, title, sub));
+    }
+
+    private void sendCmd(String cmd) {
+        MainActivity a = MainActivity.inst;
+        if (a != null && cmd != null) a.mediaCmd(cmd);
+    }
+
+    private void setMedia(boolean playing, String title, String sub) {
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        boolean was = mPlaying;
+        if (title == null || title.isEmpty()) {         // çalar kapatıldı
+            mPlaying = false;
+            if (session != null) session.setActive(false);
+            nm.cancel(N_MEDIA);
+            if (mediaLock.isHeld()) mediaLock.release();
+            if (was) startFg();
+            return;
+        }
+        mPlaying = playing; mTitle = title; mSub = sub == null ? "" : sub;
+        if (session == null) {
+            session = new MediaSession(this, "anchorbox");
+            session.setCallback(new MediaSession.Callback() {
+                @Override public void onPlay() { sendCmd("play"); }
+                @Override public void onPause() { sendCmd("pause"); }
+                @Override public void onSkipToNext() { sendCmd("next"); }
+                @Override public void onSkipToPrevious() { sendCmd("prev"); }
+                @Override public void onStop() { sendCmd("stop"); }
+            });
+        }
+        session.setMetadata(new MediaMetadata.Builder()
+            .putString(MediaMetadata.METADATA_KEY_TITLE, mTitle)
+            .putString(MediaMetadata.METADATA_KEY_ARTIST, mSub)
+            .putString(MediaMetadata.METADATA_KEY_ALBUM, mSub).build());
+        session.setPlaybackState(new PlaybackState.Builder()
+            .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
+                | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_STOP)
+            .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f).build());
+        session.setActive(true);
+        Notification n = builder(CH_MEDIA)
+            .setSmallIcon(android.R.drawable.ic_media_play)
+            .setContentTitle(mTitle)
+            .setContentText(mSub)
+            .setContentIntent(openApp("#/muzik"))
+            .setDeleteIntent(mediaPI("stop", 13))
+            .setOngoing(playing)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_previous, Net.L("Önceki", "Previous"), mediaPI("prev", 10)).build())
+            .addAction(new Notification.Action.Builder(playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
+                playing ? Net.L("Durdur", "Pause") : Net.L("Çal", "Play"), mediaPI(playing ? "pause" : "play", 11)).build())
+            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_next, Net.L("Sonraki", "Next"), mediaPI("next", 12)).build())
+            .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0, 1, 2))
+            .build();
+        nm.notify(N_MEDIA, n);
+        if (playing) mediaLock.acquire(4 * 3600 * 1000L); else if (mediaLock.isHeld()) mediaLock.release();
+        if (playing != was) startFg();   // çalarken hizmet "medya oynatma" türüne de girer: sistem arka planda kapatmaz
+    }
+
+    private PendingIntent mediaPI(String cmd, int req) {
+        return PendingIntent.getService(this, req, new Intent(this, PortalService.class).setAction(A_MEDIA).putExtra("cmd", cmd),
+            PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
     private Notification fgNote() {
@@ -205,6 +292,32 @@ public class PortalService extends Service {
                 case "devs": setDevs(new JSONArray(data)); break;
                 case "offer": process(new JSONObject(data), true); break;
                 case "tr": process(new JSONObject(data), false); break;
+                case "anons": {
+                    JSONObject a = new JSONObject(data);
+                    Alarms.notify(this, (int) (a.optLong("id") & 0x7fffffff), Net.L("Anons", "Announcement"), a.optString("text"), "#/gemi/anons");
+                    break;
+                }
+                case "vm": {
+                    JSONObject v = new JSONObject(data);
+                    String to = v.optString("to"), me = Net.name(this), from = v.optString("from");
+                    if (from.equals(me)) break;
+                    if (to.isEmpty() || to.equalsIgnoreCase(me) || to.equalsIgnoreCase(Net.prefs(this).getString("tzname", "")))
+                        Alarms.notify(this, v.optString("id").hashCode(), from + Net.L(" sesli mesaj bıraktı", " left a voice message"),
+                            (to.isEmpty() ? Net.L("Kanala · ", "To the channel · ") : "") + Math.round(v.optDouble("secs")) + Net.L(" sn · dinlemek için dokun", " s · tap to listen"), "#/telsiz");
+                    break;
+                }
+                case "gemi": {
+                    JSONObject g = new JSONObject(data);
+                    int d = g.optInt("delta");
+                    String amt = (Math.abs(d) % 60 == 0 ? (Math.abs(d) / 60) + Net.L(" saat", " h") : Math.abs(d) + Net.L(" dakika", " min")) + (d > 0 ? Net.L(" ileri", " forward") : Net.L(" geri", " back"));
+                    if ("clock.add".equals(g.optString("t"))) {
+                        java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("d MMM HH:mm", java.util.Locale.getDefault());
+                        Alarms.notify(this, 77001, Net.L("Saat değişimi: ", "Clock change: ") + amt, f.format(new java.util.Date(g.optLong("at") * 1000)) + Net.L(" (telefon saatiyle)", " (phone time)") + (g.optString("note").isEmpty() ? "" : " · " + g.optString("note")), "#/gemi/saat");
+                    } else if ("clock.done".equals(g.optString("t"))) {
+                        Alarms.notify(this, 77002, Net.L("Gemi saati ", "Ship time set ") + amt + Net.L(" alındı", ""), Net.L("Telefonunun saatini de ayarlamayı unutma", "Remember to adjust your phone's clock"), "#/gemi/saat");
+                    }
+                    break;
+                }
             }
         } catch (Exception ignored) { }
     }

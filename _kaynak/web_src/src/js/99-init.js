@@ -9,6 +9,7 @@ window.addEventListener('offline', () => setOffline(true));
   if (S.info && acc().general){ await loadLib(false); await izPull(); }
   render();
   setTimeout(appUpdateCheck, 1500);
+  if (S.info && acc().general) setTimeout(gmCatchUp, 2500);
   const b = $('#boot');
   setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 800); }, 380);
 })();

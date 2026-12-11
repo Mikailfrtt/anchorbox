@@ -1,0 +1,52 @@
+{
+ "packs": [
+  {
+   "id": "genel",
+   "title": {"tr": "Genel kültür", "en": "General knowledge"},
+   "q": [
+    {"tr": ["Dünyanın en büyük okyanusu hangisidir?", "Atlas Okyanusu", "Hint Okyanusu", "Büyük Okyanus (Pasifik)", "Arktik Okyanusu"], "en": ["Which is the largest ocean on Earth?", "Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"], "a": 2},
+    {"tr": ["Suyun deniz seviyesinde kaynama noktası kaç °C'dir?", "90", "100", "110", "120"], "en": ["At sea level, water boils at how many °C?", "90", "100", "110", "120"], "a": 1},
+    {"tr": ["Güneş sistemindeki en büyük gezegen hangisidir?", "Satürn", "Jüpiter", "Neptün", "Dünya"], "en": ["Which is the largest planet in the Solar System?", "Saturn", "Jupiter", "Neptune", "Earth"], "a": 1},
+    {"tr": ["Bir yılda kaç hafta vardır (yaklaşık)?", "48", "50", "52", "54"], "en": ["Roughly how many weeks are in a year?", "48", "50", "52", "54"], "a": 2},
+    {"tr": ["Hangi element 'Fe' simgesiyle gösterilir?", "Flor", "Demir", "Fosfor", "Kurşun"], "en": ["Which element has the symbol 'Fe'?", "Fluorine", "Iron", "Phosphorus", "Lead"], "a": 1},
+    {"tr": ["Işık Güneş'ten Dünya'ya yaklaşık ne kadar sürede ulaşır?", "8 saniye", "8 dakika", "8 saat", "8 gün"], "en": ["About how long does sunlight take to reach Earth?", "8 seconds", "8 minutes", "8 hours", "8 days"], "a": 1},
+    {"tr": ["İnsan vücudunun en büyük organı hangisidir?", "Karaciğer", "Beyin", "Deri", "Akciğer"], "en": ["What is the largest organ of the human body?", "Liver", "Brain", "Skin", "Lungs"], "a": 2},
+    {"tr": ["Dünyanın en yüksek dağı hangisidir?", "K2", "Everest", "Kilimanjaro", "Ağrı Dağı"], "en": ["What is the highest mountain in the world?", "K2", "Everest", "Kilimanjaro", "Mount Ararat"], "a": 1},
+    {"tr": ["Bir futbol takımında sahada kaç oyuncu bulunur?", "9", "10", "11", "12"], "en": ["How many players does a football (soccer) team have on the pitch?", "9", "10", "11", "12"], "a": 2},
+    {"tr": ["Hangi gezegen 'Kızıl Gezegen' olarak bilinir?", "Venüs", "Mars", "Merkür", "Jüpiter"], "en": ["Which planet is known as the Red Planet?", "Venus", "Mars", "Mercury", "Jupiter"], "a": 1}
+   ]
+  },
+  {
+   "id": "deniz",
+   "title": {"tr": "Denizcilik ve emniyet", "en": "Seafaring and safety"},
+   "q": [
+    {"tr": ["Gemide sancak hangi taraftır?", "Sol", "Sağ", "Baş", "Kıç"], "en": ["Which side of a ship is starboard?", "Left", "Right", "Bow", "Stern"], "a": 1},
+    {"tr": ["Bir deniz mili kaç metredir?", "1000", "1609", "1852", "2000"], "en": ["How many metres is one nautical mile?", "1000", "1609", "1852", "2000"], "a": 2},
+    {"tr": ["'Knot' (deniz mili/saat) neyin birimidir?", "Derinlik", "Hız", "Ağırlık", "Rüzgâr yönü"], "en": ["What does a 'knot' measure?", "Depth", "Speed", "Weight", "Wind direction"], "a": 1},
+    {"tr": ["Gemide iskele tarafının seyir feneri hangi renktir?", "Yeşil", "Beyaz", "Kırmızı", "Sarı"], "en": ["What colour is the port-side navigation light?", "Green", "White", "Red", "Yellow"], "a": 2},
+    {"tr": ["Uluslararası tehlike çağrısı hangisidir?", "Pan-pan", "Securité", "Mayday", "Roger"], "en": ["Which is the international distress call?", "Pan-pan", "Securité", "Mayday", "Roger"], "a": 2},
+    {"tr": ["Genel acil durum alarmı kaç kısa ve kaç uzun düdükle verilir?", "3 kısa + 1 uzun", "7 kısa + 1 uzun", "5 kısa", "1 uzun"], "en": ["The general emergency alarm is how many short and long blasts?", "3 short + 1 long", "7 short + 1 long", "5 short", "1 long"], "a": 1},
+    {"tr": ["Denizde can güvenliği sözleşmesinin kısa adı nedir?", "MARPOL", "SOLAS", "STCW", "COLREG"], "en": ["What is the short name of the convention on Safety of Life at Sea?", "MARPOL", "SOLAS", "STCW", "COLREG"], "a": 1},
+    {"tr": ["Deniz kirliliğini önleme sözleşmesi hangisidir?", "MARPOL", "SOLAS", "ISM", "ISPS"], "en": ["Which convention is about preventing pollution from ships?", "MARPOL", "SOLAS", "ISM", "ISPS"], "a": 0},
+    {"tr": ["Elektrik yangınında hangisi kullanılmamalıdır?", "CO₂", "Kuru kimyevi toz", "Su", "Hiçbiri"], "en": ["Which should NOT be used on an electrical fire?", "CO₂", "Dry powder", "Water", "None of these"], "a": 2},
+    {"tr": ["Geminin en ön kısmına ne ad verilir?", "Kıç", "Baş", "Borda", "Omurga"], "en": ["What is the very front of a ship called?", "Stern", "Bow", "Beam", "Keel"], "a": 1}
+   ]
+  },
+  {
+   "id": "dunya",
+   "title": {"tr": "Limanlar ve ülkeler", "en": "Ports and countries"},
+   "q": [
+    {"tr": ["Avrupa'nın en büyük limanı hangi şehirdedir?", "Hamburg", "Rotterdam", "Antwerpen", "Marsilya"], "en": ["Which city has Europe's largest port?", "Hamburg", "Rotterdam", "Antwerp", "Marseille"], "a": 1},
+    {"tr": ["Süveyş Kanalı hangi iki denizi birbirine bağlar?", "Akdeniz ve Kızıldeniz", "Karadeniz ve Ege", "Atlas ve Pasifik", "Baltık ve Kuzey Denizi"], "en": ["The Suez Canal connects which two seas?", "Mediterranean and Red Sea", "Black Sea and Aegean", "Atlantic and Pacific", "Baltic and North Sea"], "a": 0},
+    {"tr": ["Panama Kanalı hangi iki okyanusu birleştirir?", "Atlas ve Hint", "Atlas ve Pasifik", "Pasifik ve Hint", "Arktik ve Atlas"], "en": ["The Panama Canal joins which two oceans?", "Atlantic and Indian", "Atlantic and Pacific", "Pacific and Indian", "Arctic and Atlantic"], "a": 1},
+    {"tr": ["Singapur hangi boğazın ağzındadır?", "Hürmüz", "Malakka", "Cebelitarık", "Bab-ül Mendep"], "en": ["Singapore lies at the mouth of which strait?", "Hormuz", "Malacca", "Gibraltar", "Bab-el-Mandeb"], "a": 1},
+    {"tr": ["Akdeniz'i Atlas Okyanusu'na bağlayan boğaz hangisidir?", "Cebelitarık", "İstanbul", "Çanakkale", "Messina"], "en": ["Which strait links the Mediterranean to the Atlantic?", "Gibraltar", "Bosphorus", "Dardanelles", "Messina"], "a": 0},
+    {"tr": ["Ümit Burnu hangi ülkededir?", "Şili", "Güney Afrika", "Avustralya", "Arjantin"], "en": ["In which country is the Cape of Good Hope?", "Chile", "South Africa", "Australia", "Argentina"], "a": 1},
+    {"tr": ["Japonya'nın başkenti neresidir?", "Osaka", "Kyoto", "Tokyo", "Yokohama"], "en": ["What is the capital of Japan?", "Osaka", "Kyoto", "Tokyo", "Yokohama"], "a": 2},
+    {"tr": ["Hangi ülke en uzun kıyı şeridine sahiptir?", "Rusya", "Kanada", "Norveç", "Endonezya"], "en": ["Which country has the longest coastline?", "Russia", "Canada", "Norway", "Indonesia"], "a": 1},
+    {"tr": ["Karadeniz'i Marmara'ya bağlayan boğaz hangisidir?", "Çanakkale", "İstanbul", "Kerç", "Cebelitarık"], "en": ["Which strait connects the Black Sea to the Sea of Marmara?", "Dardanelles", "Bosphorus", "Kerch", "Gibraltar"], "a": 1},
+    {"tr": ["Ölü Deniz'in kıyısı deniz seviyesine göre nerededir?", "Deniz seviyesinde", "Yaklaşık 430 m altında", "Yaklaşık 100 m üstünde", "Yaklaşık 1000 m üstünde"], "en": ["Where is the Dead Sea shore relative to sea level?", "At sea level", "About 430 m below", "About 100 m above", "About 1000 m above"], "a": 1}
+   ]
+  }
+ ]
+}

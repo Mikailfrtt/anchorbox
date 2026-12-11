@@ -53,9 +53,14 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCb;
     private String pendingHash;
     private volatile boolean searching;
+    static volatile MainActivity inst;
+    /** Müzik çalıyorsa uygulama arka plana geçince sayfa duraklatılmaz (müzik kesilmesin). */
+    private volatile boolean audioOn;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        inst = this;
+        Telsiz.js = (kind, arg) -> runOnUiThread(() -> web.evaluateJavascript("window.TZcb&&TZcb(" + jsStr(kind) + "," + jsStr(arg) + ")", null));
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
         root = new FrameLayout(this);
@@ -88,9 +93,20 @@ public class MainActivity extends Activity {
         else pendingHash = h;
     }
 
-    @Override protected void onResume() { super.onResume(); PortalService.uiVisible = true; web.onResume(); }
+    @Override protected void onResume() { super.onResume(); PortalService.uiVisible = true; web.onResume(); Backup.kick(this); }
 
-    @Override protected void onPause() { PortalService.uiVisible = false; web.onPause(); super.onPause(); }
+    @Override protected void onPause() { PortalService.uiVisible = false; if (!audioOn) web.onPause(); super.onPause(); }
+
+    @Override protected void onDestroy() {
+        if (inst == this) { inst = null; Telsiz.js = null; Telsiz.stop(); }
+        if (audioOn) { audioOn = false; PortalService.media(false, "", ""); }
+        super.onDestroy();
+    }
+
+    /** Bildirimden / kilit ekranından / kulaklık düğmesinden gelen müzik komutu sayfaya iletilir. */
+    void mediaCmd(String cmd) {
+        runOnUiThread(() -> web.evaluateJavascript("window.GPMedia&&GPMedia(" + jsStr(cmd) + ")", null));
+    }
 
     @Override public void onBackPressed() {
         if (fullView != null) { exitFull(); return; }
@@ -303,6 +319,66 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String version() { return verName(); }
         @JavascriptInterface public int versionCode() { return verCode(); }
         @JavascriptInterface public String lang() { return Net.TR ? "tr" : "en"; }
+        /** Wi-Fi telsizi: dinleme arka planda sürer; konuşma düğme basılıyken mikrofondan gider. */
+        @JavascriptInterface public void tzStart(String ch, String name) { Net.prefs(MainActivity.this).edit().putString("tzname", name).apply(); Telsiz.start(MainActivity.this, ch, name); }
+        @JavascriptInterface public void tzStop() { Telsiz.stop(); }
+        @JavascriptInterface public String tzState() { return Telsiz.state(); }
+        @JavascriptInterface public void tzPress() {
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 3));
+                Telsiz.js.call("err", Net.L("Mikrofon izni gerekiyor; izin verip tekrar bas", "Microphone permission needed; allow it and press again"));
+                Telsiz.js.call("ended", "bas");
+                return;
+            }
+            String ch = Telsiz.state();
+            if (ch.isEmpty()) return;
+            Telsiz.press(MainActivity.this, ch, Net.name(MainActivity.this));
+        }
+        @JavascriptInterface public void tzRelease() { Telsiz.release(); }
+        @JavascriptInterface public void tzTest() { Telsiz.test(); }
+        @JavascriptInterface public boolean vmStart() {
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 3));
+                Telsiz.js.call("err", Net.L("Mikrofon izni gerekiyor; izin verip tekrar dokun", "Microphone permission needed; allow it and tap again"));
+                return false;
+            }
+            return Telsiz.vmStart();
+        }
+        @JavascriptInterface public void vmStop(boolean send, String to, String ch, String name) { Telsiz.vmStop(MainActivity.this, send, to, ch, name); }
+        /** Nöbet hatırlatmaları: [{id, at, title, text, repeat}] */
+        @JavascriptInterface public void alarms(String json) {
+            Alarms.set(MainActivity.this, json);
+            if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED && !"[]".equals(json))
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 5));
+        }
+        /** Fotoğraf yedeği */
+        @JavascriptInterface public String bkState() { return Backup.state(MainActivity.this); }
+        @JavascriptInterface public void bkSet(boolean on, String mode) {
+            Backup.set(MainActivity.this, on, mode);
+            if (on) bkNow();
+        }
+        @JavascriptInterface public void bkVideo(boolean on) { Net.prefs(MainActivity.this).edit().putBoolean("bk_video", on).apply(); }
+        @JavascriptInterface public void bkNow() {
+            if (!Backup.permitted(MainActivity.this)) { runOnUiThread(() -> requestPermissions(Backup.perms(Net.prefs(MainActivity.this).getBoolean("bk_video", false)), 6)); return; }
+            Backup.kick(MainActivity.this);
+        }
+        @JavascriptInterface public void tzLine(boolean on) {
+            if (!on) { Telsiz.release(); return; }
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 3));
+                Telsiz.js.call("err", Net.L("Mikrofon izni gerekiyor; izin verip tekrar dokun", "Microphone permission needed; allow it and tap again"));
+                Telsiz.js.call("ended", "hat");
+                return;
+            }
+            String ch = Telsiz.state();
+            if (ch.isEmpty()) { Telsiz.js.call("ended", "hat"); return; }
+            Telsiz.line(MainActivity.this, ch, Net.name(MainActivity.this), true);
+        }
+        /** Sayfadaki müzik çaların durumu: çalıyor mu, parça adı, albüm. Boş ad = çalar kapatıldı. */
+        @JavascriptInterface public void media(boolean playing, String title, String sub) {
+            audioOn = playing;
+            PortalService.media(playing, title, sub);
+        }
     }
 
     // ---------- yardımcılar ----------

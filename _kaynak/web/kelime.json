@@ -1,0 +1,31 @@
+{
+ "decks": [
+  {
+   "id": "deniz",
+   "title": {"tr": "Denizcilik İngilizcesi", "en": "Maritime English"},
+   "w": [
+    ["bow", "baş"], ["stern", "kıç"], ["port side", "iskele tarafı"], ["starboard", "sancak tarafı"], ["deck", "güverte"],
+    ["hull", "gövde (tekne)"], ["keel", "omurga"], ["bridge", "köprüüstü"], ["engine room", "makine dairesi"], ["anchor", "çapa"],
+    ["mooring line", "palamar"], ["bollard", "baba (bağlama)"], ["gangway", "iskele merdiveni"], ["lifeboat", "can filikası"], ["life jacket", "can yeleği"],
+    ["life raft", "can salı"], ["muster station", "toplanma yeri"], ["fire drill", "yangın tatbikatı"], ["abandon ship", "gemiyi terk et"], ["man overboard", "denize adam düştü"],
+    ["bilge", "sintine"], ["ballast", "safra"], ["draft", "su çekimi"], ["freeboard", "fribord"], ["heading", "rota (pruva yönü)"],
+    ["knot", "deniz mili/saat"], ["nautical mile", "deniz mili"], ["tug", "römorkör"], ["pilot", "kılavuz kaptan"], ["berth", "rıhtım yeri"],
+    ["cargo hold", "ambar"], ["hatch cover", "ambar kapağı"], ["crane", "vinç"], ["fuel oil", "yakıt"], ["lube oil", "yağlama yağı"],
+    ["main engine", "ana makine"], ["generator", "jeneratör"], ["boiler", "kazan"], ["purifier", "seperatör"], ["valve", "valf / vana"],
+    ["pump", "pompa"], ["leak", "kaçak / sızıntı"], ["spare part", "yedek parça"], ["maintenance", "bakım"], ["watchkeeping", "vardiya tutma"]
+   ]
+  },
+  {
+   "id": "gunluk",
+   "title": {"tr": "Günlük İngilizce", "en": "Everyday English"},
+   "w": [
+    ["How are you?", "Nasılsın?"], ["Thank you", "Teşekkür ederim"], ["Excuse me", "Affedersiniz"], ["Where is the…?", "… nerede?"], ["How much is it?", "Ne kadar?"],
+    ["I don't understand", "Anlamıyorum"], ["Could you repeat that?", "Tekrar eder misiniz?"], ["left", "sol"], ["right", "sağ"], ["straight ahead", "düz"],
+    ["hospital", "hastane"], ["pharmacy", "eczane"], ["market", "market"], ["bus stop", "otobüs durağı"], ["ticket", "bilet"],
+    ["water", "su"], ["bread", "ekmek"], ["the bill, please", "hesap lütfen"], ["open", "açık"], ["closed", "kapalı"],
+    ["today", "bugün"], ["tomorrow", "yarın"], ["yesterday", "dün"], ["early", "erken"], ["late", "geç"],
+    ["help", "yardım"], ["phone charger", "telefon şarj aleti"], ["Wi-Fi password", "Wi-Fi şifresi"], ["exchange office", "döviz bürosu"], ["taxi", "taksi"]
+   ]
+  }
+ ]
+}

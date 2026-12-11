@@ -8,7 +8,8 @@ function extClass(e){
   return '';
 }
 function fileRow(f, canDel){
-  return `<div class="fr"><a class="fmain" href="${fileURL(f.path)}" target="_blank" rel="noopener"><span class="fi ${extClass(f.ext)}">${esc((f.ext || '?').slice(0, 4))}</span>
+  const epub = (f.ext || '').toLowerCase() === 'epub';
+  return `<div class="fr"><a class="fmain" href="${epub ? '#/oku/' + encodeURIComponent(f.path) : fileURL(f.path)}" ${epub ? '' : 'target="_blank" rel="noopener"'}><span class="fi ${extClass(f.ext)}">${esc((f.ext || '?').slice(0, 4))}</span>
     <span class="ft"><b>${esc(f.name)}</b><span>${esc([fmtSize(f.size), dateShort(f.mtime)].filter(Boolean).join(' · '))}</span></span></a>
     <button class="fa" data-aksend="${esc(f.path)}" data-akname="${esc(f.name)}" data-aksize="${f.size || 0}" title="Başka cihaza gönder" aria-label="Aktar ile gönder">${icon('send')}</button>
     <a class="fa" href="${fileURL(f.path)}?dl=1" title="İndir" aria-label="İndir">${icon('download')}</a>

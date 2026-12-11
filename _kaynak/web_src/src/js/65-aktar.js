@@ -44,6 +44,9 @@ function akStart(){
   });
   es.addEventListener('devs', e => { AK.devs = JSON.parse(e.data) || []; [...AK.pick].forEach(id => { if (!AK.devs.some(d => d.id === id)) AK.pick.delete(id); }); akRefresh(true); });
   es.addEventListener('tr', e => { const t = JSON.parse(e.data); akSpeed(t); AK.trs.set(t.id, t); akKick(t); akRefresh(); });
+  es.addEventListener('anons', e => { try{ gmOnAnons(JSON.parse(e.data)); }catch(x){} });
+  es.addEventListener('gemi', e => { try{ gmOnEvent(JSON.parse(e.data)); }catch(x){} });
+  es.addEventListener('vm', e => { try{ tzOnVm(JSON.parse(e.data)); }catch(x){} });
   es.addEventListener('offer', e => { const t = JSON.parse(e.data); AK.trs.set(t.id, t); akMaybePrompt(t); akRefresh(); });
   es.onerror = () => { AK.ok = false; akRefresh(true); if (es.readyState === 2){ AK.es = null; setTimeout(() => { if (acc().general) akStart(); }, 5000); } };
 }

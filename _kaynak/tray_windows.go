@@ -233,6 +233,7 @@ func trayProc(hwnd, msg, wp, lp uintptr) uintptr {
 	case msg == wmEndSession && wp != 0:
 		log.Printf("Windows kapanıyor; portal kapandı")
 		trayRemove()
+		kiwixStop()
 		os.Exit(0)
 	}
 	r, _, _ := procDefWindowProcW.Call(hwnd, msg, wp, lp)

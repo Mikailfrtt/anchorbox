@@ -74,7 +74,29 @@ const P = {
   send:'<path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
   swap:'<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 12l4 4-4 4"/><path d="M21 16H7"/>',
   laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/>',
-  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  popcorn:'<path d="M6 9l1.6 11.2a1 1 0 0 0 1 .8h6.8a1 1 0 0 0 1-.8L18 9"/><path d="M5 9h14M9.5 9l.5 12M14.5 9l-.5 12"/><path d="M7 9a2.5 2.5 0 0 1 1-4.6 3 3 0 0 1 4-1.4 3 3 0 0 1 4 1.4A2.5 2.5 0 0 1 17 9"/>',
+  speaker:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.5"/><path d="M12 7h.01"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  gamepad:'<rect x="2" y="7" width="20" height="11" rx="4.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>',
+  images:'<rect x="3" y="5" width="15" height="13" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v11"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M18 15l-4-4-8 7"/>',
+  poll:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3v3a5 5 0 0 0 10 0V3M7 21v-3a5 5 0 0 1 10 0v3"/>',
+  cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8"/><path d="M12 5.5a1.2 1.2 0 0 0 1-1.8L12 2l-1 1.7a1.2 1.2 0 0 0 1 1.8z"/>',
+  heart:'<path d="M12 20s-7.5-4.6-9-9.3A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 4.1C19.5 15.4 12 20 12 20z"/>',
+  hash:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>',
+  radio:'<rect x="6" y="7" width="12" height="15" rx="2.5"/><path d="M10 7V2M9.5 12h5M9.5 15.5h5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  bookopen:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  notebook:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12.5 8H16M12.5 12H16"/>',
+  dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  cards:'<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v12"/><path d="M8.5 11.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z"/>',
+  compass:'<circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  megaphone:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>',
+  cart:'<path d="M3 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  cloud:'<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M12 15.5v-5M9.8 12.5 12 10.3l2.2 2.2"/>'
 };
 const icon = (n, cls) => `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 
@@ -217,7 +239,7 @@ function softReload(n){ // n: zincirin kaçıncı denemesi
   clearTimeout(softT);
   if (n > 8) return;
   softT = setTimeout(async () => {
-    if (['izle','donustur','ayarlar','pano','yukle','aktar'].includes(route().head)) return;
+    if (['izle','donustur','ayarlar','pano','yukle','aktar','eglence','kendim','oku','salon','telsiz'].includes(route().head)) return;
     const old = S.lib, sig = old && libSig(old);
     await loadLib(false);
     if (S.lib && S.lib !== old && libSig(S.lib) !== sig) render();
@@ -230,7 +252,7 @@ async function softRefresh(force){
   await refreshInfo(); if (!S.info) return;
   if (acc().general) await loadLib(false);
   const h = route().head;
-  const busy = ['izle','donustur','ayarlar','pano','yukle','aktar'].includes(h);
+  const busy = ['izle','donustur','ayarlar','pano','yukle','aktar','eglence','kendim','oku','salon','telsiz'].includes(h);
   if (force || (!busy && ((S.lib ? libSig(S.lib) : '') !== before || JSON.stringify(S.info && S.info.addrs) !== info0))) render();
 }
 

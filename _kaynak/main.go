@@ -5,7 +5,7 @@
 //
 // Derleme (siyah konsol penceresi olmadan; portal saat yanındaki çapa simgesinden yönetilir):
 //
-//	go run ./tools/rsrc -ico app.ico -ver 3.1 -out rsrc_windows_amd64.syso   (exe simgesi + sürüm bilgisi)
+//	go run ./tools/rsrc -ico app.ico -ver 3.2 -out rsrc_windows_amd64.syso   (exe simgesi + sürüm bilgisi)
 //	go build -trimpath -ldflags "-H=windowsgui" -o Anchorbox_yeni.exe .
 //	node test/calistir.mjs ../Anchorbox_yeni.exe                            (test paketi)
 package main
@@ -47,7 +47,7 @@ import (
 //go:embed web
 var webFS embed.FS
 
-const version = "3.1"
+const version = "3.2"
 
 // snapFormat: _veri\library.json kaydının biçimi. Sürümden ayrıdır: güncellemeden sonra ilk açılış, eski kayıt
 // hâlâ okunabildiği için taramayı beklemeden hızlı açılır. Library yapısı değişirse bu değeri artır.
@@ -1866,6 +1866,7 @@ func quitPortal(reason string, closeWindows bool) {
 		closeAppWindows()
 	}
 	trayRemove()
+	kiwixStop()
 	os.Exit(0)
 }
 
@@ -1955,6 +1956,9 @@ func main() {
 	log.Printf("Anchorbox %s başlıyor (klasör: %s)", version, baseDir)
 	loadSettings()
 	loadBoard()
+	loadGemi()
+	loadEglence()
+	go kiwixStart()
 	loadProbeCache()
 	setKeepAwake(getSettings().KeepAwake)
 	loadLibSnapshot() // son taramanın kaydı: sayfa ilk taramayı beklemeden açılsın
@@ -2012,6 +2016,21 @@ func main() {
 	mux.HandleFunc("/api/aktar/inbox", localOnly(handleAkOpenInbox))
 	mux.HandleFunc("/api/aktar/settings", localOnly(handleAkSettings))
 	mux.HandleFunc("/api/izleme", handleIzleme)
+	mux.HandleFunc("/api/eg", handleEglence)
+	mux.HandleFunc("/api/ben", handleBen)
+	mux.HandleFunc("/api/ben/up", handleBenUp)
+	mux.HandleFunc("/api/ben/f", handleBenFile)
+	mux.HandleFunc("/epub/", handleEpub)
+	mux.HandleFunc("/api/wiki", handleKiwix)
+	mux.HandleFunc("/api/telsiz/dinle", handleTzListen)
+	mux.HandleFunc("/api/telsiz/bas", handleTzPress)
+	mux.HandleFunc("/api/telsiz/hat", handleTzLine)
+	mux.HandleFunc("/api/telsiz/ses", handleTzAudio)
+	mux.HandleFunc("/api/telsiz/birak", handleTzRelease)
+	mux.HandleFunc("/api/telsiz/durum", handleTzStatus)
+	mux.HandleFunc("/api/telsiz/not", handleTzNote)
+	mux.HandleFunc("/api/gemi", handleGemi)
+	mux.HandleFunc("/api/yedek", handleYedek)
 	mux.HandleFunc("/app.apk", handleApk)
 	mux.HandleFunc("/api/admin/backup", localOnly(handleBackup))
 	mux.HandleFunc("/api/admin/system", localOnly(handleSystem))

@@ -42,6 +42,12 @@ try {
   const run = (f, args) => { try { execFileSync(process.execPath, [path.join(HERE, f), ...args], { stdio: 'inherit' }); return 0; } catch (e) { return e.status || 1; } };
   const a = run('temel.mjs', [String(PORT), TD]);
   const b = run('aktar.mjs', [W, TD, lan(), String(PORT), lsFree ? 'ls' : 'no-ls']);
+  const c = lan() ? run('eglence.mjs', [String(PORT), lan()]) : (console.log('Eğlence testleri: ATLANIYOR (ağ adresi yok)'), 0);
+  execFileSync('python', ['-I', path.join(HERE, 'epub_yap.py'), path.join(TD, 'Kitaplar', 'Test Kitap.epub')]);
+  await fetch(`http://127.0.0.1:${PORT}/api/library?refresh=1`);
+  const k = lan() ? run('kendim.mjs', [String(PORT), lan(), TD]) : 0;
+  const tz = run('telsiz.mjs', [String(PORT)]);
+  const g = lan() ? run('gemi.mjs', [String(PORT), lan(), TD]) : 0;
   // İngilizce klasörlü kurulum: Movies klasörü olan boş bir portal İngilizce klasör adlarını kullanmalı
   const TE = path.join(W, 'en'); fs.mkdirSync(path.join(TE, 'Movies'), { recursive: true });
   fs.writeFileSync(path.join(TE, 'Movies', 'Test Movie (2020).mp4'), Buffer.alloc(2048));
@@ -53,7 +59,7 @@ try {
     && fs.existsSync(path.join(TE, 'Documents')) && !fs.existsSync(path.join(TE, 'Filmler')) && (lib.films || []).some(f => f.path.startsWith('Movies/'));
   console.log((okEn ? '  ✓ ' : '  ✗ ') + 'İngilizce klasörlü kurulum: Movies/Music/Documents/Incoming kullanıldı, film listede');
   try { pe.kill(); } catch (e) { /* */ }
-  code = a || b || (okEn ? 0 : 1);
+  code = a || b || c || k || tz || g || (okEn ? 0 : 1);
 } catch (e) { console.error('HATA:', e.message); }
 finally {
   try { proc.kill(); } catch (e) { /* */ }

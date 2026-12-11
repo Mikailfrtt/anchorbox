@@ -964,6 +964,369 @@ button.uo{border:0}
 .ak-block .ic{width:14px;height:14px}
 .ak-block:hover{color:var(--red)}
 
+/* ============ Eğlence ============ */
+.eg-hub{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3)}
+@media (min-width:700px){.eg-hub{grid-template-columns:repeat(4,1fr)}}
+.eg-tile{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-4);min-height:124px;border-radius:var(--r-lg);background:var(--bg-2);box-shadow:var(--shadow-1);transition:transform var(--d-fast) var(--spring),background var(--d-fast)}
+.eg-tile:active{transform:scale(.97)}
+@media (hover:hover){.eg-tile:hover{background:var(--fill)}html[data-theme=light] .eg-tile:hover{background:#FAFAFB}}
+.eg-tile .ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--c);margin-bottom:var(--sp-2)}
+.eg-tile .ib .ic{width:21px;height:21px;stroke-width:2}
+.eg-tile b{font:var(--t-hl)}
+.eg-tile small{font:var(--t-fn);color:var(--label-2)}
+
+/* süren etkinlik şeritleri (ana sayfa + merkez) */
+.eg-lives{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-4)}
+.eg-live{display:flex;align-items:center;gap:var(--sp-3);min-height:60px;padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);border-radius:var(--r-lg);background:var(--bg-2);box-shadow:var(--shadow-1),inset 4px 0 0 var(--c)}
+.eg-live>.ic{width:24px;height:24px;color:var(--c);flex:0 0 auto}
+.eg-live span:not(.go){flex:1;min-width:0;display:flex;flex-direction:column}
+.eg-live b{font:var(--t-hl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eg-live small{font:var(--t-fn);color:var(--label-2)}
+.eg-live .go{font:var(--t-sub);font-weight:600;color:var(--c);padding:0 var(--sp-2)}
+.eg-live.red{--c:#E5484D}.eg-live.orange{--c:#F76B15}.eg-live.pink{--c:#D6409F}.eg-live.gold{--c:var(--tint)}.eg-live.blue{--c:var(--blue)}
+
+.eg-list{display:flex;flex-direction:column;gap:var(--sp-3)}
+.eg-form{display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-4)}
+.eg-form label{display:flex;flex-direction:column;gap:6px;font:var(--t-fn);color:var(--label-2)}
+.eg-form #po{display:flex;flex-direction:column;gap:var(--sp-2)}
+.eg-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.eg-acts{display:flex;gap:var(--sp-2);justify-content:flex-end;margin-top:var(--sp-3)}
+
+/* anket */
+.eg-ph b{display:block;font:var(--t-t3)}
+.eg-ph small{font:var(--t-fn);color:var(--label-3)}
+.eg-opts{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3)}
+.eg-opt{position:relative;display:flex;align-items:center;gap:var(--sp-2);min-height:var(--hit);padding:0 var(--sp-4);border:0;border-radius:var(--r-md);background:var(--fill);text-align:left;overflow:hidden;font:var(--t-body);color:var(--label)}
+.eg-opt i{position:absolute;left:0;top:0;bottom:0;background:var(--fill-2);border-radius:inherit;transition:width .4s var(--ease-out)}
+.eg-opt span{position:relative;flex:1;display:flex;align-items:center;gap:6px}
+.eg-opt span .ic{width:18px;height:18px;color:var(--tint);stroke-width:2.6}
+.eg-opt em{position:relative;font-style:normal;font:var(--t-sub);color:var(--label-2)}
+.eg-opt.on{box-shadow:inset 0 0 0 2px var(--tint)}
+.eg-opt.on i{background:var(--tint-soft)}
+.eg-opt:disabled{cursor:default}
+.eg-poll.closed .eg-opt{opacity:.75}
+
+/* geri sayım */
+.eg-cd{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap}
+.eg-cd>div:first-child{flex:1;min-width:180px}
+.eg-cd b{display:block;font:var(--t-t3)}
+.eg-cd small{font:var(--t-fn);color:var(--label-2)}
+.eg-cdv{display:flex;gap:var(--sp-2)}
+.eg-cdv span{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:var(--sp-2) var(--sp-1);border-radius:var(--r-md);background:var(--fill)}
+.eg-cdv span b{font:var(--t-t1);font-variant-numeric:tabular-nums}
+.eg-cdv span small{font:var(--t-cap);color:var(--label-3)}
+.eg-cd.past{opacity:.6}
+.eg-done{font:var(--t-t2);color:var(--tint)}
+
+/* doğum günü */
+.eg-av{width:36px;height:36px;border-radius:99px;display:grid;place-items:center;flex:0 0 auto;color:#fff;font:600 15px/1 var(--font);background:hsl(var(--h) 45% 48%)}
+.cell.eg-today{background:var(--tint-soft)}
+
+/* film gecesi */
+.eg-now{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-2)}
+.eg-now .ib,.eg-speaker .ib{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.eg-now>div{flex:1;min-width:160px}
+.eg-now small{font:var(--t-fn);color:var(--label-2)}
+.eg-now b{display:block;font:var(--t-t3)}
+.eg-pick{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.eg-pbar{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--red-soft);font:var(--t-sub)}
+.eg-pbar>.ic{color:#E5484D;width:22px;height:22px}
+.eg-pbar span{flex:1}
+.tools-row .tb.on{background:var(--red-soft);color:#E5484D}
+.tools-row .tb.on .ic{color:#E5484D}
+
+/* ortak müzik */
+.eg-speaker{display:flex;align-items:center;gap:var(--sp-4)}
+.eg-speaker b{display:block;font:var(--t-body)}
+.eg-speaker small{font:var(--t-fn);color:var(--label-2)}
+.eg-jbnow{display:flex;align-items:center;gap:var(--sp-4)}
+.eg-jbnow .pc-poster{flex:0 0 72px}
+.eg-jbnow>div:nth-child(2){flex:1;min-width:0}
+.eg-jbnow small{font:var(--t-cap);text-transform:uppercase;letter-spacing:.04em;color:var(--label-3)}
+.eg-jbnow b{display:block;font:var(--t-t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eg-jbnow span{font:var(--t-fn);color:var(--label-2)}
+.eg-qn{flex:0 0 24px;text-align:center;font:var(--t-sub);color:var(--label-3)}
+.eg-vote{position:relative;display:flex;align-items:center;gap:4px;min-height:36px;padding:0 var(--sp-3);border:0;border-radius:99px;background:var(--fill);color:var(--label-2)}
+.eg-vote::after{content:"";position:absolute;inset:-4px 0}
+.eg-vote .ic{width:18px;height:18px}
+.eg-vote em{font-style:normal;font:var(--t-fn);font-weight:600;min-width:6px}
+.eg-vote.on{background:var(--red-soft);color:#E5484D}
+.eg-vote.on .ic{fill:currentColor}
+
+/* bilgi yarışması */
+.eg-quiz{max-width:860px;margin:0 auto}
+.eg-qhead{text-align:center;margin:var(--sp-2) 0 var(--sp-5)}
+.eg-qhead small{font:var(--t-fn);color:var(--label-3)}
+.eg-qhead h2{font:var(--t-t1);letter-spacing:-.02em;margin-top:var(--sp-1)}
+@media (min-width:960px){.eg-qhead h2{font:var(--t-lt)}}
+.eg-timer{height:6px;border-radius:9px;background:var(--fill-2);overflow:hidden;margin:var(--sp-4) auto 0;max-width:420px}
+.eg-timer i{display:block;height:100%;background:var(--tint);border-radius:9px;transition:width 1s linear}
+.eg-ans{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.eg-a{position:relative;display:flex;align-items:center;gap:var(--sp-3);min-height:84px;padding:var(--sp-3) var(--sp-4);border:0;border-radius:var(--r-lg);background:var(--c);color:#fff;font:var(--t-hl);text-align:left;
+  transition:transform var(--d-fast) var(--spring),opacity var(--d-fast)}
+.eg-a:active{transform:scale(.96)}
+.eg-a .sh2{font-size:20px;opacity:.85}
+.eg-a em{margin-left:auto;font-style:normal;font:var(--t-t3)}
+.eg-a:disabled{cursor:default}
+.eg-a.mine{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--c)}
+.eg-a.no{opacity:.35}
+.eg-a.ok{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--green)}
+@media (max-width:420px){.eg-ans{grid-template-columns:1fr}.eg-a{min-height:64px}}
+.eg-res{text-align:center;font:var(--t-t2);margin:var(--sp-5) 0 0}
+.eg-res.ok{color:var(--green)}.eg-res.no{color:var(--red)}
+.eg-board{margin-top:var(--sp-5)}
+.eg-host{display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap;margin-top:var(--sp-6)}
+.eg-join{display:flex;gap:var(--sp-2);max-width:420px;margin:0 auto}
+.eg-podium{display:flex;justify-content:center;align-items:flex-end;gap:var(--sp-3);margin:var(--sp-4) 0}
+.eg-podium>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--sp-4) var(--sp-3);min-width:96px;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--bg-2);box-shadow:var(--shadow-1)}
+.eg-podium span{font-size:32px}
+.eg-podium b{font:var(--t-hl)}
+.eg-podium small{font:var(--t-fn);color:var(--label-2)}
+.eg-podium .p1{order:2;padding-bottom:var(--sp-8)}.eg-podium .p2{order:1;padding-bottom:var(--sp-6)}.eg-podium .p3{order:3}
+
+/* oyunlar */
+.eg-game{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
+.g2-top{display:flex;gap:var(--sp-4);align-items:center;font:var(--t-body);color:var(--label-2)}
+.g2-top b{color:var(--label);font-variant-numeric:tabular-nums}
+.g-over{color:var(--red)}.g-win{color:var(--green)}
+.g2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,380px);aspect-ratio:1;padding:8px;border-radius:var(--r-lg);background:var(--fill-2);touch-action:none;outline:0}
+.g2 i{display:grid;place-items:center;border-radius:var(--r-sm);background:var(--fill);font:700 26px/1 var(--font-d);font-style:normal;color:var(--label)}
+.g2 .v2{background:#EEE4DA;color:#776E65}.g2 .v4{background:#EDE0C8;color:#776E65}.g2 .v8{background:#F2B179;color:#fff}.g2 .v16{background:#F59563;color:#fff}
+.g2 .v32{background:#F67C5F;color:#fff}.g2 .v64{background:#F65E3B;color:#fff}.g2 .v128{background:#EDCF72;color:#fff;font-size:22px}.g2 .v256{background:#EDCC61;color:#fff;font-size:22px}
+.g2 .v512{background:#EDC850;color:#fff;font-size:22px}.g2 .v1024{background:#EDC53F;color:#fff;font-size:18px}.g2 .v2048,.g2 .v4096{background:#EDC22E;color:#fff;font-size:18px}
+.sd{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,420px);aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--bg-2);box-shadow:inset 0 0 0 2px var(--label-3)}
+.sd button{border:0;border-right:1px solid var(--sep);border-bottom:1px solid var(--sep);background:none;font:600 20px/1 var(--font);color:var(--blue);padding:0}
+.sd button.gv{color:var(--label)}
+.sd button.br{border-right:2px solid var(--label-3)}.sd button.bb{border-bottom:2px solid var(--label-3)}
+.sd button.sel{background:var(--tint-soft)}
+.sd button.bad{color:var(--red);background:var(--red-soft)}
+.sd-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--sp-2);width:min(100%,420px)}
+.sd-pad button{min-height:48px;border:0;border-radius:var(--r-md);background:var(--fill);font:600 20px/1 var(--font);color:var(--label);display:grid;place-items:center}
+.sd-pad button:active{background:var(--fill-2)}
+.mm{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2);width:min(100%,400px)}
+.mm button{aspect-ratio:1;border:0;border-radius:var(--r-md);background:linear-gradient(160deg,var(--brand-a),var(--brand-b));font-size:34px;display:grid;place-items:center;transition:transform var(--d-mid) var(--spring),background var(--d-fast)}
+.mm button.open{background:var(--bg-2);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--sep);transform:rotateY(180deg)}
+.mm button.open span{transform:rotateY(180deg)}
+.mm button.ok{background:var(--green-soft);box-shadow:none;transform:none}
+.mm button.ok span{transform:none}
+
+/* fotoğraf duvarı */
+.eg-wall{position:relative;aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;background:#000;margin:0 calc(-1 * var(--gut))}
+@media (min-width:700px){.eg-wall{margin:0}}
+.eg-wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s ease}
+.eg-wall:fullscreen{border-radius:0}
+.eg-wcap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-6) var(--sp-4) var(--sp-3);background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);color:#fff;font:var(--t-fn)}
+.eg-wcap span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eg-like{display:flex;align-items:center;gap:4px;min-height:40px;padding:0 var(--sp-3);border:0;border-radius:99px;background:rgba(255,255,255,.18);color:#fff}
+.eg-like .ic{width:20px;height:20px}
+.eg-like em{font-style:normal;font:var(--t-sub);font-weight:600}
+.eg-like.on{color:#FF6B81}.eg-like.on .ic{fill:currentColor}
+.eg-wall .lb-nav{display:grid}
+
+/* ============ Salon / TV ekranı ============ */
+body.salon-on .side,body.salon-on .top,body.salon-on .bnav,body.salon-on .mini,body.salon-on #offline{display:none!important}
+body.salon-on main{max-width:none;padding:0}
+body.salon-on{overflow:hidden}
+.sl{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.2vw;padding:3vw;background:#0B0D12;color:#F2F3F5;font-size:1.25vw;z-index:50}
+.sl small{display:block;font-size:.9em;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3em}
+.sl-a,.sl-b{display:flex;flex-direction:column;gap:1.6vw;min-height:0}
+.sl-clock b{display:block;font:700 7vw/1 var(--font-d);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sl-clock span{font-size:1.6vw;color:rgba(255,255,255,.7)}
+.sl-cd{padding:1.2vw 1.6vw;border-radius:1.2vw;background:rgba(233,180,76,.12);box-shadow:inset .3vw 0 0 #E9B44C}
+.sl-cd b{font:700 3vw/1.1 var(--font-d);color:#F3C86E}
+.sl-note{padding:1.2vw 1.6vw;border-radius:1.2vw;background:rgba(255,255,255,.06)}
+.sl-note p{font-size:1.6vw;white-space:pre-wrap;line-height:1.35}
+.sl-note p.mut{color:rgba(255,255,255,.45)}
+.sl-note.ed{cursor:pointer}
+.sl-post{display:flex;gap:.8vw;align-items:flex-start;padding:.9vw 1.2vw;border-radius:1vw;background:rgba(255,255,255,.04)}
+.sl-post.pin{background:rgba(255,179,64,.12)}
+.sl-post .ic{width:1.6vw;height:1.6vw;color:#FFB340;flex:0 0 auto}
+.sl-post b{font-size:1vw;color:rgba(255,255,255,.6);font-weight:600}
+.sl-post p{font-size:1.4vw;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sl-ph{position:relative;flex:1;min-height:0;border-radius:1.4vw;overflow:hidden;background:#000}
+.sl-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.sl-ph span{position:absolute;left:0;right:0;bottom:0;padding:2vw 1.4vw 1vw;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);font-size:1.2vw}
+.sl-ph0{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1vw;color:#E9B44C}
+.sl-ph0 .ic{width:6vw;height:6vw}
+.sl-ph0 b{font-size:2.4vw;color:#fff}
+.sl-l{display:flex;align-items:center;gap:1vw;padding:.9vw 1.2vw;border-radius:1vw;background:rgba(255,255,255,.06);font-size:1.4vw}
+.sl-l .ic{width:2vw;height:2vw;flex:0 0 auto}
+.sl-l.pink .ic{color:#E93D82}.sl-l.red .ic{color:#E5484D}.sl-l.orange .ic{color:#F76B15}.sl-l.purple .ic{color:#9E8CFC}
+.sl-qr{display:flex;align-items:center;gap:1.2vw}
+.sl-qr .qrbox{width:8vw;height:8vw;padding:.5vw;border-radius:.8vw;box-shadow:none}
+.sl-qr b{display:block;font-size:1.4vw}
+.sl-qr span{display:block;font:600 1.3vw/1.3 var(--mono);color:#F3C86E}
+.sl-qr small{margin:.3em 0 0;text-transform:none;letter-spacing:0}
+.sl-x{position:fixed;top:1vw;right:1vw;opacity:.25;color:#fff}
+.sl-x:hover{opacity:1;background:rgba(255,255,255,.1)}
+@media (max-aspect-ratio:1/1){.sl{grid-template-columns:1fr;font-size:3vw;overflow:auto}.sl-clock b{font-size:16vw}.sl-cd b{font-size:7vw}.sl-ph{min-height:50vw}}
+#slCd,#slPosts,#slLive{display:flex;flex-direction:column;gap:1vw}
+.sl-a{overflow:hidden}
+
+/* ============ Kendim için ============ */
+.ic.inl{width:15px;height:15px;vertical-align:-2px;margin-right:2px}
+/* kitap okuyucu */
+.rd{display:flex;flex-direction:column;gap:var(--sp-2);margin:calc(-1 * var(--sp-2)) calc(-1 * var(--gut)) 0}
+.rd-top{display:flex;align-items:center;gap:var(--sp-2);padding:0 var(--gut)}
+.rd-top div{flex:1;min-width:0}
+.rd-top b{display:block;font:var(--t-hl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-top small{font:var(--t-fn);color:var(--label-2)}
+.rd-f{width:100%;height:calc(100vh - var(--toph) - var(--navh) - 150px);height:calc(100dvh - var(--toph) - var(--navh) - 150px);border:0;background:var(--bg-2)}
+.rd-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:0 var(--gut)}
+.rd-bar span{font:var(--t-fn);color:var(--label-2)}
+@media (min-width:960px){.rd{margin:0}.rd-f{border-radius:var(--r-lg);height:calc(100vh - var(--toph) - 170px)}.rd-top,.rd-bar{padding:0}}
+/* günlük ve giden kutusu */
+.jr,.ob{margin-bottom:var(--sp-3)}
+.jr-h{display:flex;align-items:center;gap:var(--sp-2)}
+.jr-h b{flex:1;font:var(--t-hl)}
+.jr-h small{font:var(--t-fn);color:var(--label-3)}
+.jr-m{font-size:22px}
+.jr-t{white-space:pre-wrap;overflow-wrap:anywhere;font:var(--t-body);margin-top:var(--sp-2)}
+.jr-moods{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.jr-moods button{width:46px;height:46px;border:0;border-radius:12px;background:var(--fill);font-size:24px}
+.jr-moods button.on{background:var(--tint-soft);box-shadow:inset 0 0 0 2px var(--tint)}
+.ob.sent{opacity:.65}
+.ob-f{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.ob .eg-acts{justify-content:flex-start;flex-wrap:wrap}
+.ob label.btn{cursor:pointer}
+.ob-p .uitem{padding:var(--sp-2) 0;box-shadow:none}
+/* kelime kartları */
+.kw-rev{display:flex;align-items:center;gap:var(--sp-2);font:var(--t-sub);color:var(--label-2);margin:0 0 var(--sp-4);min-height:var(--hit)}
+.kw-rev input{width:20px;height:20px;accent-color:var(--tint)}
+.kw-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);width:100%;min-height:240px;padding:var(--sp-6);border:0;border-radius:var(--r-xl);background:var(--bg-2);box-shadow:var(--shadow-1);text-align:center;color:var(--label)}
+.kw-card small{font:var(--t-fn);color:var(--label-3)}
+.kw-card b{font:var(--t-t1);letter-spacing:-.02em}
+.kw-ans{font:var(--t-call);color:var(--label-3)}
+.kw-ans.on{font:var(--t-t2);color:var(--tint)}
+.kw-btns{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-top:var(--sp-4)}
+/* vardiya ve uyku */
+.kw-next{display:flex;flex-direction:column;gap:2px;margin-bottom:var(--sp-2)}
+.kw-next small{font:var(--t-cap);text-transform:uppercase;letter-spacing:.04em;color:var(--label-3)}
+.kw-next b{font:var(--t-t2)}
+.kw-next span{font:var(--t-sub);color:var(--label-2)}
+.kw-next.on{box-shadow:var(--shadow-1),inset 4px 0 0 var(--tint)}
+.kw-add{gap:var(--sp-2)}
+.kw-add select{flex:1;min-height:36px}
+.kw-sleep{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap}
+.kw-sleep b{display:block;font:var(--t-hl)}
+.kw-sleep small{font:var(--t-fn);color:var(--label-2)}
+.kw-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--sp-2);height:140px;margin-top:var(--sp-5);align-items:end}
+.kw-bars div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.kw-bars i{width:100%;max-width:28px;border-radius:6px 6px 2px 2px;background:#6E56CF;min-height:2px}
+.kw-bars b{font:var(--t-cap);color:var(--label-2);order:-1}
+.kw-bars small{font:var(--t-cap);color:var(--label-3)}
+/* antrenman */
+.wo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-3);padding:var(--sp-6) 0}
+.wo small{font:var(--t-fn);color:var(--label-3)}
+.wo h2{font:var(--t-lt)}
+.wo-t{font:700 120px/1 var(--font-d);font-variant-numeric:tabular-nums;color:#E5484D;letter-spacing:-.04em}
+.wo.rest .wo-t{color:var(--green)}
+.wo .eg-timer{width:100%;max-width:420px}
+.wo-n{font:var(--t-body);color:var(--label-2)}
+.wo-b{display:flex;align-items:center;gap:var(--sp-5);margin-top:var(--sp-3)}
+.wo-go{min-width:160px}
+
+/* ============ Telsiz ============ */
+.tz-card{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-6) var(--sp-4);border-radius:var(--r-xl);background:var(--bg-2);box-shadow:var(--shadow-1);text-align:center}
+.tz-card small{font:var(--t-cap);text-transform:uppercase;letter-spacing:.04em;color:var(--label-3)}
+.tz-s{font:var(--t-t2)}
+.tz-s.me{color:#E5484D}.tz-s.rx{color:var(--green)}
+.tz-card>span{font:var(--t-fn);color:var(--label-2);min-height:18px}
+.tz-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-2);width:min(64vw,240px);aspect-ratio:1;margin:var(--sp-5) 0;border:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#2B303B,#14171D);color:#fff;font:var(--t-hl);box-shadow:0 12px 40px rgba(0,0,0,.25),inset 0 0 0 6px rgba(255,255,255,.06);
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform var(--d-fast) var(--spring),background var(--d-fast)}
+.tz-btn .ic{width:56px;height:56px;stroke-width:1.6}
+.tz-btn span{font:var(--t-sub);opacity:.8}
+.tz-btn.on{background:radial-gradient(circle at 50% 35%,#F06A6F,#C5303A);transform:scale(.96);box-shadow:0 0 0 12px rgba(229,72,77,.18),0 12px 40px rgba(229,72,77,.35)}
+.tz-btn:disabled{opacity:.45}
+
+.tz-rx{display:flex;align-items:center;gap:var(--sp-2);font:var(--t-fn);color:var(--label-3);margin-bottom:var(--sp-3)}
+.tz-rx i{width:10px;height:10px;border-radius:99px;background:var(--fill-3);transition:background .15s,box-shadow .15s}
+.tz-rx.on{color:var(--green)}
+.tz-rx.on i{background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+.tz-acts{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center}
+
+
+/* ---------- Gemi ---------- */
+.gm-tabs{display:flex;margin-bottom:var(--sp-4);overflow-x:auto;scrollbar-width:none}
+.gm-tabs > a{flex:1 0 auto;min-height:38px;gap:6px;font:var(--t-sub);color:var(--label)}
+.gm-tabs > a .ic{width:17px;height:17px}
+@media (max-width:560px){.gm-tabs > a span{display:none}.gm-tabs > a.on span{display:inline}}
+.gm-voy{padding:var(--sp-5);margin-bottom:var(--sp-4)}
+.gm-voy > small{font:var(--t-fn);color:var(--label-3);text-transform:uppercase;letter-spacing:.06em}
+.gm-voy > b{display:flex;align-items:center;gap:var(--sp-2);font:var(--t-t1);margin-top:4px;flex-wrap:wrap}
+.gm-voy > b .ic{width:22px;height:22px;color:var(--label-3)}
+.gm-big{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
+.gm-big > div{padding:var(--sp-3);border-radius:var(--r-md);background:var(--fill)}
+.gm-big b{display:block;font:var(--t-t2);font-variant-numeric:tabular-nums}
+.gm-big small{font:var(--t-fn);color:var(--label-2)}
+.gm-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.gm-l{display:flex;flex-direction:column;gap:4px;font:var(--t-fn);color:var(--label-2)}
+.gm-clock{text-align:center;padding:var(--sp-6) var(--sp-4);margin-bottom:var(--sp-4)}
+.gm-clock small{font:var(--t-fn);color:var(--label-3);text-transform:uppercase;letter-spacing:.06em}
+.gm-clock b{display:block;font:700 56px/1.05 var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:var(--sp-2) 0}
+.gm-clock span{font:var(--t-body);color:var(--label-2)}
+.gm-warn{display:flex;gap:var(--sp-2);align-items:center;justify-content:center;margin:var(--sp-3) 0 0;font:var(--t-fn);color:var(--orange)}
+.gm-warn .ic{width:16px;height:16px;flex:none}
+.gm-ib{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none;margin-right:var(--sp-3)}
+.gm-ib .ic{width:18px;height:18px}
+.gm-ib.fw{background:var(--orange)}.gm-ib.bw{background:var(--blue)}.gm-ib.an{background:var(--red)}
+.gm-at{white-space:pre-wrap}
+.gm-w .gm-wt{display:flex;flex-direction:column;align-items:center;min-width:52px;margin-right:var(--sp-3);font-variant-numeric:tabular-nums}
+.gm-w .gm-wt b{font:var(--t-hl)}
+.gm-w .gm-wt small{font:var(--t-fn);color:var(--label-3)}
+.gm-w.on{background:color-mix(in srgb,var(--green) 12%,transparent)}
+.gm-w.mine .ct > b{color:var(--tint)}
+.gm-w em{font:600 11px/1 var(--font);font-style:normal;color:#fff;background:var(--green);border-radius:99px;padding:3px 7px;margin-left:6px;vertical-align:2px}
+.inp.sm{width:auto;min-height:34px;padding:4px 10px}
+.gm-acc{display:block}
+.gm-acc summary{display:flex;align-items:center;gap:var(--sp-3);cursor:pointer;list-style:none;width:100%}
+.gm-acc summary::-webkit-details-marker{display:none}
+.gm-acc.paid summary .cv b{color:var(--label-3);text-decoration:line-through}
+.gm-accb{padding:var(--sp-2) 0 var(--sp-1);display:flex;flex-direction:column;gap:6px}
+.gm-accb > div{display:flex;align-items:center;gap:var(--sp-2);font:var(--t-fn);color:var(--label-2)}
+.gm-accb > div span{flex:1}
+.gm-paid{display:flex;align-items:center;gap:var(--sp-2);font:var(--t-sub);margin-top:var(--sp-2)}
+.gm-iadd{display:grid;grid-template-columns:1fr 100px auto;gap:var(--sp-2)}
+.cell .cv{font:var(--t-body);color:var(--label-2);margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+.sl-voy{padding:var(--sp-4);border-radius:var(--r-lg);background:rgba(255,255,255,.06);margin-bottom:var(--sp-3)}
+.sl-voy small{font:600 15px/1.3 var(--font);color:rgba(255,255,255,.65)}
+.sl-voy > div{display:flex;gap:var(--sp-5);flex-wrap:wrap;margin-top:6px;font:22px/1.3 var(--font)}
+.sl-voy b{font-weight:700}
+.sl-voy p{margin:6px 0 0;color:rgba(255,255,255,.75)}
+#slGm{display:flex;flex-direction:column;gap:var(--sp-2);margin-bottom:var(--sp-2)}
+#slGm:empty{display:none}
+#slGm .sl-l{margin:0}
+/* telsiz: anons ve sesli mesaj */
+.tz-an{width:100%;margin:var(--sp-3) 0 0;background:var(--red);touch-action:none;user-select:none;-webkit-user-select:none}
+.tz-an.on{filter:brightness(1.15);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}
+.tz-vm{padding:var(--sp-4);margin-bottom:var(--sp-3)}
+.tz-vmnew{display:grid;grid-template-columns:1fr auto;gap:var(--sp-2)}
+.tz-vmh{display:flex;gap:var(--sp-2);align-items:flex-start;margin:var(--sp-2) 0 0;font:var(--t-fn);color:var(--label-2)}
+.tz-vmh .ic{width:16px;height:16px;flex:none;margin-top:1px}
+.tz-vmrec{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.tz-vmrec i{width:12px;height:12px;border-radius:99px;background:var(--red);animation:tzRec 1s infinite}
+.tz-vmrec b{font:var(--t-t2);font-variant-numeric:tabular-nums}
+.tz-vmrec span{flex:1;font:var(--t-fn);color:var(--label-2)}
+@keyframes tzRec{50%{opacity:.25}}
+.tz-vmi .tz-vp{margin-right:var(--sp-3);background:var(--fill);color:var(--tint)}
+.tz-vmi .tz-vp.on{background:var(--tint);color:#fff}
+.tz-vmi.new .ct > b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--red);margin-left:6px;vertical-align:2px}
+/* fotoğraf yedeği */
+.kb-off{display:flex;gap:var(--sp-3);padding:var(--sp-5)}
+.kb-off > .ic{width:28px;height:28px;color:var(--tint);flex:none}
+.kb-off p{margin:4px 0 var(--sp-3);color:var(--label-2)}
+.kb-st{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4);margin-bottom:var(--sp-3)}
+.kb-st .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--fill-3);color:var(--label-2);flex:none}
+.kb-st.on .ib{background:#0D9488;color:#fff}
+.kb-st b{display:block;font:var(--t-hl)}
+.kb-st small{font:var(--t-fn);color:var(--label-2)}
+.kb-bar{height:6px;border-radius:99px;background:var(--fill);overflow:hidden;margin:0 0 var(--sp-3)}
+.kb-bar i{display:block;height:100%;background:#0D9488;transition:width .3s}
+.eg-live.purple{--c:#8E4EC6}
+#gmB .group + .btn,#gmB .group + button{margin-top:var(--sp-3)}
+#gmB > .card.eg-form{margin-bottom:var(--sp-3)}
+
 </style>
 </head>
 <body>
@@ -1083,7 +1446,29 @@ const P = {
   send:'<path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
   swap:'<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 12l4 4-4 4"/><path d="M21 16H7"/>',
   laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/>',
-  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  popcorn:'<path d="M6 9l1.6 11.2a1 1 0 0 0 1 .8h6.8a1 1 0 0 0 1-.8L18 9"/><path d="M5 9h14M9.5 9l.5 12M14.5 9l-.5 12"/><path d="M7 9a2.5 2.5 0 0 1 1-4.6 3 3 0 0 1 4-1.4 3 3 0 0 1 4 1.4A2.5 2.5 0 0 1 17 9"/>',
+  speaker:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.5"/><path d="M12 7h.01"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  gamepad:'<rect x="2" y="7" width="20" height="11" rx="4.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>',
+  images:'<rect x="3" y="5" width="15" height="13" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v11"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M18 15l-4-4-8 7"/>',
+  poll:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3v3a5 5 0 0 0 10 0V3M7 21v-3a5 5 0 0 1 10 0v3"/>',
+  cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8"/><path d="M12 5.5a1.2 1.2 0 0 0 1-1.8L12 2l-1 1.7a1.2 1.2 0 0 0 1 1.8z"/>',
+  heart:'<path d="M12 20s-7.5-4.6-9-9.3A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 4.1C19.5 15.4 12 20 12 20z"/>',
+  hash:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>',
+  radio:'<rect x="6" y="7" width="12" height="15" rx="2.5"/><path d="M10 7V2M9.5 12h5M9.5 15.5h5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  bookopen:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  notebook:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12.5 8H16M12.5 12H16"/>',
+  dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  cards:'<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v12"/><path d="M8.5 11.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z"/>',
+  compass:'<circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  megaphone:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>',
+  cart:'<path d="M3 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  cloud:'<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M12 15.5v-5M9.8 12.5 12 10.3l2.2 2.2"/>'
 };
 const icon = (n, cls) => `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 
@@ -1181,7 +1566,7 @@ function doneBadge(path){ const p=prog(path); return p&&p.done ? `<div class="pc
 // ---------- Dil ----------
 // İngilizce sayfa derleme anında üretilir (web_src/en.json); LANG ve SRV orada değiştirilir.
 const LANG = 'en';
-const SRV = {"Aktarım bulunamadı (süresi dolmuş olabilir)":"Transfer not found (it may have expired)","Aktarım bulunamadı":"Transfer not found","Aktarım iptal edildi":"Transfer cancelled","Android uygulaması bu sürümde yok":"The Android app isn’t in this version","Ayar değiştirilemedi: ":"Couldn’t change the setting: ","Ayarlar kaydedilemedi: ":"Couldn’t save settings: ","Bağlantı yenileniyor, birkaç saniye sonra tekrar dene":"Reconnecting, try again in a few seconds","Biraz yavaş: 5 saniyede bir mesaj":"Slow down: one message every 5 seconds","Bu aktarım sana değil":"This transfer isn’t for you","Bu dosya buradan silinemez":"This file can’t be deleted here","Bu işlem yalnızca laptoptan yapılabilir":"This can only be done on the laptop","Bu klasör zaten ekli":"This folder is already added","Bu klasör zaten portal klasörünün içinde":"This folder is already inside the portal folder","Dosya bulunamadı (süresi dolmuş ya da iptal edilmiş olabilir)":"File not found (it may have expired or been cancelled)","Dosya bulunamadı":"File not found","Dosya henüz gelmedi; biraz sonra tekrar dene":"The file hasn’t arrived yet; try again shortly","Dosyalar hazır değil":"Files aren’t ready","Ek klasördeki dosyalar buradan silinemez":"Files in extra folders can’t be deleted here","Geçerli bir klasör yolu gerekli":"A valid folder path is needed","Geçersiz bölüm":"Invalid section","Geçersiz istek kaynağı":"Invalid request origin","Gönderen aktarımı iptal etti":"The sender cancelled the transfer","Gönderilecek bir şey yok":"Nothing to send","Klasör açılamadı":"Couldn’t open the folder","Klasör bulunamadı: ":"Folder not found: ","Kütüphanedeki dosya bulunamadı":"Library file not found","Laptopta yer kalmadı, aktarım durduruldu":"The laptop is out of space; transfer stopped","Laptopta yer kalmadı, yükleme durduruldu":"The laptop is out of space; upload stopped","Laptopta yeterli boş yer yok":"Not enough free space on the laptop","Mesaj boş":"Message is empty","Mesaj çok uzun (en fazla 1000 karakter)":"Message too long (max 1000 characters)","Pano kapalı":"The board is off","Portal klasörünü içeren bir klasör eklenemez. Alt klasörlerden birini seç.":"A folder containing the portal folder can’t be added. Choose one of its subfolders.","Seçilen cihaz artık bağlı değil":"The selected device is no longer connected","Silinemedi: ":"Couldn’t delete: ","Sürücü bulunamadı (USB takılı mı?)":"Drive not found (is the USB stick plugged in?)","Sürücü kökü seçtin: diskteki her şey telefonlara açılır. Mümkünse bir alt klasör seç.":"You chose a whole drive: everything on it becomes visible to phones. Choose a subfolder if you can.","Yedeklenemedi (":"Backup failed (","Yükleme şu an kapalı":"Uploads are off right now","Çok fazla dosya ya da alıcı":"Too many files or recipients","Çok fazla süren aktarım var; birkaçı bitince tekrar dene":"Too many transfers in progress; try again when some finish","Çok fazla yanlış deneme. 1 dakika bekle.":"Too many wrong attempts. Wait 1 minute.","Şifre 6–20 karakter olmalı":"The password must be 6–20 characters","Şifre gerekli":"Password required","Şifre yanlış":"Wrong password","laptopa yazılamadı (disk dolu olabilir)":"couldn’t write to the laptop (the disk may be full)","bağlantı koptu":"connection lost","dosya boyutu uyuşmuyor":"file size doesn’t match","geçersiz istek":"invalid request","geçersiz profil adı":"invalid profile name","Dosya çok büyük (en fazla ":"File too large (max "};
+const SRV = {"Aktarım bulunamadı (süresi dolmuş olabilir)":"Transfer not found (it may have expired)","Aktarım bulunamadı":"Transfer not found","Aktarım iptal edildi":"Transfer cancelled","Android uygulaması bu sürümde yok":"The Android app isn’t in this version","Ayar değiştirilemedi: ":"Couldn’t change the setting: ","Ayarlar kaydedilemedi: ":"Couldn’t save settings: ","Bağlantı yenileniyor, birkaç saniye sonra tekrar dene":"Reconnecting, try again in a few seconds","Biraz yavaş: 5 saniyede bir mesaj":"Slow down: one message every 5 seconds","Bu aktarım sana değil":"This transfer isn’t for you","Bu dosya buradan silinemez":"This file can’t be deleted here","Bu işlem yalnızca laptoptan yapılabilir":"This can only be done on the laptop","Bu klasör zaten ekli":"This folder is already added","Bu klasör zaten portal klasörünün içinde":"This folder is already inside the portal folder","Dosya bulunamadı (süresi dolmuş ya da iptal edilmiş olabilir)":"File not found (it may have expired or been cancelled)","Dosya bulunamadı":"File not found","Dosya henüz gelmedi; biraz sonra tekrar dene":"The file hasn’t arrived yet; try again shortly","Dosyalar hazır değil":"Files aren’t ready","Ek klasördeki dosyalar buradan silinemez":"Files in extra folders can’t be deleted here","Geçerli bir klasör yolu gerekli":"A valid folder path is needed","Geçersiz bölüm":"Invalid section","Geçersiz istek kaynağı":"Invalid request origin","Gönderen aktarımı iptal etti":"The sender cancelled the transfer","Gönderilecek bir şey yok":"Nothing to send","Klasör açılamadı":"Couldn’t open the folder","Klasör bulunamadı: ":"Folder not found: ","Kütüphanedeki dosya bulunamadı":"Library file not found","Laptopta yer kalmadı, aktarım durduruldu":"The laptop is out of space; transfer stopped","Laptopta yer kalmadı, yükleme durduruldu":"The laptop is out of space; upload stopped","Laptopta yeterli boş yer yok":"Not enough free space on the laptop","Mesaj boş":"Message is empty","Mesaj çok uzun (en fazla 1000 karakter)":"Message too long (max 1000 characters)","Pano kapalı":"The board is off","Portal klasörünü içeren bir klasör eklenemez. Alt klasörlerden birini seç.":"A folder containing the portal folder can’t be added. Choose one of its subfolders.","Seçilen cihaz artık bağlı değil":"The selected device is no longer connected","Silinemedi: ":"Couldn’t delete: ","Sürücü bulunamadı (USB takılı mı?)":"Drive not found (is the USB stick plugged in?)","Sürücü kökü seçtin: diskteki her şey telefonlara açılır. Mümkünse bir alt klasör seç.":"You chose a whole drive: everything on it becomes visible to phones. Choose a subfolder if you can.","Yedeklenemedi (":"Backup failed (","Yükleme şu an kapalı":"Uploads are off right now","Çok fazla dosya ya da alıcı":"Too many files or recipients","Çok fazla süren aktarım var; birkaçı bitince tekrar dene":"Too many transfers in progress; try again when some finish","Çok fazla yanlış deneme. 1 dakika bekle.":"Too many wrong attempts. Wait 1 minute.","Şifre 6–20 karakter olmalı":"The password must be 6–20 characters","Şifre gerekli":"Password required","Şifre yanlış":"Wrong password","laptopa yazılamadı (disk dolu olabilir)":"couldn’t write to the laptop (the disk may be full)","bağlantı koptu":"connection lost","dosya boyutu uyuşmuyor":"file size doesn’t match","geçersiz istek":"invalid request","geçersiz profil adı":"invalid profile name","Dosya çok büyük (en fazla ":"File too large (max ","Soru ve 2–6 seçenek gerekli":"A question and 2–6 options are required","Anket bulunamadı ya da kapalı":"Poll not found or closed","Bunu yalnızca anketi açan cihaz ya da laptop yapabilir":"Only the device that opened the poll, or the laptop, can do this","Başlık ve geçerli bir tarih gerekli":"A title and a valid date are required","Bunu yalnızca ekleyen cihaz ya da laptop kaldırabilir":"Only the device that added it, or the laptop, can remove it","Ad ve geçerli bir gün/ay gerekli":"A name and a valid day/month are required","geçersiz skor":"invalid score","Film gecesi bitti":"Movie night has ended","Sıra dolu (en fazla 100 şarkı)":"The queue is full (100 songs max)","Şarkıyı yalnızca laptop ya da ekleyen geçebilir":"Only the laptop or whoever added the song can skip it","Soru paketi bulunamadı":"Question pack not found","Şu an başka bir yarışma sürüyor":"Another quiz is in progress","Şu an yarışma yok":"There's no quiz right now","Yarışma dolu":"The quiz is full","Cevap alınamadı":"Answer not accepted","Bunu yalnızca yarışmayı başlatan yapabilir":"Only whoever started the quiz can do this","Biraz yavaş: 2 saniyede bir ekleyebilirsin":"Slow down: you can add once every 2 seconds","Boş not kaydedilmez":"An empty entry can’t be saved","Günlük dolu":"Journal is full","Giden kutusu dolu":"Outbox is full","Kaydedilemedi":"Couldn’t save","Dosya çok büyük":"File too large","Mesaj bulunamadı":"Message not found","Giden kutusu dolu (en fazla 4 GB)":"Outbox is full (4 GB max)","Laptopta yer kalmadı":"The laptop is out of space","Yükleme yarıda kaldı":"Upload was interrupted","Kitap açılamadı":"Couldn’t open the book","Kitap okunamadı: ":"Couldn’t read the book: ","Konuşma süresi doldu":"Talk session expired","geçersiz ses":"invalid audio","akış desteklenmiyor":"streaming not supported"};
 function srvMsg(s){
   if (!s || LANG === 'tr') return s;
   if (SRV[s]) return SRV[s];
@@ -1226,7 +1611,7 @@ function softReload(n){ // n: zincirin kaçıncı denemesi
   clearTimeout(softT);
   if (n > 8) return;
   softT = setTimeout(async () => {
-    if (['izle','donustur','ayarlar','pano','yukle','aktar'].includes(route().head)) return;
+    if (['izle','donustur','ayarlar','pano','yukle','aktar','eglence','kendim','oku','salon','telsiz'].includes(route().head)) return;
     const old = S.lib, sig = old && libSig(old);
     await loadLib(false);
     if (S.lib && S.lib !== old && libSig(S.lib) !== sig) render();
@@ -1239,7 +1624,7 @@ async function softRefresh(force){
   await refreshInfo(); if (!S.info) return;
   if (acc().general) await loadLib(false);
   const h = route().head;
-  const busy = ['izle','donustur','ayarlar','pano','yukle','aktar'].includes(h);
+  const busy = ['izle','donustur','ayarlar','pano','yukle','aktar','eglence','kendim','oku','salon','telsiz'].includes(h);
   if (force || (!busy && ((S.lib ? libSig(S.lib) : '') !== before || JSON.stringify(S.info && S.info.addrs) !== info0))) render();
 }
 
@@ -1293,8 +1678,8 @@ function route(){
   return { head: dec(parts[0]||''), arg: parts.slice(1).map(dec).join('/') };
 }
 const TITLES = {'':'Anchorbox', filmler:'Films', diziler:'Series', dizi:'Series', izle:'Player', muzik:'Music', album:'Album', fotograflar:'Photos', foto:'Album',
-  kitaplar:'Books', belgeler:'Documents', araclar:'Tools', pano:'Board', aktar:'Transfer', yukle:'Upload', yuklenenler:'Uploads', donustur:'Convert', ayarlar:'Settings'};
-const DETAIL = new Set(['dizi','izle','album','foto']);
+  kitaplar:'Books', belgeler:'Documents', araclar:'Tools', pano:'Board', aktar:'Transfer', yukle:'Upload', yuklenenler:'Uploads', donustur:'Convert', ayarlar:'Settings', eglence:'Fun', kendim:'For me', oku:'Books', salon:'Lounge screen', telsiz:'Radio', gemi:'Ship'};
+const DETAIL = new Set(['dizi','izle','album','foto','oku']);
 function setTitle(t){ $('#ttl').textContent = t; document.title = (t && t !== 'Anchorbox' ? t + ' · ' : '') + 'Anchorbox'; }
 function activeKey(head, arg){
   switch(head){
@@ -1302,6 +1687,7 @@ function activeKey(head, arg){
     case 'izle': return arg.startsWith('dizi/') ? 'diziler' : 'filmler';
     case 'album': return 'muzik';
     case 'foto': return 'fotograflar';
+    case 'oku': return 'kendim';
     default: return head;
   }
 }
@@ -1313,6 +1699,9 @@ function parentHash(head, arg){
   }
   if (head === 'album') return '#/muzik';
   if (head === 'foto') return '#/fotograflar';
+  if (head === 'eglence' && arg) return arg.startsWith('oyun/') ? '#/eglence/oyunlar' : '#/eglence';
+  if (head === 'kendim' && arg) return arg.startsWith('antrenman/') ? '#/kendim/antrenman' : '#/kendim';
+  if (head === 'oku') return '#/kendim/oku';
   return '#/';
 }
 function goBack(){ const {head, arg} = route(); if (S.hist.length > 1) history.back(); else location.hash = parentHash(head, arg); }
@@ -1329,10 +1718,14 @@ function navItems(){
     {k:'kitaplar', t:'Books', ic:'book', n:n(l => l.books.length)},
     {g:'Documents', k:'belgeler', t:'Documents', ic:'doc', n:locked ? null : n(l => l.docs.length), lock:locked},
     {k:'araclar', t:'Tools', ic:'gauge', n:locked ? null : n(l => l.tools.length), lock:locked},
+    {g:'Ship', k:'gemi', t:'Ship', ic:'anchor'},
     {g:'Sharing', k:'aktar', t:'Transfer', ic:'swap', n:AK.pend || null},
+    {k:'telsiz', t:'Radio', ic:'radio'},
     {k:'pano', t:'Board', ic:'chat', on:!!info.board_on},
     {k:'yukle', t:'Upload', ic:'upload', on:!!info.uploads_on},
     {k:'yuklenenler', t:'Uploads', ic:'inbox', n:n(l => l.uploads.length)},
+    {g:'Fun', k:'eglence', t:'Fun', ic:'star'},
+    {k:'kendim', t:'For me', ic:'user'},
     {g:'Laptop', k:'donustur', t:'Convert', ic:'convert', on:isLocal},
     {k:'ayarlar', t:'Settings', ic:'gear', on:isLocal}
   ].filter(i => i.on === undefined || i.on);
@@ -1345,6 +1738,7 @@ function drawSide(key){
     html += `<a class="ni ${key === i.k ? 'on' : ''}" href="#/${i.k}" ${key === i.k ? 'aria-current="page"' : ''}>${icon(i.ic)}<span>${i.t}</span>${i.lock ? icon('lock','lk') : (i.n != null ? `<span class="n">${i.n}</span>` : '')}</a>`;
   });
   html += `<div class="sb-foot"><button class="ni" id="sbQr">${icon('qr')}<span>Connect a phone</span></button>
+    <a class="ni" href="#/salon">${icon('tv')}<span>Lounge screen</span></a>
     <button class="ni" id="sbPrefs">${icon('gear')}<span>Preferences</span><span class="n">${esc(themeLabel())}</span></button>
     <div class="sb-ver">Version ${esc((S.info && S.info.version) || '')} · no internet needed</div></div>`;
   $('#side').innerHTML = html;
@@ -1360,7 +1754,7 @@ function drawBnav(key){
   $('#bnMore').onclick = openMenu;
 }
 function drawChrome(){
-  const {head, arg} = route(), key = activeKey(head, arg), detail = DETAIL.has(head);
+  const {head, arg} = route(), key = activeKey(head, arg), detail = DETAIL.has(head) || ((head === 'eglence' || head === 'kendim') && !!arg);
   drawSide(key); drawBnav(key);
   $('#backBtn').hidden = !detail;
   const home = head === '' && !S.q;
@@ -1414,6 +1808,12 @@ function render(){
     case 'aktar': return renderAktar();
     case 'yuklenenler': return renderFiles(S.lib.uploads, 'Uploads', 'inbox', D('uploads'), 'Files sent from phones with the Upload tab.', isLocal);
     case 'yukle': return renderUpload();
+    case 'eglence': return renderEg(arg);
+    case 'salon': return renderSalon();
+    case 'telsiz': return renderTelsiz();
+    case 'gemi': return renderGemi(arg);
+    case 'kendim': return renderKendim(arg);
+    case 'oku': return renderReader(arg);
     case 'donustur': return isLocal ? renderConvert() : notFound();
     case 'ayarlar': return isLocal ? renderSettings() : notFound();
     default: return notFound();
@@ -1549,7 +1949,9 @@ function openMenu(){
   const w = openSheet(`<h3>More</h3>
     ${grp('Library', pick(['fotograflar', 'diziler', 'kitaplar'], 'var(--orange)'))}
     ${grp('Documents', pick(['belgeler', 'araclar'], 'var(--blue)'))}
-    ${grp('Sharing', pick(['pano', 'yukle', 'yuklenenler'], 'var(--green)'))}
+    ${grp('Ship', pick(['gemi'], 'var(--tint)'))}
+    ${grp('Fun and me', pick(['eglence'], '#E5484D') + pick(['kendim'], '#30A46C'))}
+    ${grp('Sharing', pick(['telsiz', 'pano', 'yukle', 'yuklenenler'], 'var(--green)'))}
     ${grp('Laptop', pick(['donustur', 'ayarlar'], 'var(--label-3)'))}
     <p class="gh">This device</p><div class="group">
       <button class="cell ic-l" id="mlQr"><span class="ib" style="--c:var(--tint)">${icon('qr')}</span><span class="ct"><b>Connect another phone</b><small>Show QR code</small></span>${icon('chev', 'chev')}</button>
@@ -1585,7 +1987,7 @@ function openInstall(){
 // ---------- Çek-yenile (telefon) ----------
 (function(){
   const el = $('#ptr'); let y0 = null, x0 = 0, dy = 0, on = false;
-  const skip = () => ['izle','pano','yukle','donustur','ayarlar','aktar'].includes(route().head) || document.body.classList.contains('noscroll') || !$('#np').hidden || !$('#lb').hidden;
+  const skip = () => ['izle','pano','yukle','donustur','ayarlar','aktar','eglence','kendim','oku','salon','telsiz','gemi'].includes(route().head) || document.body.classList.contains('noscroll') || !$('#np').hidden || !$('#lb').hidden;
   const reset = () => { on = false; y0 = null; el.classList.remove('pull', 'spin'); el.style.height = '0px'; el.innerHTML = ''; };
   window.addEventListener('touchstart', e => {
     if (e.touches.length !== 1 || window.scrollY > 0 || skip() || e.target.closest('.row, .chip-row, input, textarea')){ y0 = null; return; }
@@ -1714,6 +2116,7 @@ function renderHome(){
   const tip = (!standalone() && (isIOS || isAndroid) && !store.get('gp_tip', false))
     ? `<div class="tip" id="tipCard"><span class="ib">${icon('share')}</span><div><b>Use it like an app</b><p>Menu → <b>Add to home screen</b> opens the portal full screen.</p><button class="btn sm ghost" id="tipGo" style="margin-top:8px">How?</button></div><button class="ibtn sm x" id="tipX" aria-label="Close">${icon('x')}</button></div>` : '';
   view.innerHTML = `${missing}<div class="greet"><h1>${greeting()}</h1><p>${total ? `${L.films.length} films, ${eps} episodes, ${tracks} songs and ${photos} photos ready` : 'Portal is running'}</p></div>
+    <div id="homeGemi"></div><div id="homeEg"></div>
     <div class="home-top">${lead}${isLocal ? connectCard() : ''}</div>
     <div class="sh"><h2>Library</h2></div>
     <div class="tiles">${tiles.map(([k, ic, n, l]) => `<a class="tile" href="#/${k}"><span class="ib">${icon(ic)}</span><div><b>${n}</b><span>${l}</span></div></a>`).join('')}</div>
@@ -1728,6 +2131,8 @@ function renderHome(){
       <p class="lead" style="margin:6px 0 10px">The portal folder on the laptop has these folders. Put files in them, then press refresh:</p>
       <p class="lead">🎬 <code>${D('films')}</code> → <code>Film Adı (2019).mp4</code><br>📺 <code>${D('series')}</code> → <code>Dizi Adı/Season 01/Dizi Adı S01E01.mp4</code><br>🎵 <code>${D('music')}</code> → one folder per album<br>📷 <code>${D('photos')}</code> → one folder per album<br>📚 <code>${D('books')}</code>, 📄 <code>${D('docs')}</code>, ⚙️ <code>${D('tools')}</code> (your HTML tools)</p>
       <p class="lead" style="margin:0">Folders on another disk (SSD) can be added in <a href="#/ayarlar" style="color:var(--gold2)">Settings</a>.</p></div>` : ''}`;
+  egLoad().then(() => { const el = $('#homeEg'); if (el) el.innerHTML = egLive(); });
+  gmLoad().then(() => { const el = $('#homeGemi'); if (el) el.innerHTML = gmHome(); });
   const tg = $('#tipGo'); if (tg) tg.onclick = openInstall;
   const tx = $('#tipX'); if (tx) tx.onclick = () => { store.set('gp_tip', true); $('#tipCard').parentElement.remove(); };
   // sabitlenmiş duyuru (varsa)
@@ -1824,9 +2229,11 @@ function renderPlayer(arg){
         ${canPip ? `<button class="tb" id="tPip" aria-label="Picture in picture">${icon('pip')}</button>` : ''}
         ${vlcBtn.replace('class="btn vlc"', 'class="btn vlc sm"')}
         <button class="tb" id="tDone" aria-pressed="${!!(prog(it.path) || {}).done}">${icon('check')}<span id="tDoneL">${(prog(it.path) || {}).done ? 'Watched' : 'Mark watched'}</span></button>
+        <button class="tb" id="tParty">${icon('popcorn')}<span id="tPartyL">Start movie night</span></button>
         <a class="tb" href="${fileURL(it.path)}?dl=1">${icon('download')}<span>Download</span></a>
         <button class="tb" data-aksend="${esc(it.path)}" data-akname="${esc(it.path.split('/').pop())}" data-aksize="${it.size || 0}" aria-label="Send to another device">${icon('send')}<span>Send</span></button>
       </div>
+      <div id="partyBar" class="eg-pbar" hidden></div>
       <div id="vmsg" class="vmsg" hidden></div>
       <div id="resume" class="resume" hidden></div>
       <div class="wt"><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div>
@@ -1889,6 +2296,7 @@ function renderPlayer(arg){
   };
   document.addEventListener('keydown', onKey);
   S.ios.push({disconnect: () => document.removeEventListener('keydown', onKey)});
+  egPartyBind(vid, it, kind, title);
 }
 
 /* ===== 22-izleme.js ===== */
@@ -1962,7 +2370,10 @@ function playQueue(q, i, album, cover, shuffle){
 }
 function loadTrack(){
   const t = curTrack(); if (!t) return;
-  audio.src = fileURL(t.path); audio.play().catch(() => {});
+  audio.src = fileURL(t.path);
+  const sp = store.get('gp_apos', {})[t.path];
+  if (sp && sp > 30) audio.addEventListener('loadedmetadata', function f(){ audio.removeEventListener('loadedmetadata', f); if (audio.duration > 900 && sp < audio.duration - 30){ audio.currentTime = sp; toast(`${fmtTime(sp)} — resuming`, 2200, 'play'); } });
+  audio.play().catch(() => {});
   $('#mini').hidden = false; document.body.classList.add('hasmini');
   updateMini(); updateNP(); markPlaying(); setMedia(t);
 }
@@ -1980,6 +2391,7 @@ function stopPlayer(){
   audio.pause(); audio.removeAttribute('src'); audio.load(); AP.queue = []; AP.order = []; AP.pos = -1;
   $('#mini').hidden = true; document.body.classList.remove('hasmini'); closeNP(true); markPlaying();
   try{ if ('mediaSession' in navigator) navigator.mediaSession.metadata = null; }catch(e){}
+  appMedia(true);
 }
 function toggleShuffle(){
   AP.shuffle = !AP.shuffle; const cur = AP.order[AP.pos];
@@ -2020,16 +2432,28 @@ try{
     ms.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 10); });
   }
 }catch(e){}
-audio.addEventListener('play', () => { updateMini(); updateNP(); markPlaying(); });
-audio.addEventListener('pause', () => { updateMini(); updateNP(); markPlaying(); });
+audio.addEventListener('play', () => { updateMini(); updateNP(); markPlaying(); appMedia(); });
+audio.addEventListener('pause', () => { updateMini(); updateNP(); markPlaying(); appMedia(); });
+// Android uygulaması (1.1+): müzik çalarken arka planda kesilmez; bildirim ve kilit ekranından denetlenir
+function appMedia(stop){
+  try{ if (!window.GPApp || typeof GPApp.media !== 'function') return; const t = stop ? null : curTrack();
+    GPApp.media(!!t && !audio.paused, t ? trackName(t.title) : '', t ? (t.album || '') : ''); }catch(e){}
+}
+window.GPMedia = c => {
+  if (c === 'play') audio.play().catch(() => {}); else if (c === 'pause') audio.pause();
+  else if (c === 'next') stepTrack(1); else if (c === 'prev') stepTrack(-1); else if (c === 'stop') stopPlayer();
+};
 audio.addEventListener('ended', () => stepTrack(1, true));
 audio.addEventListener('error', () => { if (audio.getAttribute('src')){ toast('Couldn’t play this track, skipping to the next', 2200, 'alert'); setTimeout(() => stepTrack(1, true), 600); } });
 audio.addEventListener('loadedmetadata', updateProgress);
 let pgT = 0;
 audio.addEventListener('timeupdate', () => { if (pgT) return; pgT = setTimeout(() => { pgT = 0; updateProgress(); }, 250); });
 function setRange(el, v, max){ el.max = max; el.value = v; el.style.setProperty('--p', (max ? 100 * v / max : 0) + '%'); }
+let aposT = 0;
 function updateProgress(){
   const d = audio.duration, c = audio.currentTime || 0;
+  // 15 dakikadan uzun parçalarda (sesli kitap, podcast) kaldığın yer saklanır
+  if (d > 900 && Date.now() - aposT > 5000){ aposT = Date.now(); const t = curTrack(); if (t){ const A = store.get('gp_apos', {}); if (c > d - 30) delete A[t.path]; else A[t.path] = Math.floor(c); const ks = Object.keys(A); if (ks.length > 200) delete A[ks[0]]; store.set('gp_apos', A); } }
   $('#miniBar').style.width = (d && isFinite(d) ? 100 * c / d : 0) + '%';
   const s = $('#npSeek'); if (s && !s._drag){ setRange(s, c, isFinite(d) ? d : 0); $('#npCur').textContent = fmtTime(c); $('#npDur').textContent = isFinite(d) ? fmtTime(d) : '0:00'; }
   try{ if ('mediaSession' in navigator && isFinite(d) && d > 0) navigator.mediaSession.setPositionState({duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(c, d)}); }catch(e){}
@@ -2266,7 +2690,8 @@ function extClass(e){
   return '';
 }
 function fileRow(f, canDel){
-  return `<div class="fr"><a class="fmain" href="${fileURL(f.path)}" target="_blank" rel="noopener"><span class="fi ${extClass(f.ext)}">${esc((f.ext || '?').slice(0, 4))}</span>
+  const epub = (f.ext || '').toLowerCase() === 'epub';
+  return `<div class="fr"><a class="fmain" href="${epub ? '#/oku/' + encodeURIComponent(f.path) : fileURL(f.path)}" ${epub ? '' : 'target="_blank" rel="noopener"'}><span class="fi ${extClass(f.ext)}">${esc((f.ext || '?').slice(0, 4))}</span>
     <span class="ft"><b>${esc(f.name)}</b><span>${esc([fmtSize(f.size), dateShort(f.mtime)].filter(Boolean).join(' · '))}</span></span></a>
     <button class="fa" data-aksend="${esc(f.path)}" data-akname="${esc(f.name)}" data-aksize="${f.size || 0}" title="Send to another device" aria-label="Send with Transfer">${icon('send')}</button>
     <a class="fa" href="${fileURL(f.path)}?dl=1" title="Download" aria-label="Download">${icon('download')}</a>
@@ -2487,6 +2912,9 @@ function akStart(){
   });
   es.addEventListener('devs', e => { AK.devs = JSON.parse(e.data) || []; [...AK.pick].forEach(id => { if (!AK.devs.some(d => d.id === id)) AK.pick.delete(id); }); akRefresh(true); });
   es.addEventListener('tr', e => { const t = JSON.parse(e.data); akSpeed(t); AK.trs.set(t.id, t); akKick(t); akRefresh(); });
+  es.addEventListener('anons', e => { try{ gmOnAnons(JSON.parse(e.data)); }catch(x){} });
+  es.addEventListener('gemi', e => { try{ gmOnEvent(JSON.parse(e.data)); }catch(x){} });
+  es.addEventListener('vm', e => { try{ tzOnVm(JSON.parse(e.data)); }catch(x){} });
   es.addEventListener('offer', e => { const t = JSON.parse(e.data); AK.trs.set(t.id, t); akMaybePrompt(t); akRefresh(); });
   es.onerror = () => { AK.ok = false; akRefresh(true); if (es.readyState === 2){ AK.es = null; setTimeout(() => { if (acc().general) akStart(); }, 5000); } };
 }
@@ -3048,6 +3476,1323 @@ async function openBrowser(secs){
   go('');
 }
 
+/* ===== 80-eglence.js ===== */
+// ---------- Eğlence: anket, geri sayım, doğum günleri, film gecesi, ortak müzik, yarışma, oyunlar, fotoğraf duvarı ----------
+const EG = { st: null, off: 0, jbAudio: null, jbTimer: 0, jbPlaying: 0 };
+const egName = () => store.get('gp_name', '') || AK.name;
+async function egLoad(){
+  const t0 = Date.now();
+  try{ EG.st = await api('/api/eg?k=' + AK.key); EG.off = EG.st.now - (t0 + Date.now()) / 2; }catch(e){}
+  return EG.st;
+}
+async function egPost(act, body){
+  try{ EG.st = await api('/api/eg', {json: Object.assign({act, k: AK.key, name: egName()}, body || {})}); return EG.st; }
+  catch(e){ toast(e.message, 3000, 'alert'); throw e; }
+}
+const srvNow = () => Date.now() + EG.off;
+const pad = n => String(n).padStart(2, '0');
+
+// Eğlence bölümleri (merkez sayfasındaki kutular)
+const EGS = [
+  ['film', 'Movie night', 'popcorn', '#E5484D', 'On everyone’s phone at the same time'],
+  ['muzik', 'Shared music', 'speaker', '#8E4EC6', 'Queue songs and vote'],
+  ['yarisma', 'Quiz', 'trophy', '#F76B15', 'Answer on your phone, score points'],
+  ['oyunlar', 'Games', 'gamepad', '#12A594', '2048, Sudoku, Memory'],
+  ['duvar', 'Photo wall', 'images', '#0091FF', 'Slideshow and likes'],
+  ['anket', 'Polls', 'poll', '#3E63DD', 'Ask a question, everyone votes'],
+  ['gerisayim', 'Countdown', 'hourglass', '#C28B1E', 'How long until port or leave?'],
+  ['dogumgunu', 'Birthdays', 'cake', '#D6409F', 'Nobody gets forgotten'],
+  ['salon', 'Lounge screen', 'tv', '#1E1F24', 'For the TV in the mess room']
+];
+
+function renderEg(arg){
+  const [sub, ...rest] = (arg || '').split('/');
+  setTitle(sub ? ((EGS.find(e => e[0] === sub) || [])[1] || 'Fun') : 'Fun');
+  if (!EG.st) view.innerHTML = skeleton();
+  egLoad().then(() => {
+    if (route().head !== 'eglence' || route().arg !== (arg || '')) return;
+    switch(sub){
+      case '': return egHub();
+      case 'anket': return egPolls();
+      case 'gerisayim': return egCountdowns();
+      case 'dogumgunu': return egBirthdays();
+      case 'film': return egFilm();
+      case 'muzik': return egJukebox();
+      case 'yarisma': return egQuiz();
+      case 'oyunlar': return egGames();
+      case 'oyun': return egGame(rest[0]);
+      case 'duvar': return egWall();
+      default: notFound();
+    }
+  });
+}
+
+// ---------- Merkez ----------
+function egToday(){ const d = new Date(); return (EG.st ? EG.st.birthdays : []).filter(b => b.day === d.getDate() && b.month === d.getMonth() + 1); }
+function egCdText(at){
+  const s = Math.max(0, Math.floor(at - srvNow() / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return s <= 0 ? 'It’s here!' : d ? `${d} days ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk ${s % 60} sn`;
+}
+// Ana sayfa ve merkezde: süren etkinlikler (film gecesi, yarışma, doğum günü, en yakın geri sayım)
+function egLive(compact){
+  const st = EG.st; if (!st) return '';
+  const out = [];
+  if (st.party && st.party.active) out.push(`<a class="eg-live red" href="${egPartyHref(st.party)}">${icon('popcorn')}<span><b>Movie night is on</b><small>${esc(st.party.title)} · ${esc(st.party.by)}</small></span><span class="go">Join</span></a>`);
+  if (st.quiz && st.quiz.active && st.quiz.phase !== 'end') out.push(`<a class="eg-live orange" href="#/eglence/yarisma">${icon('trophy')}<span><b>Quiz</b><small>${esc(st.quiz.pack || '')} · ${(st.quiz.players || []).length} players</small></span><span class="go">Join</span></a>`);
+  egToday().forEach(b => out.push(`<a class="eg-live pink" href="#/eglence/dogumgunu">${icon('cake')}<span><b>${esc(b.name)} · birthday today</b><small>Leave a message</small></span><span class="go">Congratulate</span></a>`));
+  const cd = (st.countdowns || []).find(c => c.at > srvNow() / 1000);
+  if (cd && !compact) out.push(`<a class="eg-live gold" href="#/eglence/gerisayim">${icon('hourglass')}<span><b>${esc(cd.title)}</b><small data-cd="${cd.at}">${egCdText(cd.at)}</small></span></a>`);
+  const open = (st.polls || []).filter(p => !p.closed && p.mine < 0).length;
+  if (open && !compact) out.push(`<a class="eg-live blue" href="#/eglence/anket">${icon('poll')}<span><b>You have ${open} poll(s) to vote on</b><small>Have your say</small></span><span class="go">Open</span></a>`);
+  return out.length ? `<div class="eg-lives">${out.join('')}</div>` : '';
+}
+function egHub(){
+  view.innerHTML = pageHead('star', 'Fun', '', 'Together with everyone on this network: movie night, shared music, quiz, games and more. No internet needed.') +
+    `<div id="egLive">${egLive()}</div><div class="eg-hub">${EGS.map(([k, t, ic, c, d]) => `<a class="eg-tile" href="${k === 'salon' ? '#/salon' : '#/eglence/' + k}" style="--c:${c}"><span class="ib">${icon(ic)}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>`;
+  every(4000, async () => { await egLoad(); const el = $('#egLive'); if (el) el.innerHTML = egLive(); });
+  every(1000, () => $$('[data-cd]').forEach(e => e.textContent = egCdText(+e.dataset.cd)));
+}
+
+// ---------- Anketler ----------
+function egPolls(){
+  const draw = () => {
+    const P = EG.st.polls || [];
+    $('#egList').innerHTML = P.length ? P.map(p => {
+      const max = Math.max(1, ...p.counts);
+      return `<div class="eg-poll card ${p.closed ? 'closed' : ''}"><div class="eg-ph"><b>${esc(p.q)}</b><small>${esc(p.by)} · ${ago(p.time)} · ${p.total} oy${p.closed ? ' · closed' : ''}</small></div>
+        <div class="eg-opts">${p.opts.map((o, i) => `<button class="eg-opt ${p.mine === i ? 'on' : ''}" data-poll="${p.id}" data-opt="${i}" ${p.closed ? 'disabled' : ''}>
+          <i style="width:${(100 * p.counts[i] / max).toFixed(1)}%"></i><span>${p.mine === i ? icon('check') : ''}${esc(o)}</span><em>${p.total ? Math.round(100 * p.counts[i] / p.total) : 0}%</em></button>`).join('')}</div>
+        ${p.can ? `<div class="eg-acts">${p.closed ? '' : `<button class="btn sm gray" data-pclose="${p.id}">Close voting</button>`}<button class="btn sm plain danger" data-pdel="${p.id}">Delete</button></div>` : ''}</div>`;
+    }).join('') : emptyBox('poll', 'No polls yet', 'Ask a question and everyone on this network votes from their phone.');
+    $$('[data-opt]').forEach(b => b.onclick = async () => { const p = P.find(x => x.id === +b.dataset.poll); await egPost('poll.vote', {id: p.id, opt: p.mine === +b.dataset.opt ? -1 : +b.dataset.opt}); draw(); });
+    $$('[data-pclose]').forEach(b => b.onclick = async () => { await egPost('poll.close', {id: +b.dataset.pclose}); draw(); });
+    $$('[data-pdel]').forEach(b => b.onclick = async () => { if (await ask({title: 'Delete this poll?', msg: 'The poll and its votes will be removed.', ok: 'Delete', danger: true})){ await egPost('poll.del', {id: +b.dataset.pdel}); draw(); } });
+  };
+  view.innerHTML = pageHead('poll', 'Polls', '', null, `<button class="btn sm" id="egNew">${icon('plus')} New poll</button>`) + `<div id="egList" class="eg-list"></div>`;
+  $('#egNew').onclick = () => {
+    const w = openSheet(`<h3>New poll</h3><form id="pf" class="eg-form"><label>Question<input class="inp" id="pq" maxlength="200" placeholder="What shall we eat on Sunday evening?" required></label>
+      <div id="po">${[0, 1].map(i => `<input class="inp" maxlength="80" placeholder="Seçenek ${i + 1}">`).join('')}</div>
+      <button type="button" class="btn plain" id="pAdd">${icon('plus')} Add option</button><button class="btn block">Open poll</button></form>`);
+    $('#pAdd').onclick = () => { const n = $$('#po input').length; if (n < 6) $('#po').insertAdjacentHTML('beforeend', `<input class="inp" maxlength="80" placeholder="Seçenek ${n + 1}">`); if (n + 1 >= 6) $('#pAdd').hidden = true; };
+    $('#pf').onsubmit = async e => { e.preventDefault(); const opts = $$('#po input').map(i => i.value.trim()).filter(Boolean);
+      if (opts.length < 2) return toast('Write at least 2 options', 2200, 'alert');
+      try{ await egPost('poll.add', {q: $('#pq').value, opts}); closeSheet(); draw(); toast('Poll opened', 1800, 'check'); }catch(err){} };
+  };
+  draw();
+  every(3000, async () => { if ($('#sheet').hidden){ await egLoad(); draw(); } });
+}
+
+// ---------- Geri sayım ----------
+function egCountdowns(){
+  const draw = () => {
+    const C = EG.st.countdowns || [];
+    $('#egList').innerHTML = C.length ? C.map(c => { const d = new Date(c.at * 1000);
+      return `<div class="eg-cd card ${c.at < srvNow() / 1000 ? 'past' : ''}"><div><b>${esc(c.title)}</b><small>${d.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})} · ${d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}</small></div>
+        <div class="eg-cdv" data-cdbig="${c.at}"></div>${c.can ? `<button class="ibtn sm gray" data-cdel="${c.id}" aria-label="Remove">${icon('trash')}</button>` : ''}</div>`; }).join('')
+      : emptyBox('hourglass', 'No countdowns', 'Arrival in port, leave, holidays… Add a date and everyone sees how long is left.');
+    tick();
+    $$('[data-cdel]').forEach(b => b.onclick = async () => { if (await ask({title: 'Remove this countdown?', ok: 'Remove', danger: true})){ await egPost('cd.del', {id: +b.dataset.cdel}); draw(); } });
+  };
+  const tick = () => $$('[data-cdbig]').forEach(e => {
+    const s = Math.max(0, Math.floor(+e.dataset.cdbig - srvNow() / 1000));
+    e.innerHTML = s <= 0 ? '<span class="eg-done">It’s here! 🎉</span>' : [[Math.floor(s / 86400), 'DAYS'], [Math.floor(s % 86400 / 3600), 'HOURS'], [Math.floor(s % 3600 / 60), 'MIN'], [s % 60, 'SEC']]
+      .map(([v, l]) => `<span><b>${v}</b><small>${l}</small></span>`).join('');
+  });
+  view.innerHTML = pageHead('hourglass', 'Countdown', '', null, `<button class="btn sm" id="egNew">${icon('plus')} Add</button>`) + `<div id="egList" class="eg-list"></div>`;
+  $('#egNew').onclick = () => {
+    const t = new Date(Date.now() + 7 * 86400000);
+    openSheet(`<h3>Add countdown</h3><form id="cf" class="eg-form"><label>What’s happening?<input class="inp" id="ct" maxlength="60" placeholder="Arrival in Rotterdam" required></label>
+      <div class="eg-row"><label>Date<input class="inp" id="cdd" type="date" value="${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}" required></label><label>Time<input class="inp" id="cdt" type="time" value="08:00"></label></div>
+      <button class="btn block">Add</button></form>`);
+    $('#cf').onsubmit = async e => { e.preventDefault(); const at = Math.floor(new Date($('#cdd').value + 'T' + ($('#cdt').value || '00:00')).getTime() / 1000);
+      if (!at) return toast('Check the date', 2200, 'alert');
+      try{ await egPost('cd.add', {title: $('#ct').value, at}); closeSheet(); draw(); }catch(err){} };
+  };
+  draw();
+  every(1000, tick);
+  every(15000, async () => { if ($('#sheet').hidden){ await egLoad(); draw(); } });
+}
+
+// ---------- Doğum günleri ----------
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function egBirthdays(){
+  const daysTo = b => { const n = new Date(); n.setHours(0, 0, 0, 0); let d = new Date(n.getFullYear(), b.month - 1, b.day); if (d < n) d = new Date(n.getFullYear() + 1, b.month - 1, b.day); return Math.round((d - n) / 86400000); };
+  const draw = () => {
+    const B = [...(EG.st.birthdays || [])].sort((a, b) => daysTo(a) - daysTo(b));
+    $('#egList').innerHTML = B.length ? `<div class="group">${B.map(b => { const n = daysTo(b);
+      return `<div class="cell ${n === 0 ? 'eg-today' : ''}"><span class="eg-av" style="--h:${hue(b.name)}">${esc(initial(b.name))}</span><span class="ct"><b>${esc(b.name)}</b><small>${b.day} ${MONTHS[b.month - 1]} · ${n === 0 ? 'today 🎂' : n === 1 ? 'yarın' : n + ' days left'}</small></span>
+        ${n === 0 && S.info && S.info.board_on ? `<button class="btn sm" data-wish="${esc(b.name)}">Congratulate</button>` : ''}${b.can ? `<button class="ibtn sm gray" data-bdel="${b.id}" aria-label="Remove">${icon('trash')}</button>` : ''}</div>`; }).join('')}</div>`
+      : emptyBox('cake', 'No birthdays added', 'Add your crewmates’ birthdays; on the day they appear on the home page.');
+    $$('[data-wish]').forEach(b => b.onclick = async () => { try{ await api('/api/board', {json: {name: egName(), text: `🎂 Happy birthday ${b.dataset.wish}! Many happy returns.`}}); toast('Message posted to the board', 2200, 'check'); }catch(e){ toast(e.message, 3000, 'alert'); } });
+    $$('[data-bdel]').forEach(b => b.onclick = async () => { if (await ask({title: 'Remove this birthday?', ok: 'Remove', danger: true})){ await egPost('bd.del', {id: +b.dataset.bdel}); draw(); } });
+  };
+  view.innerHTML = pageHead('cake', 'Birthdays', '', null, `<button class="btn sm" id="egNew">${icon('plus')} Add</button>`) + `<div id="egList"></div>`;
+  $('#egNew').onclick = () => {
+    openSheet(`<h3>Add birthday</h3><form id="bf2" class="eg-form"><label>Name<input class="inp" id="bn2" maxlength="40" placeholder="Alex" required></label>
+      <div class="eg-row"><label>Days<select class="inp" id="bdd">${Array.from({length: 31}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label>
+      <label>Month<select class="inp" id="bdm">${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select></label></div><button class="btn block">Add</button></form>`);
+    $('#bf2').onsubmit = async e => { e.preventDefault(); try{ await egPost('bd.add', {name: $('#bn2').value, day: +$('#bdd').value, month: +$('#bdm').value}); closeSheet(); draw(); }catch(err){} };
+  };
+  draw();
+}
+
+// ---------- Film gecesi ----------
+const egPartyHref = p => `#/izle/${p.kind}/${encodeURIComponent(p.path)}`;
+function egFilm(){
+  const p = EG.st.party || {};
+  const L = S.lib;
+  view.innerHTML = pageHead('popcorn', 'Movie night', '', 'Pick a film; it starts at the same second on everyone’s phone on this network. When someone pauses, it pauses for everyone.') +
+    (p.active ? `<div class="eg-now card"><span class="ib" style="--c:#E5484D">${icon('popcorn')}</span><div><small>Now playing · ${esc(p.by)} started it</small><b>${esc(p.title)}</b></div><a class="btn" href="${egPartyHref(p)}">${icon('play')} Join</a></div>` : '') +
+    `<div class="sh"><h2>${p.active ? 'Start another film' : 'Pick a film'}</h2></div>` +
+    (L.films.length || L.series.length ? `<div class="grid" id="egFilms"></div>` : emptyBox('film', 'No films', folderHint(D('films'))));
+  const items = [...L.films.map(f => ({f, kind: 'film', title: f.title})), ...L.series.flatMap(s => s.episodes.map(e => ({f: Object.assign({}, e, {poster: e.poster || s.poster, title: s.name + ' · ' + (epLabel(e) || epName(e))}), kind: 'dizi', title: s.name + ' · ' + (epLabel(e) || epName(e))})))];
+  chunked($('#egFilms') || document.createElement('div'), items, ({f}, i) => `<button class="pc eg-pick" data-i="${items.indexOf(items.find(x => x.f.path === f.path))}"><div class="pc-poster">${posterHTML(f.poster, f.title)}</div><div class="pc-t">${esc(f.title)}</div></button>`);
+  const g = $('#egFilms'); if (g) g.onclick = async e => {
+    const b = e.target.closest('[data-i]'); if (!b) return; const it = items[+b.dataset.i];
+    if (p.active && !await ask({title: 'Change the movie night?', msg: `"${p.title}" is playing. Everyone switches to the new film.`, ok: 'Change'})) return;
+    await egPost('party.start', {path: it.f.path, kind: it.kind, title: it.title, pos: 0});
+    S.party = true; location.hash = egPartyHref(EG.st.party);
+  };
+}
+// Oynatıcıya bağlanır: film gecesi düğmesi ve eşzamanlama (renderPlayer çağırır)
+function egPartyBind(vid, it, kind, title){
+  const bar = $('#partyBar'), btn = $('#tParty'); if (!bar || !btn) return;
+  let inSync = false, mute = 0, blocked = false;
+  const mine = () => EG.st && EG.st.party && EG.st.party.active && EG.st.party.path === it.path;
+  const drawBar = () => {
+    const on = mine(); bar.hidden = !on; btn.classList.toggle('on', on); $('#tPartyL').textContent = on ? 'Leave movie night' : 'Start movie night';
+    if (on) bar.innerHTML = `${icon('popcorn')}<span><b>Movie night</b> · you’re watching in sync with everyone${blocked ? '' : ''}</span>${blocked ? `<button class="btn sm" id="pJoin">${icon('play')} Join</button>` : `<button class="btn sm gray" id="pStop">End</button>`}`;
+    const j = $('#pJoin'); if (j) j.onclick = () => { blocked = false; sync(true); drawBar(); };
+    const s = $('#pStop'); if (s) s.onclick = async () => { if (await ask({title: 'End movie night?', msg: 'Synced watching stops for everyone; the film stays open on their phones.', ok: 'End'})){ await egPost('party.stop'); drawBar(); } };
+  };
+  const target = () => { const p = EG.st.party; return p.pos + (p.playing ? (srvNow() - p.at) / 1000 : 0); };
+  const sync = force => {
+    if (!mine() || !inSync && !force) return;
+    inSync = true; const p = EG.st.party, t = target();
+    if (isFinite(vid.duration) && Math.abs(vid.currentTime - t) > 1.5){ mute = Date.now(); vid.currentTime = Math.min(t, vid.duration - 1); }
+    if (p.playing && vid.paused){ mute = Date.now(); vid.play().catch(() => { blocked = true; drawBar(); }); }
+    else if (!p.playing && !vid.paused){ mute = Date.now(); vid.pause(); }
+  };
+  const send = () => { if (!mine() || Date.now() - mute < 800) return; egPost('party.ctl', {playing: !vid.paused, pos: vid.currentTime}).catch(() => {}); };
+  vid.addEventListener('play', send); vid.addEventListener('pause', send); vid.addEventListener('seeked', send);
+  btn.onclick = async () => {
+    if (mine()){ inSync = false; await egPost('party.stop'); drawBar(); return; }
+    await egPost('party.start', {path: it.path, kind, title, pos: vid.currentTime || 0});
+    await egPost('party.ctl', {playing: !vid.paused, pos: vid.currentTime || 0});
+    inSync = true; drawBar(); toast('Movie night started: everyone on this network can join', 2600, 'popcorn');
+  };
+  egLoad().then(() => { if (mine()){ inSync = true; drawBar(); vid.addEventListener('loadedmetadata', () => sync(true), {once: true}); if (vid.readyState >= 1) sync(true); } else drawBar(); });
+  every(1500, async () => { await egLoad(); drawBar(); sync(); });
+}
+
+// ---------- Ortak müzik (jukebox) ----------
+function egJbSpeaker(on){
+  clearInterval(EG.jbTimer); EG.jbTimer = 0;
+  if (!on){ if (EG.jbAudio){ EG.jbAudio.pause(); EG.jbAudio.removeAttribute('src'); } return; }
+  if (!EG.jbAudio){ EG.jbAudio = new Audio(); EG.jbAudio.addEventListener('ended', () => egPost('jb.next', {id: EG.jbPlaying}).catch(() => {})); EG.jbAudio.addEventListener('error', () => { if (EG.jbAudio.getAttribute('src')) setTimeout(() => egPost('jb.next', {id: EG.jbPlaying}).catch(() => {}), 800); }); }
+  const step = async () => {
+    await egLoad(); const n = EG.st && EG.st.jb && EG.st.jb.now;
+    if (!EG.st.jb.speaker){ egJbSpeaker(false); return; }
+    if (n && n.id !== EG.jbPlaying){ EG.jbPlaying = n.id; try{ $('#audio').pause(); }catch(e){} EG.jbAudio.src = fileURL(n.path); EG.jbAudio.play().catch(() => {}); }
+    if (!n && EG.jbPlaying){ EG.jbPlaying = 0; EG.jbAudio.pause(); }
+  };
+  step(); EG.jbTimer = setInterval(step, 2000);
+}
+function egJukebox(){
+  const draw = () => {
+    const jb = EG.st.jb || {}, n = jb.now, q = jb.queue || [];
+    $('#jbNow').innerHTML = n ? `<div class="eg-jbnow"><div class="pc-poster sq">${posterHTML(n.cover, n.album || n.title)}</div><div><small>${jb.speaker ? 'Playing on the speaker' : 'Up next'}</small><b>${esc(trackName(n.title))}</b><span>${esc(n.album)} · ${esc(n.by)} ekledi</span></div>
+        ${isLocal ? `<button class="ibtn" id="jbSkip" aria-label="Next song">${icon('next')}</button>` : ''}</div>`
+      : `<p class="lead" style="margin:0">Nothing playing. Add a song below.</p>`;
+    $('#jbQ').innerHTML = q.length ? `<div class="group">${q.map((t, i) => `<div class="cell"><span class="eg-qn">${i + 1}</span><span class="ct"><b>${esc(trackName(t.title))}</b><small>${esc(t.album)} · ${esc(t.by)}</small></span>
+        <button class="eg-vote ${t.voted ? 'on' : ''}" data-jv="${t.id}" aria-label="Move up">${icon('heart')}<em>${t.votes || ''}</em></button>${t.mine ? `<button class="ibtn sm gray" data-jd="${t.id}" aria-label="Remove from queue">${icon('x')}</button>` : ''}</div>`).join('')}</div>`
+      : `<p class="hint">${icon('info')}<span>The queue is empty. The song with the most hearts plays first.</span></p>`;
+    const sk = $('#jbSkip'); if (sk) sk.onclick = () => egPost('jb.next', {id: 0}).then(draw);
+    $$('[data-jv]').forEach(b => b.onclick = () => egPost('jb.vote', {id: +b.dataset.jv}).then(draw));
+    $$('[data-jd]').forEach(b => b.onclick = () => egPost('jb.del', {id: +b.dataset.jd}).then(draw));
+    const sp = $('#jbSp'); if (sp) sp.checked = !!jb.speaker;
+  };
+  view.innerHTML = pageHead('speaker', 'Shared music', '', 'With the laptop connected to a speaker, everyone adds songs from their phone. The most-hearted song plays first.', `<button class="btn sm" id="jbAdd">${icon('plus')} Add song</button>`) +
+    (isLocal ? `<div class="card eg-speaker"><label class="sw"><input type="checkbox" id="jbSp"><i></i></label><div><b>Use this laptop as the speaker</b><small>When on, queued songs play from this computer. Set the volume on the laptop.</small></div></div>` : '') +
+    `<div class="card" id="jbNow" style="margin-top:12px"></div><div class="sh"><h2>Queue</h2></div><div id="jbQ"></div>`;
+  const sp = $('#jbSp'); if (sp) sp.onchange = async () => { await egPost('jb.speaker', {on: sp.checked}); egJbSpeaker(sp.checked); toast(sp.checked ? 'The laptop is now the speaker' : 'Speaker turned off', 2000, 'speaker'); };
+  $('#jbAdd').onclick = () => {
+    const all = []; S.lib.music.forEach(a => a.tracks.forEach(t => all.push({t, a})));
+    if (!all.length) return toast('No songs in the library', 2400, 'alert');
+    openSheet(`<h3>Add song</h3><label class="search" style="display:flex;margin:12px 0">${icon('search')}<input id="jbq" type="search" placeholder="Search songs or albums…" autocomplete="off"></label><div id="jbl" class="group"></div>`);
+    const list = () => { const m = $('#jbq').value.toLocaleLowerCase('tr');
+      $('#jbl').innerHTML = all.filter(x => !m || x.t.title.toLocaleLowerCase('tr').includes(m) || x.a.name.toLocaleLowerCase('tr').includes(m)).slice(0, 80)
+        .map(x => `<button class="cell" data-p="${esc(x.t.path)}"><span class="ct"><b>${esc(trackName(x.t.title))}</b><small>${esc(x.a.name)}</small></span>${icon('plus', 'chev')}</button>`).join('') || '<p class="hint" style="padding:12px 16px">Nothing found.</p>';
+      $$('#jbl [data-p]').forEach(b => b.onclick = async () => { const x = all.find(y => y.t.path === b.dataset.p);
+        try{ await egPost('jb.add', {path: x.t.path, title: x.t.title, album: x.a.name, cover: x.a.cover || ''}); b.disabled = true; b.querySelector('.chev').outerHTML = icon('check', 'chev'); toast('Added to queue', 1500, 'check'); draw(); }catch(e){} }); };
+    $('#jbq').oninput = list; list();
+  };
+  draw();
+  every(2500, async () => { await egLoad(); draw(); });
+}
+
+// ---------- Bilgi yarışması ----------
+const QCOL = ['#E5484D', '#0091FF', '#C28B1E', '#30A46C'], QSHAPE = ['▲', '◆', '●', '■'];
+function egQuiz(){
+  let last = '';
+  const draw = () => {
+    const z = EG.st.quiz || {}, el = $('#qz'); if (!el) return;
+    const sig = JSON.stringify([z.phase, z.qi, z.mine, z.answered, (z.players || []).map(p => p.name + p.score + p.answered), z.active, z.host]);
+    if (sig === last && z.phase !== 'q') return; last = sig;
+    const board = () => `<div class="group eg-board">${(z.players || []).map((p, i) => `<div class="cell"><span class="eg-qn">${i + 1}</span><span class="ct"><b>${esc(p.name)}${p.me ? ' (sen)' : ''}</b></span><span class="v">${p.score}</span></div>`).join('') || '<p class="hint" style="padding:12px 16px">Nobody has joined yet.</p>'}</div>`;
+    if (!z.active){
+      el.innerHTML = `<p class="lead">Pick a question pack. The laptop screen (or a phone) shows the questions and everyone answers on their own phone. Fast, correct answers score more.</p>
+        <div class="group">${(EG.st.packs || []).map(p => `<button class="cell ic-l" data-pack="${p.i}"><span class="ib" style="--c:#F76B15">${icon('trophy')}</span><span class="ct"><b>${esc(p.title)}</b><small>${p.n} questions</small></span>${icon('chev', 'chev')}</button>`).join('')}</div>`;
+      $$('[data-pack]').forEach(b => b.onclick = async () => { await egPost('quiz.start', {pack: +b.dataset.pack}); await egPost('quiz.join', {}); draw(); });
+      return;
+    }
+    const hostBar = z.host ? `<div class="eg-host">${z.phase === 'lobby' ? `<button class="btn" id="qNext">${icon('play')} Start</button>` : z.phase === 'q' ? `<button class="btn gray" id="qNext">End the timer</button>` : z.phase === 'reveal' ? `<button class="btn" id="qNext">${z.qi + 1 >= z.n ? 'Show results' : 'Next question'}</button>` : ''}<button class="btn plain danger" id="qEnd">Close the quiz</button></div>` : '';
+    if (z.phase === 'lobby'){
+      el.innerHTML = `<div class="eg-qhead"><small>${esc(z.pack)} · ${z.n} questions</small><h2>Waiting for players</h2><p class="lead">Everyone on this network can join from Fun → Quiz.</p></div>
+        ${z.joined ? `<p class="hint">${icon('check')}<span>You joined: <b>${esc(egName())}</b></span></p>` : `<form id="qj" class="eg-join"><input class="inp" id="qjn" maxlength="40" placeholder="Your name" value="${esc(store.get('gp_name', ''))}"><button class="btn">Join</button></form>`}
+        ${board()}${hostBar}`;
+    } else if (z.phase === 'q' || z.phase === 'reveal'){
+      const rev = z.phase === 'reveal';
+      el.innerHTML = `<div class="eg-qhead"><small>Question ${z.qi + 1} / ${z.n}${rev ? '' : ` · ${z.answered} / ${(z.players || []).length} answered`}</small><h2>${esc(z.q)}</h2>${rev ? '' : `<div class="eg-timer"><i id="qT"></i></div>`}</div>
+        <div class="eg-ans">${z.opts.map((o, i) => `<button class="eg-a ${z.mine === i ? 'mine' : ''} ${rev ? (i === z.correct ? 'ok' : 'no') : ''}" style="--c:${QCOL[i]}" data-ans="${i}" ${!z.joined || z.mine >= 0 || rev ? 'disabled' : ''}>
+          <span class="sh2">${QSHAPE[i]}</span><span>${esc(o)}</span>${rev ? `<em>${z.counts[i]}</em>` : ''}</button>`).join('')}</div>
+        ${!rev && z.mine >= 0 ? `<p class="hint" style="justify-content:center">${icon('check')}<span>Answer received, waiting for the others…</span></p>` : ''}
+        ${rev && z.joined ? `<p class="eg-res ${z.mine === z.correct ? 'ok' : 'no'}">${z.mine === z.correct ? 'Correct! 🎉' : z.mine < 0 ? 'Time’s up' : 'Wrong'}</p>` : ''}
+        ${rev ? board() : ''}${hostBar}`;
+    } else {
+      const top = (z.players || []).slice(0, 3);
+      el.innerHTML = `<div class="eg-qhead"><small>${esc(z.pack)}</small><h2>Results</h2></div>
+        <div class="eg-podium">${top.map((p, i) => `<div class="p${i + 1}"><span>${['🥇', '🥈', '🥉'][i]}</span><b>${esc(p.name)}</b><small>${p.score} puan</small></div>`).join('')}</div>${board()}
+        <div class="eg-host"><button class="btn" id="qAgain">New quiz</button></div>`;
+      $('#qAgain').onclick = async () => { if (z.host) await egPost('quiz.end'); await egLoad(); last = ''; draw(); };
+    }
+    const qj = $('#qj'); if (qj) qj.onsubmit = async e => { e.preventDefault(); const n = $('#qjn').value.trim(); if (!n) return; store.set('gp_name', n); await egPost('quiz.join', {}); last = ''; draw(); };
+    $$('[data-ans]').forEach(b => b.onclick = async () => { $$('[data-ans]').forEach(x => x.disabled = true); b.classList.add('mine'); if (navigator.vibrate) navigator.vibrate(15); await egPost('quiz.answer', {choice: +b.dataset.ans}).catch(() => {}); last = ''; draw(); });
+    const nx = $('#qNext'); if (nx) nx.onclick = async () => { await egPost('quiz.next'); last = ''; draw(); };
+    const en = $('#qEnd'); if (en) en.onclick = async () => { if (await ask({title: 'Close the quiz?', msg: 'Scores will be cleared.', ok: 'Close', danger: true})){ await egPost('quiz.end'); last = ''; draw(); } };
+  };
+  view.innerHTML = pageHead('trophy', 'Quiz') + `<div id="qz" class="eg-quiz"></div>`;
+  draw();
+  every(1000, async () => { await egLoad(); draw(); const t = $('#qT'), z = EG.st.quiz; if (t && z && z.deadline) t.style.width = Math.max(0, Math.min(100, 100 * (z.deadline - srvNow()) / 20000)) + '%'; });
+}
+
+// ---------- Oyunlar ----------
+const GAMES = [['2048', '2048', 'grid', '#C28B1E', 'Swipe to merge equal numbers'], ['sudoku', 'Sudoku', 'hash', '#3E63DD', '1–9, easy level'], ['hafiza', 'Memory', 'cards', '#D6409F', 'Find the pairs in as few moves as you can']];
+function egScoreList(g){
+  const l = (EG.st.scores || {})[g] || [];
+  return l.length ? `<div class="group">${l.slice(0, 5).map((s, i) => `<div class="cell"><span class="eg-qn">${i + 1}</span><span class="ct"><b>${esc(s.name)}</b></span><span class="v">${g === 'sudoku' ? fmtTime(s.score) : g === 'hafiza' ? s.score + ' hamle' : s.score}</span></div>`).join('')}</div>` : '<p class="hint">No scores yet. Be the first!</p>';
+}
+async function egSubmit(g, score){
+  try{ await egPost('score', {game: g, score}); }catch(e){ return; }
+  const l = (EG.st.scores || {})[g] || [], i = l.findIndex(s => s.name === egName() && s.score === score);
+  toast(i === 0 ? 'New record! 🏆' : i > 0 ? `You’re number ${i + 1} on the leaderboard` : 'Score saved', 2600, 'trophy');
+}
+function egGames(){
+  view.innerHTML = pageHead('gamepad', 'Games', '', 'Offline games. Scores are shared with everyone on this network.') +
+    `<div class="eg-hub">${GAMES.map(([k, t, ic, c, d]) => `<a class="eg-tile" href="#/eglence/oyun/${k}" style="--c:${c}"><span class="ib">${icon(ic)}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>` +
+    GAMES.map(([k, t]) => `<div class="sh"><h2>${t} · top scores</h2></div>${egScoreList(k)}`).join('');
+}
+function egGame(g){
+  const meta = GAMES.find(x => x[0] === g); if (!meta) return notFound();
+  setTitle(meta[1]);
+  view.innerHTML = pageHead(meta[2], meta[1], '', null, `<button class="btn sm gray" id="gNew">${icon('refresh')} New game</button>`) + `<div id="game" class="eg-game"></div><div class="sh"><h2>Top scores</h2></div><div id="gTop">${egScoreList(g)}</div>`;
+  const done = async s => { await egSubmit(g, s); $('#gTop').innerHTML = egScoreList(g); };
+  const start = () => (g === '2048' ? game2048 : g === 'sudoku' ? gameSudoku : gameMemory)($('#game'), done);
+  $('#gNew').onclick = start; start();
+}
+function game2048(el, done){
+  let b = Array(16).fill(0), score = 0, over = false;
+  const add = () => { const e = b.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (e.length) b[e[Math.floor(Math.random() * e.length)]] = Math.random() < .9 ? 2 : 4; };
+  const draw = () => { el.innerHTML = `<div class="g2-top"><span>Score <b>${score}</b></span>${over ? '<b class="g-over">Game over</b>' : ''}</div><div class="g2" tabindex="0" aria-label="2048 board; play with arrow keys or by swiping">${b.map(v => `<i class="v${Math.min(v, 4096)}">${v || ''}</i>`).join('')}</div>`; bind(); };
+  const line = a => { const f = a.filter(Boolean); for (let i = 0; i < f.length - 1; i++) if (f[i] === f[i + 1]){ f[i] *= 2; score += f[i]; f.splice(i + 1, 1); } while (f.length < 4) f.push(0); return f; };
+  const move = d => { if (over) return; const old = b.join();
+    for (let i = 0; i < 4; i++){
+      const idx = [0, 1, 2, 3].map(j => d === 'l' ? i * 4 + j : d === 'r' ? i * 4 + 3 - j : d === 'u' ? j * 4 + i : (3 - j) * 4 + i);
+      const r = line(idx.map(k => b[k])); idx.forEach((k, j) => b[k] = r[j]);
+    }
+    if (b.join() !== old){ add(); if (!canMove()){ over = true; done(score); } draw(); } };
+  const canMove = () => b.some(v => !v) || b.some((v, i) => (i % 4 < 3 && v === b[i + 1]) || (i < 12 && v === b[i + 4]));
+  const bind = () => { const g = $('.g2', el); let x0, y0;
+    g.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+    g.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+    g.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.max(Math.abs(dx), Math.abs(dy)) > 24) move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u')); });
+  };
+  const key = e => { const m = {ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd'}[e.key]; if (m && el.isConnected && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); move(m); } };
+  document.addEventListener('keydown', key); S.ios.push({disconnect: () => document.removeEventListener('keydown', key)});
+  add(); add(); draw();
+}
+function gameSudoku(el, done){
+  // çözülebilir tam tahta üret, sonra 45 hücre boşalt (kolay)
+  const full = Array(81).fill(0);
+  const ok = (a, i, v) => { const r = Math.floor(i / 9), c = i % 9, br = r - r % 3, bc = c - c % 3;
+    for (let k = 0; k < 9; k++) if (a[r * 9 + k] === v || a[k * 9 + c] === v || a[(br + Math.floor(k / 3)) * 9 + bc + k % 3] === v) return false; return true; };
+  const fill = i => { if (i === 81) return true; const vs = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - .5);
+    for (const v of vs) if (ok(full, i, v)){ full[i] = v; if (fill(i + 1)) return true; full[i] = 0; } return false; };
+  fill(0);
+  const given = full.slice(); [...Array(81).keys()].sort(() => Math.random() - .5).slice(0, 45).forEach(i => given[i] = 0);
+  const cur = given.slice(); let sel = given.indexOf(0), t0 = Date.now(), fin = false;
+  const draw = () => { el.innerHTML = `<div class="g2-top"><span>Time <b id="sdT">${fmtTime((Date.now() - t0) / 1000)}</b></span>${fin ? '<b class="g-win">Well done! 🎉</b>' : ''}</div>
+    <div class="sd">${cur.map((v, i) => { const r = Math.floor(i / 9), c = i % 9, bad = v && !given[i] && v !== full[i];
+      return `<button class="${given[i] ? 'gv' : ''} ${i === sel ? 'sel' : ''} ${bad ? 'bad' : ''} ${c % 3 === 2 && c < 8 ? 'br' : ''} ${r % 3 === 2 && r < 8 ? 'bb' : ''}" data-c="${i}" aria-label="Row ${r + 1} column ${c + 1}">${v || ''}</button>`; }).join('')}</div>
+    <div class="sd-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<button data-n="0" aria-label="Delete">${icon('x')}</button></div>`;
+    $$('[data-c]', el).forEach(b => b.onclick = () => { sel = +b.dataset.c; draw(); });
+    $$('[data-n]', el).forEach(b => b.onclick = () => put(+b.dataset.n)); };
+  const put = n => { if (fin || sel < 0 || given[sel]) return; cur[sel] = n;
+    if (cur.every((v, i) => v === full[i])){ fin = true; done(Math.round((Date.now() - t0) / 1000)); } draw(); };
+  const key = e => { if (!el.isConnected || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+    if (/^[1-9]$/.test(e.key)) put(+e.key); else if (e.key === 'Backspace' || e.key === 'Delete') put(0);
+    else { const m = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9}[e.key]; if (m){ e.preventDefault(); sel = Math.max(0, Math.min(80, sel + m)); draw(); } } };
+  document.addEventListener('keydown', key); S.ios.push({disconnect: () => document.removeEventListener('keydown', key)});
+  every(1000, () => { const t = $('#sdT'); if (t && !fin) t.textContent = fmtTime((Date.now() - t0) / 1000); });
+  draw();
+}
+function gameMemory(el, done){
+  const E = ['⚓', '🐬', '🐙', '🦀', '🐳', '⛵', '🧭', '🌊'];
+  const cards = [...E, ...E].sort(() => Math.random() - .5).map(e => ({e, open: false, ok: false}));
+  let first = -1, lock = false, moves = 0;
+  const draw = () => { const fin = cards.every(c => c.ok);
+    el.innerHTML = `<div class="g2-top"><span>Moves <b>${moves}</b></span>${fin ? '<b class="g-win">Done! 🎉</b>' : ''}</div><div class="mm">${cards.map((c, i) => `<button class="${c.open || c.ok ? 'open' : ''} ${c.ok ? 'ok' : ''}" data-m="${i}" aria-label="${c.open || c.ok ? c.e : 'Face-down card'}"><span>${c.open || c.ok ? c.e : ''}</span></button>`).join('')}</div>`;
+    $$('[data-m]', el).forEach(b => b.onclick = () => flip(+b.dataset.m)); };
+  const flip = i => { const c = cards[i]; if (lock || c.open || c.ok) return; c.open = true;
+    if (first < 0){ first = i; draw(); return; }
+    moves++; const a = cards[first]; first = -1;
+    if (a.e === c.e){ a.ok = c.ok = true; a.open = c.open = false; draw(); if (cards.every(x => x.ok)) done(moves); }
+    else { lock = true; draw(); setTimeout(() => { a.open = c.open = false; lock = false; draw(); }, 800); } };
+  draw();
+}
+
+// ---------- Fotoğraf duvarı ----------
+function egWall(){
+  const all = []; S.lib.photos.forEach(a => a.photos.forEach(p => all.push(Object.assign({album: a.name}, p))));
+  S.lib.uploads.filter(f => /^(jpe?g|png|webp|gif)$/i.test(f.ext || '')).forEach(f => all.push({path: f.path, name: f.name, album: 'Uploads', mtime: f.mtime}));
+  if (!all.length){ view.innerHTML = pageHead('images', 'Photo wall') + emptyBox('images', 'No photos', folderHint(D('photos'))); return; }
+  let mode = store.get('gp_wallmode', 'new');
+  const order = () => mode === 'top' ? [...all].sort((a, b) => ((EG.st.likes || {})[b.path] || 0) - ((EG.st.likes || {})[a.path] || 0)) : mode === 'rnd' ? [...all].sort(() => Math.random() - .5) : [...all].sort((a, b) => (b.mtime || 0) - (a.mtime || 0));
+  let list = order(), i = 0;
+  view.innerHTML = pageHead('images', 'Photo wall', `${all.length} photos`, null, `<button class="btn sm" id="wGo">${icon('expand')} Full screen</button>`) +
+    `<div class="seg-c" style="margin-bottom:16px">${[['new', 'Newest'], ['top', 'Most liked'], ['rnd', 'Shuffle']].map(([k, l]) => `<button type="button" class="${mode === k ? 'on' : ''}" data-wm="${k}">${l}</button>`).join('')}</div>
+    <div class="eg-wall" id="wall"><img class="im ok" id="wImg" alt=""><div class="eg-wcap"><span id="wCap"></span><button class="eg-like" id="wLike" aria-label="Like">${icon('heart')}<em id="wN"></em></button></div>
+      <button class="lb-nav l" id="wPrev" aria-label="Previous">${icon('left')}</button><button class="lb-nav r" id="wNext" aria-label="Next">${icon('right')}</button></div>
+    <p class="hint">${icon('info')}<span>Connect the laptop to a TV and go full screen: photos change every 6 seconds. Heart the ones you like; use "Most liked" to find the photo of the week.</span></p>`;
+  const show = () => { const p = list[i]; if (!p) return; const img = $('#wImg'); if (!img) return;
+    img.style.opacity = 0; setTimeout(() => { img.src = thumbURL(p.path, true); img.onload = () => img.style.opacity = 1; }, 180);
+    $('#wCap').innerHTML = `<b>${esc(p.album)}</b> · ${esc(p.name)}`; $('#wN').textContent = ((EG.st.likes || {})[p.path] || '') + ''; $('#wLike').classList.toggle('on', !!(EG.st.mylikes || []).includes(p.path)); };
+  const step = d => { i = (i + d + list.length) % list.length; show(); };
+  $('#wPrev').onclick = () => step(-1); $('#wNext').onclick = () => step(1);
+  $('#wLike').onclick = async () => { await egPost('like', {path: list[i].path}); show(); };
+  $$('[data-wm]').forEach(b => b.onclick = () => { mode = b.dataset.wm; store.set('gp_wallmode', mode); list = order(); i = 0; $$('[data-wm]').forEach(x => x.classList.toggle('on', x === b)); show(); });
+  $('#wGo').onclick = () => { const w = $('#wall'); (w.requestFullscreen || w.webkitRequestFullscreen || (() => {})).call(w); };
+  show();
+  every(6000, () => step(1));
+}
+
+// Laptop sayfası yenilenirse ortak müzik hoparlörü kaldığı yerden sürer
+setTimeout(() => { if (isLocal && S.info && acc().general) egLoad().then(() => { if (EG.st && EG.st.jb && EG.st.jb.speaker && !EG.jbTimer) egJbSpeaker(true); }); }, 2500);
+
+// ---------- Salon / TV ekranı: yemekhanedeki televizyon için kendiliğinden dönen pano ----------
+function renderSalon(){
+  document.body.classList.add('salon-on');
+  const photos = []; S.lib.photos.forEach(a => a.photos.forEach(p => photos.push({path: p.path, album: a.name})));
+  photos.sort(() => Math.random() - .5);
+  let pi = 0, posts = [], wl = null;
+  view.innerHTML = `<div class="sl">
+    <div class="sl-a"><div class="sl-clock"><b id="slT"></b><span id="slD"></span></div><div id="slGm"></div><div id="slCd"></div><div id="slNote"></div><div id="slPosts"></div></div>
+    <div class="sl-b"><div class="sl-ph">${photos.length ? `<img id="slImg" alt=""><span id="slCap"></span>` : `<div class="sl-ph0">${icon('anchor')}<b>Anchorbox</b></div>`}</div><div id="slLive"></div>
+      <div class="sl-qr"><div class="qrbox" id="slQr"></div><div><b>Connect a phone</b><span id="slUrl"></span><small>Join the same Wi-Fi, scan with your camera</small></div></div></div>
+    <button class="ibtn sm sl-x" id="slX" aria-label="Exit lounge screen">${icon('x')}</button></div>`;
+  const clock = () => { const t = $('#slT'); if (!t) return; const n = gmNow(); t.textContent = gmHM(n); $('#slD').textContent = gmDay(n) + (gmClock() ? ' · ' + gmOff(gmClock().offset) : ''); };
+  const draw = () => {
+    const st = EG.st || {}, cds = (st.countdowns || []).filter(c => c.at > srvNow() / 1000).slice(0, 2), today = egToday();
+    $('#slCd').innerHTML = cds.map(c => `<div class="sl-cd"><small>${esc(c.title)}</small><b>${egCdText(c.at)}</b></div>`).join('');
+    $('#slNote').innerHTML = st.salon || isLocal ? `<div class="sl-note ${isLocal ? 'ed' : ''}" id="slNoteB">${st.salon ? `<small>Note</small><p>${esc(st.salon)}</p>` : `<small>Note</small><p class="mut">Today’s menu, watch list, reminders… Tap to write.</p>`}</div>` : '';
+    const nb = $('#slNoteB'); if (nb && isLocal) nb.onclick = () => { openSheet(`<h3>Lounge note</h3><form id="snf" class="eg-form"><textarea class="inp" id="snt" rows="6" maxlength="600" placeholder="Lunch today: lentil soup, rice, chicken">${esc(st.salon || '')}</textarea><button class="btn block">Save</button></form>`);
+      $('#snf').onsubmit = async e => { e.preventDefault(); await egPost('salon.set', {q: $('#snt').value}); closeSheet(); draw(); }; };
+    const pin = posts.filter(p => p.pinned).slice(0, 2), rec = posts.filter(p => !p.pinned).slice(0, 3);
+    $('#slPosts').innerHTML = [...pin, ...rec].map(p => `<div class="sl-post ${p.pinned ? 'pin' : ''}">${p.pinned ? icon('pin') : ''}<div><b>${esc(p.name)}</b><p>${esc(p.text)}</p></div></div>`).join('');
+    const live = [];
+    today.forEach(b => live.push(`<div class="sl-l pink">${icon('cake')}<span>Happy birthday <b>${esc(b.name)}</b>!</span></div>`));
+    if (st.party && st.party.active) live.push(`<div class="sl-l red">${icon('popcorn')}<span>Film gecesi: <b>${esc(st.party.title)}</b></span></div>`);
+    if (st.quiz && st.quiz.active && st.quiz.phase !== 'end') live.push(`<div class="sl-l orange">${icon('trophy')}<span>Quiz in progress · join from Fun</span></div>`);
+    if (st.jb && st.jb.now) live.push(`<div class="sl-l purple">${icon('music')}<span>Playing: <b>${esc(trackName(st.jb.now.title))}</b> · ${esc(st.jb.now.by)}</span></div>`);
+    $('#slLive').innerHTML = live.join('');
+    const g = GM.st, gx = [];
+    if (g){ const a = (g.anons || [])[0], c = gmNextChange(), v = g.voyage || {}, p = g.pos, dist = p && p.dist != null ? p.dist : v.left, eta = (p && p.eta) || v.eta;
+      if (a && gmNow() / 1000 - a.at < 12 * 3600) gx.push(`<div class="sl-l red">${icon('megaphone')}<span><b>${esc(a.text)}</b></span></div>`);
+      if (c && c.at * 1000 - gmNow() < 36 * 3600000) gx.push(`<div class="sl-l orange">${icon('clock')}<span>Time ${gmDelta(c.delta)} will be set: <b>${esc(gmDayWord(c.at * 1000))} ${gmHM(c.at * 1000)}</b></span></div>`);
+      if (v.to) gx.push(`<div class="sl-voy"><small>${v.from ? esc(v.from) + ' → ' : ''}${esc(v.to)}</small><div>${dist ? `<span><b>${Math.round(dist).toLocaleString('en-GB')}</b> nm</span>` : ''}${eta ? `<span>ETA <b>${gmHM(eta * 1000)}</b> ${esc(gmDayWord(eta * 1000))}</span>` : ''}${p ? `<span><b>${p.sog.toFixed(1)}</b> kn</span>` : ''}</div>${v.weather ? `<p>${esc(v.weather)}</p>` : ''}</div>`); }
+    $('#slGm').innerHTML = gx.join('');
+    const u = connectURL() || location.origin; if ($('#slUrl').textContent !== u){ $('#slUrl').textContent = u; $('#slQr').innerHTML = qrSVG(u + '/'); }
+  };
+  const photo = () => { if (!photos.length) return; const p = photos[pi++ % photos.length], img = $('#slImg'); if (!img) return;
+    img.style.opacity = 0; setTimeout(() => { img.src = thumbURL(p.path, true); img.onload = () => img.style.opacity = 1; $('#slCap').textContent = p.album; }, 400); };
+  const load = async () => { await Promise.all([egLoad(), gmLoad(true)]); if (S.info && S.info.board_on) try{ posts = (await api('/api/board')).posts || []; }catch(e){} draw(); };
+  const exit = () => { location.hash = '#/eglence'; };
+  $('#slX').onclick = exit;
+  const key = e => { if (e.key === 'Escape') exit(); }; document.addEventListener('keydown', key);
+  try{ if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => wl = w).catch(() => {}); }catch(e){}
+  S.ios.push({disconnect: () => { document.removeEventListener('keydown', key); document.body.classList.remove('salon-on'); try{ if (wl) wl.release(); }catch(e){} }});
+  clock(); photo(); load();
+  every(1000, () => { clock(); $$('.sl-cd b').forEach((b, i) => { const c = (EG.st.countdowns || []).filter(x => x.at > srvNow() / 1000)[i]; if (c) b.textContent = egCdText(c.at); }); });
+  every(12000, photo); every(15000, () => { if ($('#sheet').hidden) load(); });
+}
+
+/* ===== 85-kendim.js ===== */
+// ---------- Kendim için: kitap okuyucu, günlük, limana gönder, Vikipedi, kelime kartları, vardiya-uyku, antrenman ----------
+const KND = [
+  ['oku', 'Read books', 'bookopen', '#C28B1E', 'EPUB books, remembers your page'],
+  ['wiki', 'Wikipedia', 'globe', '#3E63DD', 'Encyclopedia without internet'],
+  ['gunluk', 'Journal', 'notebook', '#30A46C', 'Only you can see it'],
+  ['giden', 'Send at port', 'send', '#0091FF', 'Collect messages and photos'],
+  ['kelime', 'Flashcards', 'cards', '#8E4EC6', 'A few words every day'],
+  ['vardiya', 'Watch and sleep', 'moon', '#6E56CF', 'Next watch, sleep pattern'],
+  ['antrenman', 'Workout', 'dumbbell', '#E5484D', 'No equipment, in your cabin'],
+  ['yedek', 'Photo backup', 'cloud', '#0D9488', 'Phone photos to the laptop']
+];
+function renderKendim(arg){
+  const [sub, ...rest] = (arg || '').split('/');
+  setTitle(sub ? ((KND.find(e => e[0] === sub) || [])[1] || 'For me') : 'For me');
+  switch(sub){
+    case '': return kHub();
+    case 'oku': return kBooks();
+    case 'wiki': return kWiki();
+    case 'gunluk': return kJournal();
+    case 'giden': return kOutbox();
+    case 'kelime': return kWords();
+    case 'vardiya': return kWatch();
+    case 'antrenman': return kWorkout(rest[0]);
+    case 'yedek': return kBackup();
+    default: notFound();
+  }
+}
+function kHub(){
+  const w = kWatchNext();
+  view.innerHTML = pageHead('user', 'For me', '', 'For your own time: read, learn, write, move. All without internet.') +
+    (w ? `<div class="eg-lives"><a class="eg-live gold" href="#/kendim/vardiya">${icon('moon')}<span><b>${esc(w.title)}</b><small>${esc(w.sub)}</small></span></a></div>` : '') +
+    `<div class="eg-hub">${KND.map(([k, t, ic, c, d]) => `<a class="eg-tile" href="#/kendim/${k}" style="--c:${c}"><span class="ib">${icon(ic)}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>`;
+}
+const benURL = (p, q) => `/api/ben${p || ''}?k=${AK.key}${q || ''}`;
+async function benPost(act, body){ try{ return await api(benURL(), {json: Object.assign({act, k: AK.key}, body || {})}); }catch(e){ toast(e.message, 3000, 'alert'); throw e; } }
+
+// ---------- Kitap okuyucu (EPUB) ----------
+const RD = store.get('gp_read', {});
+function kBooks(){
+  const L = S.lib.books.filter(f => (f.ext || '').toLowerCase() === 'epub');
+  const other = S.lib.books.length - L.length;
+  view.innerHTML = pageHead('bookopen', 'Read books', L.length ? `${L.length} kitap` : '') +
+    (L.length ? `<div class="group">${[...L].sort((a, b) => ((RD[b.path] || {}).ts || 0) - ((RD[a.path] || {}).ts || 0)).map(f => { const r = RD[f.path];
+      return `<a class="cell ic-l" href="#/oku/${encodeURIComponent(f.path)}"><span class="ib" style="--c:#C28B1E">${icon('bookopen')}</span><span class="ct"><b>${esc(f.name.replace(/\.epub$/i, ''))}</b><small>${r ? `Episode ${r.ch + 1}${r.n ? ' / ' + r.n : ''} · continue where you left off` : fmtSize(f.size)}</small></span>${icon('chev', 'chev')}</a>`; }).join('')}</div>`
+      : emptyBox('bookopen', 'No EPUB books', folderHint(D('books'), 'Moby Dick.epub'))) +
+    (other ? `<p class="hint">${icon('info')}<span>${other} book(s) are PDF or another format; open those from <a href="#/kitaplar" style="color:var(--tint)">Books</a> with your phone’s own app.</span></p>` : '');
+}
+async function renderReader(p){
+  const f = S.lib.books.find(b => b.path === p);
+  setTitle(f ? f.name.replace(/\.epub$/i, '') : 'Books');
+  view.innerHTML = skeleton();
+  let meta;
+  try{ meta = await api('/epub/' + enc(p) + '/!/'); }catch(e){ view.innerHTML = emptyBox('bookopen', 'Couldn’t open the book', esc(e.message), '<a class="btn" href="#/kendim/oku">Back to books</a>'); return; }
+  if (route().head !== 'oku') return;
+  const st = Object.assign({ch: 0, y: 0, fs: store.get('gp_readfs', 19)}, RD[p] || {});
+  st.ch = Math.min(st.ch, meta.spine.length - 1);
+  view.innerHTML = `<div class="rd"><div class="rd-top"><div><b>${esc(meta.title || (f && f.name) || '')}</b><small>${esc(meta.author || '')}</small></div>
+      <button class="ibtn sm gray" id="rdS" aria-label="Smaller text">A−</button><button class="ibtn sm gray" id="rdB" aria-label="Larger text">A+</button></div>
+    <iframe id="rdF" class="rd-f" sandbox="allow-same-origin" title="Books"></iframe>
+    <div class="rd-bar"><button class="btn sm gray" id="rdP">${icon('left')} Previous</button><span id="rdN"></span><button class="btn sm gray" id="rdX">Next ${icon('right')}</button></div></div>`;
+  const fr = $('#rdF');
+  const save = () => { try{ const d = fr.contentDocument; st.y = d ? (d.scrollingElement || d.documentElement).scrollTop : 0; }catch(e){}
+    RD[p] = {ch: st.ch, y: st.y, n: meta.spine.length, ts: Date.now()}; store.set('gp_read', RD); };
+  const style = () => { try{ const d = fr.contentDocument; if (!d || !d.head) return;
+    const t = themeNow(), bg = t === 'light' ? '#FFFFFF' : t === 'night' ? '#120708' : '#12161D', fg = t === 'light' ? '#1C1D20' : t === 'night' ? '#E8CFC8' : '#E6E8EC';
+    let s = d.getElementById('anchorbox-rd'); if (!s){ s = d.createElement('style'); s.id = 'anchorbox-rd'; d.head.appendChild(s); }
+    s.textContent = `html{background:${bg}!important}body{background:${bg}!important;color:${fg}!important;font:${st.fs}px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif!important;max-width:36em;margin:0 auto!important;padding:24px 20px 80px!important}
+      a{color:${t === 'light' ? '#94600A' : '#E9B44C'}!important}img,svg{max-width:100%!important;height:auto!important}p{text-align:justify;hyphens:auto}`;
+  }catch(e){} };
+  const load = (y) => { fr.src = '/epub/' + enc(p) + '/!/' + meta.spine[st.ch].split('/').map(encodeURIComponent).join('/');
+    fr.onload = () => { style(); try{ const d = fr.contentDocument; (d.scrollingElement || d.documentElement).scrollTop = y || 0;
+      d.addEventListener('scroll', () => { clearTimeout(save._t); save._t = setTimeout(save, 600); }, {passive: true});
+      d.addEventListener('keydown', key); }catch(e){} fr.style.height = ''; };
+    $('#rdN').textContent = `${st.ch + 1} / ${meta.spine.length}`; $('#rdP').disabled = st.ch === 0; $('#rdX').disabled = st.ch >= meta.spine.length - 1; save(); };
+  const go = d => { const n = st.ch + d; if (n < 0 || n >= meta.spine.length) return; st.ch = n; st.y = 0; load(0); };
+  const key = e => { if (e.key === 'ArrowRight' && e.altKey === false && e.target.tagName !== 'INPUT') go(1); else if (e.key === 'ArrowLeft') go(-1); };
+  $('#rdP').onclick = () => go(-1); $('#rdX').onclick = () => go(1);
+  $('#rdS').onclick = () => { st.fs = Math.max(14, st.fs - 1); store.set('gp_readfs', st.fs); style(); };
+  $('#rdB').onclick = () => { st.fs = Math.min(30, st.fs + 1); store.set('gp_readfs', st.fs); style(); };
+  document.addEventListener('keydown', key); S.ios.push({disconnect: () => document.removeEventListener('keydown', key)});
+  S.saveCur = save;
+  load(st.y);
+}
+
+// ---------- Vikipedi (Kiwix) ----------
+async function kWiki(){
+  view.innerHTML = pageHead('globe', 'Wikipedia', '', 'All of Wikipedia on your phone, without internet. Download it once in port, use it for months.') + `<div id="wk">${skeleton()}</div>`;
+  let w; try{ w = await api('/api/wiki'); }catch(e){ $('#wk').innerHTML = emptyBox('globe', 'Couldn’t get Wikipedia status', esc(e.message)); return; }
+  const url = `http://${location.hostname}:${w.port}/`;
+  const steps = LANG === 'en' ? [
+    'While you have internet, download <b>kiwix-tools</b> for Windows from <b>kiwix.org</b> (free, open source).',
+    'From <b>library.kiwix.org</b>, download the encyclopedia you want, for example English Wikipedia (<code>wikipedia_en_all_maxi</code>, tens of GB) or a smaller one (<code>nopic</code> = no pictures, <code>mini</code> = summaries).',
+    'In the portal folder, create a folder named <code>Wikipedia</code> and put the <code>.zim</code> file and the kiwix-tools folder into it.',
+    'Restart Anchorbox, or press <b>Scan again</b> on this page on the laptop.'
+  ] : [
+    '— <b>kiwix.org</b> — <b>kiwix-tools</b> —',
+    '<b>library.kiwix.org</b> —<code>wikipedia_tr_all_maxi</code>—<code>nopic</code>—',
+    `— <code>Vikipedi</code> — <code>.zim</code> —`,
+    '— <b>Scan again</b> —'
+  ];
+  $('#wk').innerHTML = w.up
+    ? `<div class="card eg-now"><span class="ib" style="--c:#3E63DD">${icon('globe')}</span><div><b>Wikipedia is ready</b><small>${w.zims.map(esc).join(', ')}</small></div><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${icon('globe')} Open</a></div>
+       <p class="hint">${icon('info')}<span>Opens in a separate tab. To add it to your home screen, its address is: <code>${esc(url)}</code></span></p>`
+    : `${w.dir && w.zims.length && w.exe ? `<div class="warn">${icon('alert')}<span>Files found but couldn’t start${w.err ? ': ' + esc(w.err) : ''}.</span></div>` : ''}
+       <div class="sh"><h2>Setup (once)</h2></div><ol class="steps">${steps.map(s => `<li><span>${s}</span></li>`).join('')}</ol>
+       <div class="group" style="margin-top:20px"><div class="cell"><span class="ct"><b>Wikipedia folder</b></span><span class="v">${w.dir ? 'var' : 'none'}</span></div>
+         <div class="cell"><span class="ct"><b>ZIM file</b></span><span class="v">${w.zims.length || 'none'}</span></div><div class="cell"><span class="ct"><b>kiwix-serve</b></span><span class="v">${w.exe ? 'var' : 'none'}</span></div></div>
+       ${isLocal ? `<div class="actions"><button class="btn" id="wkScan">${icon('refresh')} Scan again</button></div>` : `<p class="hint">${icon('info')}<span>Setup is done on the laptop; when ready, an "Open" button appears here.</span></p>`}`;
+  const sc = $('#wkScan'); if (sc) sc.onclick = async () => { sc.disabled = true; try{ await api('/api/wiki', {method: 'POST'}); }catch(e){ toast(e.message, 3000, 'alert'); } kWiki(); };
+}
+
+// ---------- Günlük ----------
+const MOODS = ['😀', '🙂', '😐', '😔', '😴', '😡'];
+async function kJournal(){
+  view.innerHTML = pageHead('notebook', 'Journal', '', null, `<button class="btn sm" id="jNew">${icon('plus')} Write</button>`) +
+    `<p class="lt-d">${icon('lock', 'inl')} Readable only from this device. Stored on the laptop, so it survives a lost phone, but no other phone can open it.</p><div id="jl">${skeleton()}</div>`;
+  let d;
+  const draw = () => {
+    const G = d.gunluk || [];
+    if (!G.length){ $('#jl').innerHTML = emptyBox('notebook', 'Your journal is empty', 'How was today? Write two lines; back home you can read the whole voyage again.'); return; }
+    let m = '';
+    $('#jl').innerHTML = G.map(e => { const dt = new Date(e.day + 'T12:00'), mo = dt.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'});
+      const h = mo !== m ? `<p class="gh">${mo}</p>` : ''; m = mo;
+      return h + `<div class="card jr" data-id="${e.id}"><div class="jr-h"><span class="jr-m">${esc(e.mood || '📝')}</span><b>${dt.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'})}</b>
+        <button class="ibtn sm gray" data-je="${e.id}" aria-label="Edit">${icon('edit')}</button></div><p class="jr-t">${esc(e.text)}</p></div>`; }).join('') +
+      `<div class="actions"><button class="btn sm gray" id="jExp">${icon('download')} Download as text</button></div>`;
+    $$('[data-je]').forEach(b => b.onclick = () => edit(G.find(x => x.id === +b.dataset.je)));
+    $('#jExp').onclick = () => { const t = [...G].reverse().map(e => `${e.day} ${e.mood || ''}\n${e.text}\n`).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], {type: 'text/plain;charset=utf-8'})); a.download = 'gunluk.txt'; a.click(); };
+  };
+  const edit = e => {
+    const t = new Date(), day = e ? e.day : `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+    openSheet(`<h3>${e ? 'Edit entry' : 'Today'}</h3><form id="jf" class="eg-form"><input class="inp" id="jd" type="date" value="${day}">
+      <div class="jr-moods">${MOODS.map(x => `<button type="button" class="${(e ? e.mood : '') === x ? 'on' : ''}" data-mood="${x}">${x}</button>`).join('')}</div>
+      <textarea class="inp" id="jt" rows="7" maxlength="5000" placeholder="What happened today?">${e ? esc(e.text) : ''}</textarea>
+      <button class="btn block">Save</button>${e ? `<button type="button" class="btn plain danger block" id="jDel">Delete</button>` : ''}</form>`);
+    let mood = e ? e.mood : '';
+    $$('[data-mood]').forEach(b => b.onclick = () => { mood = b.dataset.mood; $$('[data-mood]').forEach(x => x.classList.toggle('on', x === b)); });
+    $('#jf').onsubmit = async ev => { ev.preventDefault(); try{ d = await benPost('g.add', {id: e ? e.id : 0, day: $('#jd').value, mood, text: $('#jt').value}); closeSheet(); draw(); toast('Saved', 1600, 'check'); }catch(err){} };
+    const del = $('#jDel'); if (del) del.onclick = async () => { if (await ask({title: 'Delete this entry?', msg: 'This journal entry will be permanently deleted.', ok: 'Delete', danger: true})){ d = await benPost('g.del', {id: e.id}); closeSheet(); draw(); } };
+  };
+  $('#jNew').onclick = () => edit(null);
+  try{ d = await api(benURL()); }catch(e){ $('#jl').innerHTML = emptyBox('notebook', 'Couldn’t open the journal', esc(e.message)); return; }
+  draw();
+}
+
+// ---------- Limana varınca gönder ----------
+async function kOutbox(){
+  view.innerHTML = pageHead('send', 'Send at port', '', null, `<button class="btn sm" id="oNew">${icon('plus')} Newest</button>`) +
+    `<p class="lt-d">Collect messages, photos and videos for family and friends. When your phone gets internet, send them all at once with "Share" via WhatsApp, email or any app.</p><div id="ol">${skeleton()}</div>`;
+  let d;
+  const draw = () => {
+    const O = [...(d.giden || [])].sort((a, b) => (a.sent - b.sent) || (b.time - a.time));
+    $('#ol').innerHTML = O.length ? O.map(m => `<div class="card ob ${m.sent ? 'sent' : ''}"><div class="jr-h"><b>${esc(m.to || 'No recipient')}</b><small>${ago(m.time)}${m.sent ? ' · sent' : ''}</small>
+        <button class="ibtn sm gray" data-oe="${m.id}" aria-label="Edit">${icon('edit')}</button></div>${m.text ? `<p class="jr-t">${esc(m.text)}</p>` : ''}
+        ${m.files.length ? `<div class="ob-f">${m.files.map(f => `<span class="ak-chip"><span class="fi ${extClass(f.name.split('.').pop())}">${esc((f.name.split('.').pop() || '?').slice(0, 4))}</span><span class="nm">${esc(f.name)}</span><button data-fd="${f.id}" aria-label="Remove">${icon('x')}</button></span>`).join('')}</div>` : ''}
+        <div class="eg-acts"><label class="btn sm gray">${icon('plus')} File<input type="file" multiple hidden data-oup="${m.id}"></label>
+          <button class="btn sm gray" data-os="${m.id}">${m.sent ? 'Mark as not sent' : 'Mark as sent'}</button><button class="btn sm" data-osh="${m.id}">${icon('share')} Share</button></div>
+        <div class="ob-p" id="op${m.id}"></div></div>`).join('')
+      : emptyBox('send', 'Outbox is empty', 'Write your message now and add photos; send everything with one tap in port.');
+    $$('[data-oe]').forEach(b => b.onclick = () => edit(O.find(x => x.id === +b.dataset.oe)));
+    $$('[data-os]').forEach(b => b.onclick = async () => { d = await benPost('o.sent', {id: +b.dataset.os}); draw(); });
+    $$('[data-fd]').forEach(b => b.onclick = async () => { d = await benPost('o.fdel', {id: +b.dataset.fd}); draw(); });
+    $$('[data-oup]').forEach(i => i.onchange = () => upload(+i.dataset.oup, [...i.files]));
+    $$('[data-osh]').forEach(b => b.onclick = () => share(O.find(x => x.id === +b.dataset.osh), b));
+  };
+  const upload = async (id, files) => {
+    const box = $('#op' + id);
+    for (const f of files){
+      box.innerHTML = `<div class="uitem"><span class="ut"><b>${esc(f.name)}</b><span class="ub"><i id="opb"></i></span></span></div>`;
+      await new Promise(res => { const x = new XMLHttpRequest(); x.open('POST', benURL('/up', `&id=${id}&name=${encodeURIComponent(f.name)}`));
+        x.upload.onprogress = e => { const b = $('#opb'); if (b && e.total) b.style.width = (100 * e.loaded / e.total) + '%'; };
+        x.onload = () => { if (x.status !== 200) toast(srvMsg(x.responseText.trim()) || 'Upload failed', 3000, 'alert'); res(); }; x.onerror = () => { toast('Connection lost', 3000, 'alert'); res(); }; x.send(f); });
+    }
+    d = await api(benURL()); draw();
+  };
+  const share = async (m, b) => {
+    const text = [m.text].filter(Boolean).join('\n');
+    try{
+      b.disabled = true;
+      const files = [];
+      for (const f of m.files){ const r = await fetch(benURL('/f', `&f=${f.id}`)); const bl = await r.blob(); files.push(new File([bl], f.name, {type: bl.type || 'application/octet-stream'})); }
+      if (navigator.canShare && navigator.canShare({files, text})){ await navigator.share({files, text, title: m.to}); }
+      else if (navigator.share && !files.length){ await navigator.share({text, title: m.to}); }
+      else { files.forEach(f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); }); if (text) copyText(text);
+        toast(files.length ? 'Files downloaded, message copied to clipboard' : 'Message copied to clipboard', 3000, 'check'); }
+      if (!m.sent && await ask({title: 'Mark as sent?', msg: 'Mark it if sharing finished; files stay here until you delete them.', ok: 'Mark'})){ d = await benPost('o.sent', {id: m.id}); draw(); }
+    }catch(e){ if (e.name !== 'AbortError') toast('Couldn’t share: ' + e.message, 3000, 'alert'); }
+    finally{ b.disabled = false; }
+  };
+  const edit = m => {
+    openSheet(`<h3>${m ? 'Edit message' : 'New message'}</h3><form id="of" class="eg-form"><label>To<input class="inp" id="oto" maxlength="80" placeholder="Mum" value="${m ? esc(m.to) : ''}"></label>
+      <textarea class="inp" id="otx" rows="6" maxlength="10000" placeholder="Your message…">${m ? esc(m.text) : ''}</textarea><button class="btn block">${m ? 'Save' : 'Create'}</button>
+      ${m ? `<button type="button" class="btn plain danger block" id="oDel">Delete message and files</button>` : '<p class="hint">You can add files after saving.</p>'}</form>`);
+    $('#of').onsubmit = async e => { e.preventDefault(); try{ d = await benPost(m ? 'o.edit' : 'o.add', {id: m ? m.id : 0, to: $('#oto').value, text: $('#otx').value}); closeSheet(); draw(); }catch(err){} };
+    const del = $('#oDel'); if (del) del.onclick = async () => { if (await ask({title: 'Delete message?', msg: 'The message and its files will be permanently deleted.', ok: 'Delete', danger: true})){ d = await benPost('o.del', {id: m.id}); closeSheet(); draw(); } };
+  };
+  $('#oNew').onclick = () => edit(null);
+  try{ d = await api(benURL()); }catch(e){ $('#ol').innerHTML = emptyBox('send', 'Couldn’t open the outbox', esc(e.message)); return; }
+  draw();
+}
+
+// ---------- Kelime kartları (aralıklı tekrar, bu cihazda) ----------
+async function kWords(){
+  let data; try{ data = await api('/static/kelime.json'); }catch(e){ view.innerHTML = emptyBox('cards', 'Couldn’t load the words', esc(e.message)); return; }
+  const own = store.get('gp_kown', []);
+  const decks = [...data.decks.map(x => ({id: x.id, title: x.title[LANG] || x.title.tr, w: x.w})), {id: 'kendi', title: 'My words', w: own}];
+  let deck = store.get('gp_kdeck', 'deniz'); if (!decks.find(x => x.id === deck)) deck = decks[0].id;
+  let rev = store.get('gp_krev', false);
+  const P = store.get('gp_kprog', {}); // "deste|kelime" → {b: kutu 0-5, due: gün}
+  const today = Math.floor(Date.now() / 86400000), GAP = [0, 1, 2, 4, 8, 16];
+  const queue = () => { const D0 = decks.find(x => x.id === deck); return D0.w.filter(([a]) => { const p = P[deck + '|' + a]; return !p || p.due <= today; }); };
+  const stats = () => { const D0 = decks.find(x => x.id === deck); const known = D0.w.filter(([a]) => (P[deck + '|' + a] || {}).b >= 3).length; return `${known} / ${D0.w.length} learned`; };
+  let cur = null, shown = false;
+  const draw = () => {
+    const q = queue(); cur = q.length ? q[Math.floor(Math.random() * Math.min(q.length, 5))] : null; shown = false;
+    view.innerHTML = pageHead('cards', 'Flashcards', stats(), null, `<button class="btn sm gray" id="kAdd">${icon('plus')} Add word</button>`) +
+      `<div class="chip-row" style="margin-bottom:8px">${decks.map(x => `<button type="button" class="cp ${deck === x.id ? 'on' : ''}" data-dk="${x.id}">${esc(x.title)}</button>`).join('')}</div>
+      <label class="kw-rev"><input type="checkbox" id="kRev" ${rev ? 'checked' : ''}> Ask from Turkish to English</label>
+      ${cur ? `<button class="kw-card" id="kCard"><small>${q.length} cards today</small><b>${esc(rev ? cur[1] : cur[0])}</b><span id="kAns" class="kw-ans">Tap to see the answer</span></button>
+        <div class="kw-btns" id="kBtns" hidden><button class="btn gray" id="kNo">Didn’t know</button><button class="btn" id="kYes">Knew it</button></div>`
+      : emptyBox('check', 'Done for today', decks.find(x => x.id === deck).w.length ? 'New review cards come tomorrow. You can pick another deck too.' : 'This deck has no words. Add your own with "Add word".')}`;
+    $$('[data-dk]').forEach(b => b.onclick = () => { deck = b.dataset.dk; store.set('gp_kdeck', deck); draw(); });
+    $('#kRev').onchange = e => { rev = e.target.checked; store.set('gp_krev', rev); draw(); };
+    const c = $('#kCard'); if (c) c.onclick = () => { if (shown) return; shown = true; $('#kAns').textContent = rev ? cur[0] : cur[1]; $('#kAns').classList.add('on'); $('#kBtns').hidden = false; };
+    const mark = ok => { const k = deck + '|' + cur[0], p = P[k] || {b: 0}; p.b = ok ? Math.min(5, p.b + 1) : 0; p.due = today + (ok ? GAP[p.b] : 0) + (ok ? 0 : 0); if (!ok) p.due = today; P[k] = p; store.set('gp_kprog', P); if (!ok) toast('You’ll see it again today', 1200); draw(); };
+    const y = $('#kYes'), n = $('#kNo'); if (y){ y.onclick = () => mark(true); n.onclick = () => mark(false); }
+    $('#kAdd').onclick = () => {
+      openSheet(`<h3>Add word</h3><form id="kf" class="eg-form"><label>English<input class="inp" id="ka" maxlength="80" required></label><label>Turkish<input class="inp" id="kb" maxlength="80" required></label><button class="btn block">Add</button></form>
+        ${own.length ? `<p class="gh">Your words (${own.length})</p><div class="group">${own.map((w, i) => `<div class="cell"><span class="ct"><b>${esc(w[0])}</b><small>${esc(w[1])}</small></span><button class="ibtn sm gray" data-kd="${i}" aria-label="Delete">${icon('trash')}</button></div>`).join('')}</div>` : ''}`);
+      $('#kf').onsubmit = e => { e.preventDefault(); own.push([$('#ka').value.trim(), $('#kb').value.trim()]); store.set('gp_kown', own); decks[decks.length - 1].w = own; toast('Added', 1200, 'check'); $('#ka').value = $('#kb').value = ''; $('#ka').focus(); };
+      $$('[data-kd]').forEach(b => b.onclick = () => { own.splice(+b.dataset.kd, 1); store.set('gp_kown', own); closeSheet(); draw(); });
+    };
+  };
+  draw();
+}
+
+// ---------- Vardiya ve uyku (bu cihazda) ----------
+function kWatchNext(){
+  const W = store.get('gp_watch', []); if (!W.length) return null;
+  const now = new Date(), m = now.getHours() * 60 + now.getMinutes();
+  for (const w of W){ const s = w[0] * 60, e = w[1] * 60; const on = s < e ? (m >= s && m < e) : (m >= s || m < e);
+    if (on){ const left = ((e - m) + 1440) % 1440; return {title: 'You’re on watch now', sub: `${pad(w[0])}:00–${pad(w[1])}:00 · ends in ${Math.floor(left / 60)} sa ${left % 60} dk`, on: true}; } }
+  let best = 1e9, bw = null; W.forEach(w => { const d = ((w[0] * 60 - m) + 1440) % 1440; if (d < best){ best = d; bw = w; } });
+  return {title: `Next watch ${pad(bw[0])}:00`, sub: `${Math.floor(best / 60)} sa ${best % 60} min`, at: best};
+}
+function kWatch(){
+  const sleep = store.get('gp_sleep', []); // [{s,e}] ms
+  const draw = () => {
+    const W = store.get('gp_watch', []), nx = kWatchNext(), open = sleep.length && !sleep[sleep.length - 1].e;
+    const days = [...Array(7)].map((_, i) => { const d0 = new Date(); d0.setHours(0, 0, 0, 0); d0.setDate(d0.getDate() - 6 + i); const a = d0.getTime(), b = a + 86400000;
+      const h = sleep.reduce((t, x) => t + Math.max(0, Math.min(b, x.e || Date.now()) - Math.max(a, x.s)), 0) / 3600000; return {d: d0, h}; });
+    const avg = days.reduce((t, x) => t + x.h, 0) / 7;
+    view.innerHTML = pageHead('moon', 'Watch and sleep', '', 'Enter your watch hours to see how long until the next one. Log your sleep. Data stays on this device.') +
+      (nx ? `<div class="card kw-next ${nx.on ? 'on' : ''}"><small>${nx.on ? 'On watch' : 'Next'}</small><b>${esc(nx.title)}</b><span>${esc(nx.sub)}</span></div>` : '') +
+      `<p class="gh">My watch hours</p><div class="group">${W.map((w, i) => `<div class="cell"><span class="ct"><b>${pad(w[0])}:00 – ${pad(w[1])}:00</b></span><button class="ibtn sm gray" data-wd="${i}" aria-label="Remove">${icon('trash')}</button></div>`).join('')}
+        <form class="cell kw-add" id="wf"><select class="inp" id="ws">${[...Array(24).keys()].map(h => `<option value="${h}" ${h === 0 ? 'selected' : ''}>${pad(h)}:00</option>`).join('')}</select><span>–</span>
+          <select class="inp" id="we">${[...Array(24).keys()].map(h => `<option value="${h}" ${h === 4 ? 'selected' : ''}>${pad(h)}:00</option>`).join('')}</select><button class="btn sm">Add</button></form></div>
+      <p class="gf">Example: if you stand 00–04 and 12–16, add two rows.</p>
+      <p class="gh">Sleep</p><div class="card"><div class="kw-sleep"><button class="btn ${open ? 'gray' : ''}" id="sl">${icon(open ? 'clock' : 'moon')} ${open ? 'I’m awake' : 'Going to sleep'}</button>
+        <div><b>${open ? 'Sleeping · ' + fmtDur((Date.now() - sleep[sleep.length - 1].s) / 1000) : 'Last 7 days average ' + avg.toFixed(1) + ' saat'}</b><small>${avg < 6 ? 'You’re sleeping little; short naps between watches count too.' : 'Looking good.'}</small></div></div>
+        <div class="kw-bars">${days.map(x => `<div><i style="height:${Math.min(100, x.h / 10 * 100)}%"></i><b>${x.h ? x.h.toFixed(1) : ''}</b><small>${x.d.toLocaleDateString('en-GB', {weekday: 'short'})}</small></div>`).join('')}</div></div>`;
+    $('#wf').onsubmit = e => { e.preventDefault(); const s = +$('#ws').value, en = +$('#we').value; if (s === en) return toast('Start and end can’t be the same', 2000, 'alert'); W.push([s, en]); store.set('gp_watch', W); draw(); };
+    $$('[data-wd]').forEach(b => b.onclick = () => { W.splice(+b.dataset.wd, 1); store.set('gp_watch', W); draw(); });
+    $('#sl').onclick = () => { if (open) sleep[sleep.length - 1].e = Date.now(); else sleep.push({s: Date.now()}); while (sleep.length > 120) sleep.shift(); store.set('gp_sleep', sleep); draw(); };
+  };
+  draw();
+  every(30000, () => { if ($('#sheet').hidden) draw(); });
+}
+
+// ---------- Fotoğraf yedeği (Android uygulaması yeni fotoğrafları laptopa kopyalar) ----------
+function kBackup(){
+  const has = APP && typeof APP.bkState === 'function';
+  const draw = () => {
+    if (!has){
+      view.innerHTML = pageHead('cloud', 'Photo backup', '', 'New photos on your phone are copied to the laptop automatically when you join the portal Wi-Fi. If your phone fills up, you can delete them with peace of mind.') +
+        `<div class="card kb-off">${icon('phone')}<div><b>Android app required</b><p>A browser can’t access the phone gallery on its own. ${isAndroid ? 'Install the app and open this page there.' : 'Not available for iPhone yet; send photos with Transfer or Upload.'}</p>${isAndroid ? `<a class="btn" href="/app.apk">${icon('download')} Download the app</a>` : ''}</div></div>`;
+      return;
+    }
+    let st = {}; try{ st = JSON.parse(APP.bkState()) || {}; }catch(e){}
+    const last = st.last ? new Date(st.last).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+    view.innerHTML = pageHead('cloud', 'Photo backup', '', 'New photos on your phone are copied to the laptop automatically when you join the portal Wi-Fi. If your phone fills up, you can delete them with peace of mind.') +
+      `<div class="card kb-st ${st.on ? 'on' : ''}"><span class="ib">${icon(st.running ? 'refresh' : st.on ? 'check' : 'cloud')}</span><div><b>${st.running ? `Backing up · ${st.done || 0}/${st.total || 0}` : st.on ? 'Backup on' : 'Backup off'}</b>
+        <small>${st.err ? esc(st.err) : st.on ? (last ? `Last backup ${last} · total ${st.count || 0} photos` : 'No backup yet') : 'When on, new photos go to the laptop automatically'}</small></div></div>
+      ${st.running ? `<div class="kb-bar"><i style="width:${st.total ? Math.round((st.done || 0) / st.total * 100) : 0}%"></i></div>` : ''}
+      <div class="group"><label class="cell"><span class="ct">Automatic backup<small>Checks while the app is open and every half hour in the background</small></span><span class="sw"><input type="checkbox" id="kbOn" ${st.on ? 'checked' : ''}><i></i></span></label>
+        <label class="cell"><span class="ct">Back up videos too<small>Videos are large and take space on the laptop</small></span><span class="sw"><input type="checkbox" id="kbV" ${st.video ? 'checked' : ''}><i></i></span></label></div>
+      ${st.on ? `<button class="btn" id="kbNow" ${st.running ? 'disabled' : ''}>${icon('refresh')} Back up now</button>` : ''}
+      <p class="gf">On the laptop, put files in the <b>${esc(st.folder || 'Phone Backups')}</b> folder, sorted by device name and month. The same photo is never sent twice. Nothing is deleted from the phone.</p>`;
+    $('#kbOn').onchange = e => {
+      if (!e.target.checked){ APP.bkSet(false, ''); return draw(); }
+      openSheet(`<h3>Which photos?</h3><div class="group">
+        <button class="cell" data-bk="new"><span class="ct"><b>Photos taken from now on</b><small>Older ones are not sent</small></span></button>
+        <button class="cell" data-bk="30"><span class="ct"><b>The last 30 days and later</b></span></button>
+        <button class="cell" data-bk="all"><span class="ct"><b>All photos on the phone</b><small>The first backup may take a while</small></span></button></div>`, () => draw());
+      $$('[data-bk]').forEach(b => b.onclick = () => { APP.bkSet(true, b.dataset.bk); closeSheet(); setTimeout(draw, 300); });
+    };
+    $('#kbV').onchange = e => { APP.bkVideo(e.target.checked); };
+    const nb = $('#kbNow'); if (nb) nb.onclick = () => { APP.bkNow(); setTimeout(draw, 400); };
+  };
+  draw();
+  if (has) every(1500, () => { if ($('#sheet').hidden) draw(); });
+}
+
+// ---------- Antrenman (zamanlayıcı, bu cihazda kayıt) ----------
+const WORK = [
+  ['sabah', 'Morning 10 minutes', 'Full body warm-up', [['Running in place', 40], ['Rest', 20], ['Squat', 40], ['Rest', 20], ['Push-ups', 40], ['Rest', 20], ['Jumping jack', 40], ['Rest', 20], ['Plank', 40], ['Rest', 20], ['Lunge', 40], ['Rest', 20], ['Sit-ups', 40], ['Rest', 20], ['Running in place', 40], ['Stretch', 60]]],
+  ['guc', 'Cabin strength', 'No-equipment strength, 3 rounds', [...Array(3)].flatMap(() => [['Push-ups', 45], ['Rest', 15], ['Squat', 45], ['Rest', 15], ['Plank', 45], ['Rest', 15], ['Glute bridge', 45], ['Rest', 30]])],
+  ['esneme', 'Stretch and back', 'After a long watch', [['Neck stretch', 45], ['Shoulder rolls', 45], ['Cat-cow', 60], ['Child’s pose', 60], ['Hip stretch (right)', 45], ['Hip stretch (left)', 45], ['Hamstring stretch', 60], ['Deep breathing', 60]]]
+];
+function kWorkout(id){
+  const log = store.get('gp_work', []);
+  if (!id){
+    const wk = log.filter(x => x.t > Date.now() - 7 * 86400000);
+    let streak = 0; for (let i = 0; ; i++){ const d0 = new Date(); d0.setHours(0, 0, 0, 0); d0.setDate(d0.getDate() - i); if (log.some(x => x.t >= d0.getTime() && x.t < d0.getTime() + 86400000)) streak++; else if (i) break; else continue; if (i > 400) break; }
+    view.innerHTML = pageHead('dumbbell', 'Workout', `This week ${wk.length} workouts · ${Math.round(wk.reduce((t, x) => t + x.m, 0))} dakika${streak > 1 ? ` · ${streak} days in a row 🔥` : ''}`) +
+      `<div class="group">${WORK.map(([k, t, d, steps]) => `<a class="cell ic-l" href="#/kendim/antrenman/${k}"><span class="ib" style="--c:#E5484D">${icon('dumbbell')}</span><span class="ct"><b>${t}</b><small>${d} · ${Math.round(steps.reduce((a, s) => a + s[1], 0) / 60)} dk</small></span>${icon('chev', 'chev')}</a>`).join('')}</div>
+      ${log.length ? `<p class="gh">Recent workouts</p><div class="group">${log.slice(-6).reverse().map(x => `<div class="cell"><span class="ct"><b>${esc((WORK.find(w => w[0] === x.p) || [0, x.p])[1])}</b><small>${ago(x.t / 1000)}</small></span><span class="v">${Math.round(x.m)} dk</span></div>`).join('')}</div>` : ''}`;
+    return;
+  }
+  const W = WORK.find(w => w[0] === id); if (!W) return notFound();
+  setTitle(W[1]);
+  const steps = W[3]; let i = 0, left = steps[0][1], run = false, t0 = 0;
+  let ac = null; const beep = (f, ms) => { try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.2, ac.currentTime); o.start(); o.stop(ac.currentTime + ms / 1000); }catch(e){} };
+  const draw = () => { const s = steps[i], nx = steps[i + 1], rest = s[0] === 'Rest', total = steps.reduce((a, x) => a + x[1], 0), done = steps.slice(0, i).reduce((a, x) => a + x[1], 0) + (s[1] - left);
+    view.innerHTML = `<div class="wo ${rest ? 'rest' : ''}"><small>${i + 1} / ${steps.length}</small><h2>${esc(s[0])}</h2><div class="wo-t">${left}</div>
+      <div class="eg-timer"><i style="width:${(100 * done / total).toFixed(1)}%"></i></div><p class="wo-n">${nx ? 'Next: ' + esc(nx[0]) : 'Last exercise'}</p>
+      <div class="wo-b"><button class="ibtn gray" id="wP" aria-label="Previous">${icon('prev')}</button><button class="btn wo-go" id="wG">${icon(run ? 'pause' : 'play')} ${run ? 'Pause' : (t0 ? 'Resume' : 'Start')}</button><button class="ibtn gray" id="wN" aria-label="Next">${icon('next')}</button></div></div>`;
+    $('#wG').onclick = () => { run = !run; if (run && !t0) t0 = Date.now(); if (run) beep(880, 120); draw(); };
+    $('#wP').onclick = () => { if (i > 0){ i--; left = steps[i][1]; draw(); } };
+    $('#wN').onclick = () => next(); };
+  const finish = () => { run = false; log.push({p: id, t: Date.now(), m: (Date.now() - t0) / 60000}); while (log.length > 500) log.shift(); store.set('gp_work', log); beep(660, 200); setTimeout(() => beep(990, 300), 250);
+    view.innerHTML = emptyBox('check', 'Well done! 💪', `${W[1]} completed.`, `<a class="btn" href="#/kendim/antrenman">Back to workouts</a>`); };
+  const next = () => { if (i >= steps.length - 1) return finish(); i++; left = steps[i][1]; beep(steps[i][0] === 'Rest' ? 440 : 880, 180); if (navigator.vibrate) navigator.vibrate(120); draw(); };
+  every(1000, () => { if (!run) return; left--; if (left <= 3 && left > 0) beep(600, 80); if (left <= 0) next(); else { const t = $('.wo-t'); if (t) t.textContent = left; const b = $('.wo .eg-timer i'); if (b){ const total = steps.reduce((a, x) => a + x[1], 0), done = steps.slice(0, i).reduce((a, x) => a + x[1], 0) + (steps[i][1] - left); b.style.width = (100 * done / total).toFixed(1) + '%'; } } });
+  draw();
+}
+
+/* ===== 87-telsiz.js ===== */
+// ---------- Wi-Fi telsizi: bas-konuş, dokun-konuş, açık hat ----------
+// Ses 16 kHz tek kanal μ-law. Dinleme her tarayıcıda olur; konuşma laptopta tarayıcıdan (localhost güvenli sayılır),
+// telefonda Android uygulamasıyla (tarayıcılar yerel ağda http üzerinden mikrofona izin vermez).
+const TZ_CH = [['genel', 'General'], ['kopru', 'Bridge'], ['makine', 'Engine'], ['mutfak', 'Galley']];
+window.__tz = null;
+const TZ = { ch: store.get('gp_tzch', 'genel'), mode: store.get('gp_tzmode', 'ptt'), on: false, ctl: null, ac: null, tl: {}, who: '', online: [], lines: [], tok: '', kind: '', mic: null, q: Promise.resolve(), pcm: [], native: false };
+const TZ_MODES = [['ptt', 'Push-to-talk'], ['toggle', 'Tap-to-talk'], ['line', 'Open line']];
+window.__tz = TZ; // tanı için (ses sayacı)
+const tzName = () => store.get('gp_name', '') || AK.name;
+const tzCanNative = () => !!(APP && typeof APP.tzStart === 'function');
+const tzCanMic = () => !tzCanNative() && window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+// G.711 μ-law
+function muEnc(s){ const BIAS = 0x84, CLIP = 32635; let sign = (s >> 8) & 0x80; if (sign) s = -s; if (s > CLIP) s = CLIP; s += BIAS;
+  let exp = 7; for (let m = 0x4000; (s & m) === 0 && exp > 0; exp--, m >>= 1); const mant = (s >> (exp + 3)) & 0x0F; return (~(sign | (exp << 4) | mant)) & 0xFF; }
+const MU = new Float32Array(256);
+for (let i = 0; i < 256; i++){ const u = ~i & 0xFF, sign = u & 0x80, exp = (u >> 4) & 7, mant = u & 0x0F; const s = (((mant << 3) + 0x84) << exp) - 0x84; MU[i] = (sign ? -s : s) / 32768; }
+
+// ---------- dinleme (tarayıcı) ----------
+async function tzListen(){
+  tzStopListen();
+  if (tzCanNative()){ APP.tzStart(TZ.ch, tzName()); TZ.on = true; TZ.native = true; tzDraw(); return; }
+  try{
+    TZ.ac = TZ.ac || new (window.AudioContext || window.webkitAudioContext)(); await TZ.ac.resume();
+    TZ.ctl = new AbortController(); TZ.on = true; tzDraw();
+    const r = await fetch(`/api/telsiz/dinle?k=${AK.key}&n=${encodeURIComponent(tzName())}&c=${TZ.ch}`, {signal: TZ.ctl.signal, cache: 'no-store'});
+    if (!r.ok) throw new Error(srvMsg((await r.text()).trim()));
+    const rd = r.body.getReader(); let buf = new Uint8Array(0);
+    for (;;){
+      const {value, done} = await rd.read(); if (done) break;
+      const nb = new Uint8Array(buf.length + value.length); nb.set(buf); nb.set(value, buf.length); buf = nb;
+      while (buf.length >= 5){
+        const len = (buf[1] << 24 | buf[2] << 16 | buf[3] << 8 | buf[4]) >>> 0; if (buf.length < 5 + len) break;
+        const kind = buf[0], data = buf.subarray(5, 5 + len); buf = buf.slice(5 + len);
+        if (kind === 3 && data.length > 2) tzPlay(data.subarray(2), data[0] << 8 | data[1]);
+        else if (kind === 1) tzPlay(data, 0);
+        else if (kind === 2){ try{ tzEvent(JSON.parse(new TextDecoder().decode(data))); }catch(e){} }
+      }
+    }
+  }catch(e){ if (e.name !== 'AbortError'){ toast('Radio connection lost: ' + e.message, 3000, 'alert'); } }
+  if (TZ.on && !TZ.native && route().head === 'telsiz'){ TZ.on = false; tzDraw(); setTimeout(() => { if (route().head === 'telsiz' && !TZ.on) tzListen(); }, 2000); }
+}
+function tzStopListen(){ if (TZ.native && APP){ try{ APP.tzStop(); }catch(e){} } TZ.native = false; if (TZ.ctl){ TZ.ctl.abort(); TZ.ctl = null; } TZ.on = false; }
+// Her konuşanın kendi zaman çizgisi var: açık hatta aynı anda konuşanların sesleri üst üste çalınır (karışır)
+function tzPlay(u8, id){
+  TZ.rx = (TZ.rx || 0) + u8.length; tzRx();
+  const ac = TZ.ac, f = new Float32Array(u8.length); for (let i = 0; i < u8.length; i++) f[i] = MU[u8[i]];
+  const b = ac.createBuffer(1, f.length, 16000); b.copyToChannel(f, 0);
+  const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination);
+  const at = Math.max(TZ.tl[id] || 0, ac.currentTime + 0.12); s.start(at); TZ.tl[id] = at + b.duration; TZ.t = Math.max(TZ.t || 0, TZ.tl[id]);
+}
+// Android uygulaması da olayları buraya iletir
+window.TZcb = (kind, a) => { if (kind === 'rx'){ TZ.rx = +a; tzRx(); return; } if (kind === 'vmsent'){ TZ.vmRec = false; toast('Voice message sent', 1800, 'check'); tzVmDraw(); tzVmLoad(); return; }
+  if (kind === 'vmerr'){ TZ.vmRec = false; toast(a, 2600, 'alert'); tzVmDraw(); return; } if (kind === 'ended'){ if (TZ.tok === 'native'){ TZ.tok = ''; TZ.pressing = false; clearTimeout(TZ.limit); tzDraw(true); } return; } if (kind === 'event') tzEvent(typeof a === 'string' ? JSON.parse(a) : a); else if (kind === 'busy') toast(`${a} is talking, wait`, 1800, 'alert'); else if (kind === 'err') toast(a, 2600, 'alert'); else if (kind === 'stopped'){ TZ.on = false; TZ.native = false; tzDraw(); } };
+function tzEvent(ev){
+  if (ev.t === 'start'){ TZ.who = ev.anons ? `Announcement · ${ev.name}` : ev.name; if (navigator.vibrate) navigator.vibrate(ev.anons ? [80, 60, 80] : 30); }
+  else if (ev.t === 'anons'){ toast('Announcement: ' + ev.text, 9000, 'megaphone'); return; }
+  else if (ev.t === 'vm'){ tzVmLoad(); return; }
+  else if (ev.t === 'end'){ if (TZ.who === ev.name) TZ.who = ''; }
+  else if (ev.t === 'online') TZ.online = ev.names || [];
+  else if (ev.t === 'lines') TZ.lines = ev.names || [];
+  else return;
+  tzDraw(true);
+}
+
+// ---------- konuşma (laptop tarayıcısı ya da Android uygulaması) ----------
+// kind: 'bas' = sıra alır (bas-konuş, dokun-konuş) · 'hat' = açık hat (sıra beklemez)
+async function tzMicReady(){
+  if (TZ.mic) return;
+  const st = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1}});
+  TZ.ac = TZ.ac || new (window.AudioContext || window.webkitAudioContext)(); await TZ.ac.resume();
+  const src = TZ.ac.createMediaStreamSource(st), pr = TZ.ac.createScriptProcessor(4096, 1, 1), ratio = TZ.ac.sampleRate / 16000;
+  pr.onaudioprocess = e => { const live = TZ.tok && TZ.tok !== 'native', rec = TZ.recBuf; if (!live && !rec) return; const inp = e.inputBuffer.getChannelData(0);
+    for (let i = 0; i < inp.length / ratio; i++){ let s = 0, n = 0; for (let j = Math.floor(i * ratio); j < Math.floor((i + 1) * ratio) && j < inp.length; j++){ s += inp[j]; n++; } const v = muEnc(Math.max(-1, Math.min(1, s / (n || 1))) * 32767 | 0); if (live) TZ.pcm.push(v); if (rec) rec.push(v); }
+    if (live && TZ.pcm.length >= 1600) tzFlush();
+    if (rec && rec.length >= 60 * 16000) tzVmStop(true); };
+  src.connect(pr); pr.connect(TZ.ac.destination); TZ.mic = {st, pr};
+}
+async function tzStart(kind, chan){
+  if (TZ.tok || TZ.pressing) return; TZ.pressing = true;
+  if (tzCanNative()){
+    if (kind === 'hat' && typeof APP.tzLine !== 'function'){ TZ.pressing = false; return toast('Update the Android app to use the open line', 2600, 'info'); }
+    if (kind === 'hat') APP.tzLine(true); else APP.tzPress();
+    TZ.tok = 'native'; TZ.kind = kind; tzArm(); tzDraw(true); return;
+  }
+  if (!tzCanMic()){ TZ.pressing = false; return toast(isIOS ? "On iPhone you can only listen for now" : 'Use the Android app to talk', 2600, 'info'); }
+  try{
+    await tzMicReady();
+    const r = await fetch(`/api/telsiz/${kind}?k=${AK.key}&n=${encodeURIComponent(tzName())}&c=${encodeURIComponent(chan || TZ.ch)}`, {method: 'POST'});
+    if (r.status === 409){ const j = await r.json().catch(() => ({})); TZ.pressing = false; return toast(j.busy ? `${j.busy} is talking, wait` : 'The open line is full', 1800, 'alert'); }
+    if (!r.ok) throw new Error(srvMsg((await r.text()).trim()));
+    TZ.tok = (await r.json()).token; TZ.kind = kind; TZ.pcm = []; tzBeep(880); tzArm(); tzDraw(true);
+  }catch(e){ TZ.pressing = false; toast(e.name === 'NotAllowedError' ? 'Microphone permission denied' : 'Couldn’t open the microphone: ' + e.message, 3000, 'alert'); }
+}
+// Dokun-konuş ve açık hat unutulursa kendiliğinden kapanır (dokun-konuş 10 dk, açık hat 2 saat)
+function tzArm(){ clearTimeout(TZ.limit); if (TZ.mode === 'ptt') return; TZ.limit = setTimeout(() => { if (TZ.tok){ tzStop(); toast(TZ.kind === 'hat' ? 'Left the open line (2-hour limit)' : 'Talk ended after 10 minutes', 3000, 'clock'); } }, TZ.kind === 'hat' ? 7200000 : 600000); }
+function tzFlush(){ if (!TZ.pcm.length || !TZ.tok || TZ.tok === 'native') return; const d = new Uint8Array(TZ.pcm); TZ.pcm = []; const t = TZ.tok;
+  TZ.q = TZ.q.then(() => fetch('/api/telsiz/ses?t=' + t, {method: 'POST', body: d}).catch(() => {})); }
+async function tzStop(){
+  TZ.pressing = false; clearTimeout(TZ.limit); if (!TZ.tok) return;
+  if (TZ.tok === 'native'){ if (TZ.kind === 'hat') APP.tzLine(false); else APP.tzRelease(); TZ.tok = ''; tzDraw(true); return; }
+  tzFlush(); const t = TZ.tok; TZ.tok = ''; await TZ.q; fetch('/api/telsiz/birak?t=' + t, {method: 'POST'}).catch(() => {}); tzBeep(440); tzDraw(true);
+}
+// eski adlar (bas-konuş)
+const tzPress = () => tzStart('bas'), tzRelease = () => tzStop();
+function tzBeep(f){ try{ const ac = TZ.ac, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = .08; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .07); }catch(e){} }
+
+// "Ses geliyor" ışığı: veri geldikçe yanar (duyulmuyorsa sorun cihazın sesindedir)
+function tzRx(){ const e = $('#tzRx'); if (!e) return; e.classList.add('on'); e.lastElementChild.textContent = `Receiving audio · ${(TZ.rx / 16000).toFixed(1)} sn`; clearTimeout(tzRx._t); tzRx._t = setTimeout(() => { e.classList.remove('on'); e.lastElementChild.textContent = TZ.rx ? `Last audio ${(TZ.rx / 16000).toFixed(1)} sn` : 'No audio received yet'; }, 700); }
+function tzTest(){
+  if (tzCanNative() && typeof APP.tzTest === 'function'){ APP.tzTest(); return toast('Tone played; if you didn’t hear it, turn up the phone’s media volume', 2600, 'info'); }
+  try{ TZ.ac = TZ.ac || new (window.AudioContext || window.webkitAudioContext)(); TZ.ac.resume(); const o = TZ.ac.createOscillator(), g = TZ.ac.createGain(); o.frequency.value = 660; g.gain.value = .15; o.connect(g); g.connect(TZ.ac.destination); o.start(); o.stop(TZ.ac.currentTime + .5); }catch(e){}
+  toast(isIOS ? 'Tone played. If you didn’t hear it, the iPhone may be in silent mode (side switch)' : 'Tone played; if you didn’t hear it, turn up the media volume', 3200, 'info');
+}
+
+// ---------- sayfa ----------
+function tzDraw(partial){
+  const el = $('#tz'); if (!el) return;
+  const chName = (TZ_CH.find(c => c[0] === TZ.ch) || TZ_CH[0])[1], talking = !!TZ.tok, line = TZ.mode === 'line';
+  const others = TZ.lines.filter(n => !(talking && TZ.kind === 'hat' && n === tzName()));
+  const state = talking ? (TZ.kind === 'hat' ? 'You’re on the open line' : 'You’re talking…') : TZ.who ? `${TZ.who} is talking` : TZ.on ? 'Listening' : 'Off';
+  const sub = TZ.lines.length ? `On the open line: ${TZ.lines.join(', ')}` : TZ.online.length ? `${TZ.online.length} people: ${TZ.online.join(', ')}` : 'Nobody on this channel';
+  const label = !TZ.on ? 'Turn on the radio first' : TZ.mode === 'ptt' ? 'Hold to talk' : TZ.mode === 'toggle' ? (talking ? 'Tap to finish' : 'Tap to start talking') : (talking ? 'Tap to leave the line' : 'Join the line');
+  if (partial && $('#tzS')){
+    $('#tzS').textContent = state; $('#tzS').className = 'tz-s ' + (talking ? 'me' : TZ.who || others.length ? 'rx' : '');
+    $('#tzBtn').classList.toggle('on', talking); $('#tzOn').textContent = sub; const lb = $('#tzBtn span'); if (lb && (tzCanNative() || tzCanMic())) lb.textContent = label; return;
+  }
+  const canTalk = tzCanNative() || tzCanMic();
+  el.innerHTML = `<div class="seg-c wide tz-mode" role="radiogroup" aria-label="Talk mode">${TZ_MODES.map(([k, l]) => `<button type="button" class="${TZ.mode === k ? 'on' : ''}" data-mode="${k}" ${talking ? 'disabled' : ''}>${l}</button>`).join('')}</div>
+    <div class="chip-row" style="margin-bottom:8px">${TZ_CH.map(([k, l]) => `<button type="button" class="cp ${TZ.ch === k ? 'on' : ''}" data-ch="${k}">${l}<span class="cnt" style="color:inherit;opacity:.7" data-chn="${k}"></span></button>`).join('')}</div>
+    <div class="tz-card"><small>${esc(chName)} channel</small><b id="tzS" class="tz-s">${state}</b><span id="tzOn">${esc(sub)}</span>
+      <button class="tz-btn ${talking ? 'on' : ''}" id="tzBtn" ${canTalk && TZ.on ? '' : 'disabled'} aria-label="Hold and talk">${icon('radio')}<span>${canTalk ? label : 'Listen only'}</span></button>
+      <div class="tz-rx" id="tzRx"><i></i><span>${TZ.rx ? `Last audio ${(TZ.rx / 16000).toFixed(1)} sn` : 'No audio received yet'}</span></div>
+      <div class="tz-acts"><button class="btn ${TZ.on ? 'gray' : ''}" id="tzL">${TZ.on ? 'Turn off radio' : 'Turn on radio'}</button><button class="btn gray" id="tzT">${icon('music')} Sound test</button></div></div>
+    ${line ? `<p class="hint">${icon('info')}<span>On the open line everyone can talk and hear at once, like a phone call. Use earphones to avoid echo.</span></p>` : ''}
+    ${canTalk ? (isLocal && TZ.mode === 'ptt' ? `<p class="hint">${icon('info')}<span>On the laptop, put files in the <b>Space</b> — hold it to talk from the keyboard.</span></p>` : '') :
+      `<p class="hint">${icon('info')}<span>${isAndroid ? 'To talk, install the <a href="/app.apk" style="color:var(--tint)">Android app</a> ; browsers don’t allow the microphone on a local network.' : "On iPhone you can only listen for now; the browser doesn’t allow the microphone on a local network."}</span></p>`}
+    ${isLocal && canTalk ? `<button class="btn tz-an" id="tzAn">${icon('megaphone')} Announce to all · hold</button>` : ''}
+    <p class="gh">Voice messages</p><div class="card tz-vm" id="tzVm"></div><div class="group" id="tzVmL"></div>
+    ${isIOS ? `<p class="hint">${icon('info')}<span>If the iPhone is in silent mode (side switch), radio audio is muted.</span></p>` : ''}
+    <p class="hint">${icon('alert')}<span>A convenience for the crew; it does not replace the ship’s official radios or emergency communications. It doesn’t work where there’s no Wi-Fi.</span></p>`;
+  $$('[data-mode]').forEach(b => b.onclick = () => { if (TZ.tok) return; TZ.mode = b.dataset.mode; store.set('gp_tzmode', TZ.mode); tzDraw(); });
+  $$('[data-ch]').forEach(b => b.onclick = () => { if (TZ.tok) return; TZ.ch = b.dataset.ch; store.set('gp_tzch', TZ.ch); TZ.who = ''; TZ.online = []; if (TZ.on) tzListen(); tzDraw(); });
+  $('#tzL').onclick = () => { if (TZ.on){ tzStopListen(); tzDraw(); } else tzListen(); };
+  $('#tzT').onclick = tzTest;
+  const btn = $('#tzBtn');
+  // tek parmak = tek konuşma: aynı basışta gelen ikinci "bırak/bas" olayları yok sayılır
+  let pid = null;
+  if (TZ.mode === 'ptt'){
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); if (pid !== null) return; pid = e.pointerId; try{ btn.setPointerCapture(pid); }catch(x){} tzStart('bas'); });
+    const up = e => { if (pid === null || (e.pointerId !== undefined && e.pointerId !== pid)) return; pid = null; tzStop(); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => btn.addEventListener(ev, up));
+  } else btn.onclick = () => { if (TZ.tok) tzStop(); else tzStart(TZ.mode === 'line' ? 'hat' : 'bas'); };
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  const an = $('#tzAn');
+  if (an){ let ap = null;
+    an.addEventListener('pointerdown', e => { e.preventDefault(); if (ap !== null) return; ap = e.pointerId; try{ an.setPointerCapture(ap); }catch(x){} an.classList.add('on'); tzStart('bas', '*'); });
+    const aup = e => { if (ap === null || (e.pointerId !== undefined && e.pointerId !== ap)) return; ap = null; an.classList.toggle('on', false); tzStop(); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => an.addEventListener(ev, aup)); an.addEventListener('contextmenu', e => e.preventDefault()); }
+  tzVmDraw(); tzVmLoad();
+  tzCounts();
+}
+async function tzCounts(){ try{ const d = await api('/api/telsiz/durum'); d.channels.forEach(c => { const e = $(`[data-chn="${c.id}"]`); if (e) e.textContent = c.online.length || ''; }); }catch(e){} }
+function renderTelsiz(){
+  // Android uygulaması arka planda dinlemeyi sürdürür: sayfa yeniden açılınca durumu oradan al
+  if (tzCanNative() && typeof APP.tzState === 'function'){ const c = APP.tzState(); if (c){ TZ.on = true; TZ.native = true; TZ.ch = c; } }
+  view.innerHTML = pageHead('radio', 'Radio', '', 'Push-to-talk, tap-to-talk or an open line (like a phone call) with everyone on this network. No internet needed.') + `<div id="tz"></div>`;
+  tzDraw();
+  const key = e => { if (e.code !== 'Space' || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || !TZ.on || TZ.mode !== 'ptt') return; e.preventDefault(); if (e.type === 'keydown' && !e.repeat) tzPress(); if (e.type === 'keyup') tzRelease(); };
+  document.addEventListener('keydown', key); document.addEventListener('keyup', key);
+  // sayfadan çıkınca: tarayıcıda konuşma ve dinleme biter; uygulamada açık hat/dokun-konuş arka planda sürmez, kapanır
+  S.ios.push({disconnect: () => { document.removeEventListener('keydown', key); document.removeEventListener('keyup', key); tzStop(); if (!TZ.native) tzStopListen(); }});
+  every(4000, tzCounts);
+}
+
+// ---------- sesli mesaj: uyuyan ya da nöbetteki birine kayıt bırak (en fazla 60 sn) ----------
+const tzVmHeard = () => store.get('gp_vm_heard', []);
+function tzOnVm(e){
+  if (!e || e.from === tzName()) return;
+  if (!e.to || e.to.toLowerCase() === tzName().toLowerCase()) toast(`${e.from} ${e.to ? 'sana' : 'kanala'} left a voice message`, 6000, 'mic');
+  if (route().head === 'telsiz') tzVmLoad();
+}
+async function tzVmLoad(){
+  try{ TZ.vms = (await api(`/api/telsiz/not?k=${AK.key}&n=${encodeURIComponent(tzName())}`)).notes || []; }catch(e){ return; }
+  const el = $('#tzVmL'); if (!el) return;
+  const heard = tzVmHeard();
+  el.innerHTML = TZ.vms.length ? TZ.vms.map(n => `<div class="cell tz-vmi ${!n.mine && !heard.includes(n.id) ? 'new' : ''}"><button class="ibtn tz-vp" data-vp="${n.id}" aria-label="Listen">${icon('play')}</button>
+      <span class="ct"><b>${n.mine ? `You → ${esc(n.to || 'kanal')}` : `${esc(n.from)}${n.to ? '' : ' → channel'}`}</b><small>${esc(gmDayWord(n.at * 1000))} ${gmHM(n.at * 1000)} · ${Math.max(1, Math.round(n.secs))} sn</small></span>
+      ${n.mine || isLocal ? `<button class="ibtn sm gray" data-vd="${n.id}" aria-label="Delete">${icon('trash')}</button>` : ''}</div>`).join('')
+    : `<div class="cell"><span class="ct mut">No voice messages</span></div>`;
+  $$('[data-vp]').forEach(b => b.onclick = () => tzVmPlay(b.dataset.vp, b));
+  $$('[data-vd]').forEach(b => b.onclick = async () => { await fetch(`/api/telsiz/not?sil=${b.dataset.vd}&k=${AK.key}`, {method: 'POST'}); tzVmLoad(); });
+  if (!TZ.vmRec) tzVmDraw();
+}
+async function tzVmPlay(id, b){
+  try{
+    TZ.ac = TZ.ac || new (window.AudioContext || window.webkitAudioContext)(); await TZ.ac.resume();
+    if (TZ.vmSrc){ try{ TZ.vmSrc.stop(); }catch(e){} TZ.vmSrc = null; }
+    const u8 = new Uint8Array(await (await fetch('/api/telsiz/not?id=' + id)).arrayBuffer()), f = new Float32Array(u8.length);
+    for (let i = 0; i < u8.length; i++) f[i] = MU[u8[i]];
+    const buf = TZ.ac.createBuffer(1, f.length, 16000); buf.copyToChannel(f, 0);
+    const s = TZ.ac.createBufferSource(); s.buffer = buf; s.connect(TZ.ac.destination); s.start(); TZ.vmSrc = s;
+    $$('.tz-vp.on').forEach(x => { x.classList.toggle('on', false); x.innerHTML = icon('play'); }); b.classList.add('on'); b.innerHTML = icon('pause');
+    s.onended = () => { b.classList.toggle('on', false); b.innerHTML = icon('play'); };
+    const h = tzVmHeard(); if (!h.includes(id)){ h.push(id); while (h.length > 200) h.shift(); store.set('gp_vm_heard', h); } b.closest('.cell').classList.toggle('new', false);
+  }catch(e){ toast('Couldn’t play: ' + e.message, 2600, 'alert'); }
+}
+function tzVmDraw(){
+  const el = $('#tzVm'); if (!el) return;
+  const canRec = (tzCanNative() && typeof APP.vmStart === 'function') || tzCanMic();
+  if (!canRec){ el.innerHTML = `<p class="tz-vmh">${icon('mic')}<span>Listen to voice messages here. ${isAndroid ? 'Use the Android app to leave a message.' : 'Use the laptop or the Android app to leave a message.'}</span></p>`; return; }
+  const names = [...new Set([...TZ.online, ...(TZ.vms || []).map(n => n.from)].filter(n => n && n !== tzName()))];
+  const sel = TZ.vmTo || '';
+  el.innerHTML = TZ.vmRec ? `<div class="tz-vmrec"><i></i><b id="tzVmT">0:00</b><span>${sel ? esc(sel) + ' · recording' : 'Recording for the channel'}</span><button class="btn sm gray" id="tzVmX">Cancel</button><button class="btn sm" id="tzVmS">Send</button></div>`
+    : `<div class="tz-vmnew"><select class="inp" id="tzVmTo" aria-label="To"><option value="">Everyone on the channel</option>${names.map(n => `<option ${n === sel ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><button class="btn" id="tzVmR">${icon('mic')} Save</button></div><p class="tz-vmh">Leave a recording for someone asleep or on watch; they listen when they wake. Up to 60 s, kept for 7 days.</p>`;
+  if (TZ.vmRec){
+    $('#tzVmX').onclick = () => tzVmStop(false); $('#tzVmS').onclick = () => tzVmStop(true);
+    clearInterval(TZ.vmTimer);
+    TZ.vmTimer = setInterval(() => { const t = $('#tzVmT'); if (!t || !TZ.vmRec){ clearInterval(TZ.vmTimer); return; } const s = Math.floor((Date.now() - TZ.vmT0) / 1000); t.textContent = `${Math.floor(s / 60)}:${pad(s % 60)}`; if (s >= 60 && tzCanNative()) tzVmStop(true); }, 250);
+  } else {
+    $('#tzVmTo').onchange = e => { TZ.vmTo = e.target.value; };
+    $('#tzVmR').onclick = tzVmStart;
+  }
+}
+async function tzVmStart(){
+  if (TZ.tok) return toast('Finish talking first', 1800, 'info');
+  TZ.vmTo = $('#tzVmTo') ? $('#tzVmTo').value : '';
+  if (tzCanNative() && typeof APP.vmStart === 'function'){ if (!APP.vmStart()) return; }
+  else { try{ await tzMicReady(); }catch(e){ return toast(e.name === 'NotAllowedError' ? 'Microphone permission denied' : 'Couldn’t open the microphone: ' + e.message, 3000, 'alert'); } TZ.recBuf = []; }
+  TZ.vmRec = true; TZ.vmT0 = Date.now(); tzBeep(880); tzVmDraw();
+}
+async function tzVmStop(send){
+  if (!TZ.vmRec) return;
+  const to = TZ.vmTo || '', ch = TZ.ch;
+  if (tzCanNative() && typeof APP.vmStop === 'function'){
+    APP.vmStop(!!send, to, ch, tzName());
+    if (!send){ TZ.vmRec = false; tzVmDraw(); } else { const el = $('#tzVm'); if (el) el.innerHTML = `<p class="tz-vmh">Sending…</p>`; }
+    return;
+  }
+  const buf = TZ.recBuf; TZ.recBuf = null; TZ.vmRec = false; tzVmDraw();
+  if (!send || !buf) return;
+  if (buf.length < 8000) return toast('Recording too short', 1800, 'alert');
+  try{ await api(`/api/telsiz/not?k=${AK.key}&n=${encodeURIComponent(tzName())}&c=${ch}&to=${encodeURIComponent(to)}`, {method: 'POST', body: new Uint8Array(buf)}); toast('Voice message sent', 1800, 'check'); tzVmLoad(); }
+  catch(e){ toast(e.message, 3000, 'alert'); }
+}
+
+/* ===== 90-gemi.js ===== */
+// ---------- Gemi: seyir panosu, gemi saati ve saat değişimi, nöbet çizelgesi, anons, kantin defteri ----------
+// Yazma işlemlerini yalnızca laptop yapar; telefonlar okur. Değişiklikler Aktar olay akışıyla herkese anında gider.
+const GM = { st: null, t: 0, skew: 0 };
+const GM_TABS = [['seyir', 'Voyage', 'compass'], ['saat', 'Ship time', 'clock'], ['nobet', 'On watch', 'moon'], ['anons', 'Announcements', 'megaphone'], ['kantin', 'Slop chest', 'cart']];
+async function gmLoad(force){
+  if (!force && GM.st && Date.now() - GM.t < 5000) return GM.st;
+  const t0 = Date.now();
+  try{ GM.st = await api('/api/gemi'); GM.t = Date.now(); GM.skew = GM.st.now - (t0 + GM.t) / 2; gmAlarms(); }catch(e){}
+  return GM.st;
+}
+async function gmPost(act, body){
+  try{ GM.st = await api('/api/gemi', {json: Object.assign({act}, body || {})}); GM.t = Date.now(); gmAlarms(); return GM.st; }
+  catch(e){ toast(e.message, 3000, 'alert'); throw e; }
+}
+const gmNow = () => Date.now() + GM.skew;
+const gmClock = () => (GM.st && GM.st.clock && GM.st.clock.set) ? GM.st.clock : null;
+// Gemi saatine göre "duvar saati": UTC alanları gemi saatini gösteren Date
+const gmWall = ms => { const c = gmClock(); return c ? new Date(ms + c.offset * 60000) : null; };
+function gmHM(ms){ const d = gmWall(ms); return d ? `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}` : new Date(ms).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); }
+function gmDay(ms){
+  const d = gmWall(ms), opt = {weekday: 'long', day: 'numeric', month: 'long'};
+  return d ? d.toLocaleDateString('en-GB', Object.assign(opt, {timeZone: 'UTC'})) : new Date(ms).toLocaleDateString('en-GB', opt);
+}
+function gmDayWord(ms){
+  const key = x => { const d = gmWall(x) || new Date(x - new Date(x).getTimezoneOffset() * 60000); return Math.floor(d.getTime() / 86400000); };
+  const diff = key(ms) - key(gmNow());
+  return diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : gmDay(ms);
+}
+const gmOff = o => 'UTC' + (o >= 0 ? '+' : '−') + pad(Math.floor(Math.abs(o) / 60)) + ':' + pad(Math.abs(o) % 60);
+function gmDelta(d){ const a = Math.abs(d), t = a % 60 ? (a > 60 ? `${Math.floor(a / 60)} sa ${a % 60} dk` : `${a} dakika`) : `${a / 60} saat`; return t + (d > 0 ? ' ileri' : ' geri'); }
+function gmLeft(ms){ const s = Math.max(0, (ms - gmNow()) / 1000); if (s < 3600) return `${Math.ceil(s / 60)} dk`; const h = Math.floor(s / 3600); return h < 48 ? `${h} sa ${Math.floor(s % 3600 / 60)} dk` : `${Math.floor(h / 24)} days ${h % 24} sa`; }
+// datetime-local değeri gemi saati sayılır
+function gmFromInput(v){ if (!v) return 0; const c = gmClock(); if (!c) return new Date(v).getTime(); const [d, t] = v.split('T'), [Y, M, D] = d.split('-').map(Number), [h, m] = t.split(':').map(Number); return Date.UTC(Y, M - 1, D, h, m) - c.offset * 60000; }
+function gmToInput(ms){ if (!ms) return ''; const d = gmWall(ms) || new Date(ms - new Date(ms).getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
+const gmNextChange = () => ((GM.st && GM.st.clock.changes) || []).find(c => !c.done && c.at * 1000 > gmNow());
+const gmMe = () => store.get('gp_gm_me', '') || store.get('gp_name', '') || '';
+const gmMoney = v => (GM.st ? GM.st.cur : '') + ' ' + (Math.round(v * 100) / 100).toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+// ---------- nöbet: şu anki ve sıradaki ----------
+const gmMin = hm => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+function gmShipMin(){ const d = gmWall(gmNow()) || new Date(); return gmClock() ? d.getUTCHours() * 60 + d.getUTCMinutes() : d.getHours() * 60 + d.getMinutes(); }
+const gmOnWatch = (w, m) => { const s = gmMin(w.start), e = gmMin(w.end); return s < e ? (m >= s && m < e) : (m >= s || m < e); };
+function gmMyWatches(){ const me = gmMe().toLowerCase(); return me ? ((GM.st && GM.st.watches) || []).filter(w => (w.people || []).some(p => p.toLowerCase() === me)) : []; }
+// sıradaki başlangıcın gerçek zamanı (ms)
+function gmNextStart(w){ const m = gmShipMin(), d = ((gmMin(w.start) - m) + 1440) % 1440 || 1440; return gmNow() + d * 60000 - (gmNow() % 60000); }
+
+// Android uygulaması nöbetten 15 dk önce bildirim verir (her gün tekrar)
+function gmAlarms(){
+  if (!APP || typeof APP.alarms !== 'function') return;
+  const on = store.get('gp_gm_rem', false), list = [];
+  if (on){
+    gmMyWatches().forEach(w => list.push({id: 'w' + w.id, at: gmNextStart(w) - 15 * 60000, title: `${w.name} watch in 15 min`, text: `${w.start}–${w.end}`, repeat: 86400000}));
+    store.get('gp_watch', []).forEach((w, i) => list.push({id: 'k' + i, at: gmNextStart({start: `${pad(w[0])}:00`}) - 15 * 60000, title: `Watch in 15 min (${pad(w[0])}:00)`, text: `${pad(w[0])}:00–${pad(w[1])}:00`, repeat: 86400000}));
+  }
+  const s = JSON.stringify(list.map(x => Object.assign({}, x, {at: x.at < Date.now() ? x.at + 86400000 : x.at})));
+  if (s !== GM.lastAlarms){ GM.lastAlarms = s; try{ APP.alarms(s); }catch(e){} }
+}
+
+// ---------- olaylar (Aktar akışından) ----------
+function gmOnAnons(a){
+  if (!a || !a.text) return;
+  store.set('gp_gm_seen', a.id);
+  if (navigator.vibrate) navigator.vibrate([60, 60, 60]);
+  toast('Announcement: ' + a.text, 9000, 'megaphone');
+  gmLoad(true).then(gmRefreshView);
+}
+function gmOnEvent(e){
+  if (e.t === 'clock.add') toast(`Clock change: ${gmDayWord(e.at * 1000)} ${gmHM(e.at * 1000)} · ${gmDelta(e.delta)}`, 7000, 'clock');
+  if (e.t === 'clock.done') toast(`Ship time ${gmDelta(e.delta)} set`, 7000, 'clock');
+  gmLoad(true).then(gmRefreshView);
+}
+function gmRefreshView(){
+  const h = route().head;
+  if (h === 'gemi' && $('#sheet').hidden) renderGemi(route().arg);
+  else if (h === ''){ const el = $('#homeGemi'); if (el) el.innerHTML = gmHome(); }
+}
+// açılışta görülmemiş son anons (12 saat içindeyse)
+async function gmCatchUp(){
+  const st = await gmLoad(); if (!st) return;
+  const a = (st.anons || [])[0];
+  if (a && a.id !== store.get('gp_gm_seen', 0) && gmNow() / 1000 - a.at < 12 * 3600){ store.set('gp_gm_seen', a.id); toast('Announcement: ' + a.text, 9000, 'megaphone'); }
+}
+
+// ---------- ana sayfa kutusu ----------
+function gmHome(){
+  const st = GM.st; if (!st) return '';
+  const out = [], v = st.voyage || {}, p = st.pos;
+  const a = (st.anons || [])[0];
+  if (a && gmNow() / 1000 - a.at < 24 * 3600) out.push(`<a class="eg-live red" href="#/gemi/anons">${icon('megaphone')}<span><b>${esc(a.text)}</b><small>Announcement · ${gmDayWord(a.at * 1000)} ${gmHM(a.at * 1000)}</small></span></a>`);
+  const c = gmNextChange();
+  if (c && c.at * 1000 - gmNow() < 48 * 3600000) out.push(`<a class="eg-live gold" href="#/gemi/saat">${icon('clock')}<span><b>Time ${gmDelta(c.delta)} will be set</b><small>${gmDayWord(c.at * 1000)} ${gmHM(c.at * 1000)} · ${gmLeft(c.at * 1000)} sonra${c.note ? ' · ' + esc(c.note) : ''}</small></span></a>`);
+  if (v.to || p){
+    const dist = p && p.dist != null ? p.dist : v.left, eta = (p && p.eta) || v.eta;
+    out.push(`<a class="eg-live blue" href="#/gemi">${icon('compass')}<span><b>${v.to ? `${v.from ? esc(v.from) + ' → ' : ''}${esc(v.to)}` : 'Voyage'}</b><small>${[dist ? `${Math.round(dist)} nm to go` : '', eta ? `ETA ${gmDayWord(eta * 1000)} ${gmHM(eta * 1000)}` : '', p ? `${p.sog.toFixed(1)} kn` : ''].filter(Boolean).join(' · ') || 'Details'}</small></span></a>`);
+  }
+  const mw = gmMyWatches().map(w => ({w, at: gmNextStart(w), on: gmOnWatch(w, gmShipMin())})).sort((x, y) => (y.on - x.on) || (x.at - y.at))[0];
+  if (mw) out.push(`<a class="eg-live purple" href="#/gemi/nobet">${icon('moon')}<span><b>${mw.on ? `Syncing as ${esc(mw.w.name)} watch now` : `Your next watch ${mw.w.start}`}</b><small>${mw.on ? `${mw.w.start}–${mw.w.end}` : `${esc(mw.w.name)} · ${gmLeft(mw.at)} sonra`}</small></span></a>`);
+  return out.length ? `<div class="eg-lives">${out.join('')}</div>` : '';
+}
+
+// ---------- sayfa ----------
+function renderGemi(arg){
+  const tab = GM_TABS.some(t => t[0] === arg) ? arg : 'seyir';
+  setTitle((GM_TABS.find(t => t[0] === tab) || [])[1] || 'Ship');
+  const shell = body => pageHead('anchor', 'Ship', '', isLocal ? 'Voyage, ship time, watches, announcements and slop chest. Everything you change here reaches the phones instantly.' : 'Voyage, ship time, watch schedule, announcements and slop chest prices.') +
+    `<div class="seg-c wide gm-tabs" role="tablist">${GM_TABS.map(([k, l, ic]) => `<a href="#/gemi/${k}" class="${k === tab ? 'on' : ''}" role="tab" aria-selected="${k === tab}">${icon(ic)}<span>${l}</span></a>`).join('')}</div><div id="gmB">${body}</div>`;
+  if (!GM.st){ view.innerHTML = shell('<div class="empty"><p>Loading…</p></div>'); gmLoad(true).then(() => { if (route().head === 'gemi') renderGemi(arg); }); return; }
+  view.innerHTML = shell('');
+  ({seyir: gmSeyir, saat: gmSaat, nobet: gmNobet, anons: gmAnons, kantin: gmKantin})[tab]();
+  if (!GM.timer){ GM.timer = every(30000, () => { if (route().head === 'gemi' && $('#sheet').hidden) gmLoad(true).then(() => renderGemi(route().arg)); }); S.ios.push({disconnect: () => { GM.timer = 0; }}); }
+}
+const gmRow = (k, v) => v ? `<div class="cell"><span class="ct">${k}</span><span class="cv">${v}</span></div>` : '';
+const fmtLL = (x, pos, neg) => { const a = Math.abs(x), d = Math.floor(a); return `${d}° ${((a - d) * 60).toFixed(2)}′ ${x >= 0 ? pos : neg}`; };
+
+function gmSeyir(){
+  const st = GM.st, v = st.voyage || {}, p = st.pos, el = $('#gmB');
+  const dist = p && p.dist != null ? p.dist : v.left, eta = (p && p.eta) || v.eta;
+  el.innerHTML = `<div class="card gm-voy"><small>${v.from || v.to ? 'Voyage' : 'No voyage information'}</small><b>${v.from ? esc(v.from) : ''}${v.from && v.to ? ` <span>${icon('chev')}</span> ` : ''}${v.to ? esc(v.to) : ''}</b>
+      ${dist || eta ? `<div class="gm-big">${dist ? `<div><b>${Math.round(dist).toLocaleString('en-GB')}</b><small>nm to go</small></div>` : ''}${eta ? `<div><b>${gmHM(eta * 1000)}</b><small>ETA · ${esc(gmDayWord(eta * 1000))}</small></div><div><b>${gmLeft(eta * 1000)}</b><small>left</small></div>` : ''}</div>` : ''}</div>
+    <div class="group">
+      ${p ? gmRow('Position', `${fmtLL(p.lat, 'K', 'G')} · ${fmtLL(p.lon, 'D', 'B')}`) + gmRow('Speed', `${p.sog.toFixed(1)} kn`) + gmRow('Course', `${Math.round(p.cog)}°`) + gmRow('Source', `NMEA (${esc(p.src)}) · ${Math.max(0, Math.round((gmNow() - p.at) / 1000))} s ago`) : ''}
+      ${gmRow('Weather', esc(v.weather || ''))}${gmRow('Note', esc(v.note || ''))}
+      ${!p && !v.weather && !v.note ? `<div class="cell"><span class="ct mut">${isLocal ? 'No information yet. Add it with Edit.' : 'The bridge hasn’t entered any information yet.'}</span></div>` : ''}
+    </div>
+    ${p && p.dist != null ? '<p class="gf">Distance and ETA use the great-circle distance to the destination and the current speed; they don’t know the route’s turns.</p>' : ''}
+    ${isLocal ? `<button class="btn" id="gmEd">${icon('edit')} Edit</button>` : ''}`;
+  if (isLocal) $('#gmEd').onclick = () => {
+    const n = v.nmea || '', kind = n.startsWith('udp:') ? 'udp' : n.startsWith('tcp:') ? 'tcp' : '';
+    openSheet(`<h3>Voyage information</h3><form id="gvf" class="eg-form">
+      <div class="gm-2"><input class="inp" id="gvFrom" maxlength="60" placeholder="From (e.g. Istanbul)" value="${esc(v.from || '')}"><input class="inp" id="gvTo" maxlength="60" placeholder="To (e.g. Rotterdam)" value="${esc(v.to || '')}"></div>
+      <label class="gm-l">ETA (ship time)<input class="inp" type="datetime-local" id="gvEta" value="${gmToInput(v.eta * 1000)}"></label>
+      <label class="gm-l">Distance to go (nm)<input class="inp" type="number" min="0" step="1" id="gvLeft" value="${v.left || ''}"></label>
+      <input class="inp" id="gvW" maxlength="200" placeholder="Weather (e.g. NW 5, waves 2 m)" value="${esc(v.weather || '')}">
+      <textarea class="inp" id="gvN" rows="3" maxlength="400" placeholder="Note (e.g. Pilot boards tomorrow morning)">${esc(v.note || '')}</textarea>
+      <p class="gh">Automatic position (NMEA)</p>
+      <select class="inp" id="gvK"><option value="">Off</option><option value="udp" ${kind === 'udp' ? 'selected' : ''}>Listen to UDP broadcast</option><option value="tcp" ${kind === 'tcp' ? 'selected' : ''}>Connect to a TCP server</option></select>
+      <input class="inp" id="gvA" placeholder="UDP port (e.g. 10110) or ip:port" value="${esc(n.replace(/^(udp|tcp):/, ''))}">
+      <div class="gm-2"><input class="inp" id="gvLa" inputmode="decimal" placeholder="Destination latitude (e.g. 51.95)" value="${v.dest_lat ?? ''}"><input class="inp" id="gvLo" inputmode="decimal" placeholder="Destination longitude (e.g. 4.05)" value="${v.dest_lon ?? ''}"></div>
+      <p class="gf">If a bridge system or an NMEA multiplexer broadcasts on the network, position, speed and course arrive automatically. Enter the destination coordinates to compute distance and ETA (negative for south and west).</p>
+      <button class="btn block">Save</button></form>`);
+    $('#gvf').onsubmit = async e => {
+      e.preventDefault();
+      const num = id => { const x = $(id).value.trim().replace(',', '.'); return x === '' ? null : Number(x); };
+      const k = $('#gvK').value, adr = $('#gvA').value.trim();
+      try{ await gmPost('voyage.set', {voyage: {from: $('#gvFrom').value, to: $('#gvTo').value, eta: Math.round(gmFromInput($('#gvEta').value) / 1000), left: num('#gvLeft') || 0,
+        weather: $('#gvW').value, note: $('#gvN').value, dest_lat: num('#gvLa'), dest_lon: num('#gvLo'), nmea: k && adr ? `${k}:${adr}` : ''}}); closeSheet(); renderGemi('seyir'); }catch(x){}
+    };
+  };
+}
+
+function gmSaat(){
+  const st = GM.st, c = st.clock, el = $('#gmB');
+  const pend = (c.changes || []).filter(x => !x.done), past = (c.changes || []).filter(x => x.done);
+  const devOff = -new Date().getTimezoneOffset(), diff = c.set ? c.offset - devOff : 0;
+  el.innerHTML = `<div class="card gm-clock"><small>${c.set ? 'Ship time · ' + gmOff(c.offset) : 'Ship time not set · device time'}</small><b id="gmT"></b><span id="gmD"></span>
+      ${c.set && diff ? `<p class="gm-warn">${icon('alert')}<span>This device’s clock differs from ship time: ${gmDelta(-diff).replace(' ileri', ' ileride').replace(' geri', ' geride')}.</span></p>` : ''}</div>
+    <p class="gh">Clock changes</p>
+    <div class="group">${pend.length ? pend.map(x => `<div class="cell"><span class="ib gm-ib ${x.delta > 0 ? 'fw' : 'bw'}">${icon('clock')}</span><span class="ct"><b>${gmDelta(x.delta)}</b><small>${esc(gmDayWord(x.at * 1000))} ${gmHM(x.at * 1000)} · ${gmLeft(x.at * 1000)} sonra${x.note ? ' · ' + esc(x.note) : ''}</small></span>${isLocal ? `<button class="ibtn sm gray" data-cdel="${x.id}" aria-label="Remove">${icon('trash')}</button>` : ''}</div>`).join('')
+      : `<div class="cell"><span class="ct mut">No clock change announced</span></div>`}
+      ${past.map(x => `<div class="cell"><span class="ct"><b class="mut">${gmDelta(x.delta)} · applied</b><small>${esc(gmDayWord(x.at * 1000))} ${gmHM(x.at * 1000)}</small></span></div>`).join('')}</div>
+    <p class="gf">When the time comes, the lounge screen and the portal’s ship time adjust automatically and phones get a notification. Everyone should fix their own phone clock.</p>
+    ${isLocal ? `<p class="gh">Laptop</p><form class="card eg-form" id="gcf">
+      <label class="gm-l">Ship time (UTC offset)<select class="inp" id="gcO">${[...Array(53)].map((_, i) => { const o = (i - 24) * 30; return `<option value="${o}" ${(c.set ? c.offset : devOff) === o ? 'selected' : ''}>${gmOff(o)}</option>`; }).join('')}</select></label>
+      <button class="btn sm gray" type="button" id="gcSet">Set ship time</button></form>
+      <form class="card eg-form" id="gaf"><b>Announce a clock change</b>
+      <div class="gm-2"><label class="gm-l">When (ship time)<input class="inp" type="datetime-local" id="gaAt" required></label>
+      <label class="gm-l">How much<select class="inp" id="gaD">${[60, -60, 30, -30, 120, -120].map(d => `<option value="${d}">${gmDelta(d)}</option>`).join('')}</select></label></div>
+      <input class="inp" id="gaN" maxlength="200" placeholder="Note (e.g. Heading east, watches 20 min shorter)">
+      <button class="btn">Announce</button></form>` : ''}`;
+  const tick = () => { const t = $('#gmT'); if (!t) return; const n = gmNow(); t.textContent = gmWall(n) ? `${gmHM(n)}:${pad((gmWall(n)).getUTCSeconds())}` : new Date(n).toLocaleTimeString('en-GB'); $('#gmD').textContent = gmDay(n); };
+  tick(); every(1000, tick);
+  $$('[data-cdel]').forEach(b => b.onclick = async () => { await gmPost('clock.del', {id: +b.dataset.cdel}); renderGemi('saat'); });
+  if (isLocal){
+    const nx = new Date(gmNow() + 86400000); // varsayılan: yarın 01:00
+    const w = gmWall(nx.getTime()) || nx; $('#gaAt').value = `${w.toISOString().slice(0, 10)}T01:00`;
+    $('#gcSet').onclick = async () => { await gmPost('clock.set', {offset: +$('#gcO').value}); toast('Ship time set', 1800, 'check'); renderGemi('saat'); };
+    $('#gaf').onsubmit = async e => { e.preventDefault(); const at = gmFromInput($('#gaAt').value); if (at < gmNow()) return toast('That time is in the past', 2000, 'alert');
+      await gmPost('clock.add', {at: Math.round(at / 1000), delta: +$('#gaD').value, note: $('#gaN').value}); toast('Announced; phones were notified', 2200, 'check'); renderGemi('saat'); };
+  }
+}
+
+function gmNobet(){
+  const st = GM.st, W = st.watches || [], m = gmShipMin(), me = gmMe(), el = $('#gmB');
+  const names = [...new Set(W.flatMap(w => w.people || []))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const canAlarm = APP && typeof APP.alarms === 'function';
+  el.innerHTML = `<div class="group">${W.length ? W.map(w => { const on = gmOnWatch(w, m), mine = me && (w.people || []).some(p => p.toLowerCase() === me.toLowerCase());
+      return `<div class="cell gm-w ${on ? 'on' : ''} ${mine ? 'mine' : ''}"><span class="gm-wt"><b>${w.start}</b><small>${w.end}</small></span><span class="ct"><b>${esc(w.name)}${on ? ' <em>Syncing as</em>' : ''}</b><small>${(w.people || []).map(esc).join(', ') || '—'}</small></span>
+        ${isLocal ? `<button class="ibtn sm gray" data-wed="${w.id}" aria-label="Edit">${icon('edit')}</button><button class="ibtn sm gray" data-wdel="${w.id}" aria-label="Remove">${icon('trash')}</button>` : ''}</div>`; }).join('')
+    : `<div class="cell"><span class="ct mut">${isLocal ? 'No watch schedule yet. Add one below.' : 'The bridge hasn’t entered a watch schedule yet.'}</span></div>`}</div>
+    <p class="gf">Times follow ${gmClock() ? 'ship time (' + gmOff(gmClock().offset) + ')' : 'device time'} .</p>
+    <p class="gh">Me</p><div class="group">
+      <div class="cell"><span class="ct">My name</span><select class="inp sm" id="gnMe"><option value="">Choose</option>${[...new Set([...names, me].filter(Boolean))].map(n => `<option ${n === me ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+      <label class="cell"><span class="ct">Remind me 15 min before my watch<small>${canAlarm ? 'Works even when the phone is locked; repeats daily. Includes your hours in For me › Shifts and sleep.' : 'Reminds while this page is open. Use the Android app for lock-screen notifications.'}</small></span><span class="sw"><input type="checkbox" id="gnRem" ${store.get('gp_gm_rem', false) ? 'checked' : ''}><i></i></span></label></div>
+    ${isLocal ? `<p class="gh">Laptop</p><form class="card eg-form" id="gwf"><input type="hidden" id="gwId"><input class="inp" id="gwN" maxlength="40" placeholder="Watch name (e.g. 00–04 watch)" required>
+      <div class="gm-2"><label class="gm-l">Start<input class="inp" type="time" id="gwS" value="00:00" required></label><label class="gm-l">End<input class="inp" type="time" id="gwE" value="04:00" required></label></div>
+      <input class="inp" id="gwP" maxlength="300" placeholder="People, comma separated (e.g. 2nd Officer Ali, AB Veli)">
+      <button class="btn" id="gwB">Add</button></form>` : ''}`;
+  $('#gnMe').onchange = e => { store.set('gp_gm_me', e.target.value); gmAlarms(); renderGemi('nobet'); };
+  $('#gnRem').onchange = e => { store.set('gp_gm_rem', e.target.checked); GM.lastAlarms = ''; gmAlarms(); if (e.target.checked && !gmMe() && !store.get('gp_watch', []).length) toast('Choose your name first', 2200, 'info'); };
+  if (isLocal){
+    $$('[data-wdel]').forEach(b => b.onclick = async () => { await gmPost('watch.del', {id: +b.dataset.wdel}); renderGemi('nobet'); });
+    $$('[data-wed]').forEach(b => b.onclick = () => { const w = W.find(x => x.id === +b.dataset.wed); $('#gwId').value = w.id; $('#gwN').value = w.name; $('#gwS').value = w.start; $('#gwE').value = w.end; $('#gwP').value = (w.people || []).join(', '); $('#gwB').textContent = 'Save'; $('#gwN').focus(); });
+    $('#gwf').onsubmit = async e => { e.preventDefault(); if ($('#gwS').value === $('#gwE').value) return toast('Start and end can’t be the same', 2000, 'alert');
+      await gmPost('watch.add', {id: +$('#gwId').value || 0, name: $('#gwN').value, start: $('#gwS').value, end: $('#gwE').value, people: $('#gwP').value.split(',').map(s => s.trim()).filter(Boolean)}); renderGemi('nobet'); };
+  }
+}
+// sayfa açıkken (uygulama yoksa) hatırlatma
+setInterval(() => {
+  if (APP && typeof APP.alarms === 'function') return;
+  if (!store.get('gp_gm_rem', false) || !GM.st) return;
+  const m = gmShipMin();
+  gmMyWatches().forEach(w => { const d = ((gmMin(w.start) - m) + 1440) % 1440; const k = w.id + ':' + Math.floor(gmNow() / 3600000);
+    if (d === 15 && GM.remDone !== k){ GM.remDone = k; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); toast(`${w.name} watch in 15 min (${w.start})`, 12000, 'moon'); } });
+}, 30000);
+
+function gmAnons(){
+  const st = GM.st, A = st.anons || [], el = $('#gmB');
+  el.innerHTML = `${isLocal ? `<form class="card eg-form" id="gnf"><textarea class="inp" id="gnT" rows="3" maxlength="500" placeholder="E.g. Fire drill briefing in the mess at 15:00" required></textarea><button class="btn">${icon('megaphone')} Announce to all</button>
+      <p class="gf" style="margin:0">Shows as a notification on phones and reaches everyone with the radio on. For a spoken announcement, use “Announce to all” on the Radio page.</p></form>` : ''}
+    <div class="group">${A.length ? A.map(a => `<div class="cell"><span class="ib gm-ib an">${icon('megaphone')}</span><span class="ct"><b class="gm-at">${esc(a.text)}</b><small>${esc(gmDayWord(a.at * 1000))} ${gmHM(a.at * 1000)}</small></span>${isLocal ? `<button class="ibtn sm gray" data-adel="${a.id}" aria-label="Remove">${icon('trash')}</button>` : ''}</div>`).join('')
+      : `<div class="cell"><span class="ct mut">No announcements yet</span></div>`}</div>`;
+  if (A[0]) store.set('gp_gm_seen', A[0].id);
+  $$('[data-adel]').forEach(b => b.onclick = async () => { await gmPost('anons.del', {id: +b.dataset.adel}); renderGemi('anons'); });
+  if (isLocal) $('#gnf').onsubmit = async e => { e.preventDefault(); await gmPost('anons.add', {text: $('#gnT').value}); toast('Announcement sent', 1800, 'check'); renderGemi('anons'); };
+}
+
+function gmKantin(){
+  const st = GM.st, I = st.items || [], el = $('#gmB');
+  if (!isLocal){
+    el.innerHTML = `<p class="gh">Price list</p><div class="group">${I.length ? I.map(i => `<div class="cell"><span class="ct">${esc(i.name)}</span><span class="cv"><b>${gmMoney(i.price)}</b></span></div>`).join('') : `<div class="cell"><span class="ct mut">No price list</span></div>`}</div>
+      <p class="gf">The captain or the slop chest keeper keeps the accounts; ask them what you owe.</p>`;
+    return;
+  }
+  const S0 = st.sales || [], months = [...new Set(S0.map(s => new Date(s.at * 1000).toISOString().slice(0, 7)))].sort().reverse();
+  const cur = new Date(gmNow()).toISOString().slice(0, 7); if (!months.includes(cur)) months.unshift(cur);
+  const mon = GM.mon && months.includes(GM.mon) ? GM.mon : months[0];
+  const inMon = S0.filter(s => new Date(s.at * 1000).toISOString().slice(0, 7) === mon);
+  const per = {}; inMon.forEach(s => { (per[s.person] = per[s.person] || {t: 0, list: []}).t += s.qty * s.price; per[s.person].list.push(s); });
+  const people = Object.keys(per).sort((a, b) => a.localeCompare(b, 'tr')), all = [...new Set(S0.map(s => s.person))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const total = people.reduce((t, p) => t + per[p].t, 0), unpaid = people.filter(p => !st.paid[p + '|' + mon]).reduce((t, p) => t + per[p].t, 0);
+  el.innerHTML = `<form class="card eg-form" id="ksf"><b>Record a sale</b>
+      <input class="inp" id="ksP" list="ksPl" maxlength="40" placeholder="Who (e.g. AB Veli)" required><datalist id="ksPl">${all.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+      <div class="gm-2"><select class="inp" id="ksI" required>${I.length ? I.map(i => `<option value="${i.id}">${esc(i.name)} · ${gmMoney(i.price)}</option>`).join('') : '<option value="">Add an item first</option>'}</select><input class="inp" id="ksQ" type="number" min="1" max="999" value="1" required></div>
+      <button class="btn" ${I.length ? '' : 'disabled'}>Write</button></form>
+    <div class="sh"><h2>Accounts</h2><select class="inp sm" id="ksM">${months.map(m => `<option ${m === mon ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+    <div class="group">${people.length ? people.map(p => { const paid = !!st.paid[p + '|' + mon];
+      return `<details class="cell gm-acc ${paid ? 'paid' : ''}"><summary><span class="ct"><b>${esc(p)}</b><small>${per[p].list.length} sales${paid ? ' · paid' : ''}</small></span><span class="cv"><b>${gmMoney(per[p].t)}</b></span></summary>
+        <div class="gm-accb">${per[p].list.map(s => `<div><span>${new Date(s.at * 1000).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})} · ${s.qty} × ${esc(s.item)}</span><b>${gmMoney(s.qty * s.price)}</b><button class="ibtn sm gray" data-sdel="${s.id}" aria-label="Delete">${icon('trash')}</button></div>`).join('')}
+        <label class="gm-paid"><span class="sw"><input type="checkbox" data-paid="${esc(p)}" ${paid ? 'checked' : ''}><i></i></span> Paid</label></div></details>`; }).join('')
+      : `<div class="cell"><span class="ct mut">No sales this month</span></div>`}
+      ${people.length ? `<div class="cell"><span class="ct"><b>Total</b><small>Unpaid ${gmMoney(unpaid)}</small></span><span class="cv"><b>${gmMoney(total)}</b></span></div>` : ''}</div>
+    ${people.length ? `<button class="btn gray" id="ksCsv">${icon('download')} Download this month as a table (CSV)</button>` : ''}
+    <p class="gh">Items and prices</p><div class="group">${I.map(i => `<div class="cell"><span class="ct">${esc(i.name)}</span><span class="cv">${gmMoney(i.price)}</span><button class="ibtn sm gray" data-ied="${i.id}" aria-label="Edit">${icon('edit')}</button><button class="ibtn sm gray" data-idel="${i.id}" aria-label="Remove">${icon('trash')}</button></div>`).join('')}
+      <form class="cell gm-iadd" id="kif"><input type="hidden" id="kiId"><input class="inp" id="kiN" maxlength="50" placeholder="Item (e.g. Chocolate)" required><input class="inp" id="kiP" type="number" min="0" step="0.01" placeholder="Price" required><button class="btn sm" id="kiB">Add</button></form></div>
+    <div class="group"><div class="cell"><span class="ct">Currency</span><select class="inp sm" id="kCur">${['$', '€', '₺', '£'].map(c => `<option ${c === st.cur ? 'selected' : ''}>${c}</option>`).join('')}</select></div></div>
+    <p class="gf">Phones see only the price list; accounts stay on this laptop.</p>`;
+  $('#ksM').onchange = e => { GM.mon = e.target.value; renderGemi('kantin'); };
+  $('#ksf').onsubmit = async e => { e.preventDefault(); await gmPost('sale.add', {person: $('#ksP').value, id: +$('#ksI').value, qty: +$('#ksQ').value}); GM.mon = cur; toast('Recorded', 1200, 'check'); renderGemi('kantin'); setTimeout(() => { const p = $('#ksP'); if (p) p.focus(); }, 50); };
+  $$('[data-sdel]').forEach(b => b.onclick = async e => { e.preventDefault(); await gmPost('sale.del', {id: +b.dataset.sdel}); renderGemi('kantin'); });
+  $$('[data-paid]').forEach(b => b.onchange = async () => { await gmPost('paid', {person: b.dataset.paid, month: mon, on: b.checked}); renderGemi('kantin'); });
+  $$('[data-idel]').forEach(b => b.onclick = async () => { await gmPost('item.del', {id: +b.dataset.idel}); renderGemi('kantin'); });
+  $$('[data-ied]').forEach(b => b.onclick = () => { const i = I.find(x => x.id === +b.dataset.ied); $('#kiId').value = i.id; $('#kiN').value = i.name; $('#kiP').value = i.price; $('#kiB').textContent = 'Save'; $('#kiN').focus(); });
+  $('#kif').onsubmit = async e => { e.preventDefault(); await gmPost('item.add', {id: +$('#kiId').value || 0, name: $('#kiN').value, price: +$('#kiP').value}); renderGemi('kantin'); };
+  $('#kCur').onchange = async e => { await gmPost('cur', {cur: e.target.value}); renderGemi('kantin'); };
+  const csv = $('#ksCsv'); if (csv) csv.onclick = () => {
+    const q = x => '"' + String(x).replace(/"/g, '""') + '"', rows = [['Person', 'Date', 'Item', 'Qty', 'Unit price', 'Amount', 'Paid']];
+    people.forEach(p => per[p].list.forEach(s => rows.push([p, new Date(s.at * 1000).toISOString().slice(0, 10), s.item, s.qty, s.price.toFixed(2), (s.qty * s.price).toFixed(2), st.paid[p + '|' + mon] ? 'evet' : 'hayır'])));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(q).join(';')).join('\r\n')], {type: 'text/csv'})); a.download = `kantin-${mon}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+}
+
 /* ===== 99-init.js ===== */
 // ---------- Başlat ----------
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ softRefresh(); izPull().then(ch => { if (ch && route().head === '') render(); }); if (!AK.es && S.info && acc().general) akStart(); } });
@@ -3060,6 +4805,7 @@ window.addEventListener('offline', () => setOffline(true));
   if (S.info && acc().general){ await loadLib(false); await izPull(); }
   render();
   setTimeout(appUpdateCheck, 1500);
+  if (S.info && acc().general) setTimeout(gmCatchUp, 2500);
   const b = $('#boot');
   setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 800); }, 380);
 })();
