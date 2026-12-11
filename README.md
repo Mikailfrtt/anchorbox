@@ -26,7 +26,9 @@ other. No installation on phones, no accounts, no cloud, no internet.
   laptop as "Anchorbox". Resumable uploads, multi-device send, trusted and blocked devices.
 - **Android app** (optional, built in) — notifications even when locked, Share menu, saves files to the
   gallery, downloads films for offline viewing.
-- **Board** (announcements), **upload** from phones, **watch-progress sync**, **night mode**,
+- **Clean, Apple-style interface** with **light, dark and night** (dim red, for night shifts) themes that follow the
+  device setting; large touch targets, keyboard-friendly, undo for deletions.
+- **Board** (announcements), **upload** from phones, **watch-progress sync**, "mark as watched", photo slideshow,
   **Turkish / English** UI (automatic by device language), **USB backup**.
 - Single Go binary using only the standard library; runs in the system tray; fixed address
   `http://anchorbox.local:8080` (mDNS) even if the laptop's IP changes.
@@ -51,7 +53,7 @@ Requirements: [Go 1.24+](https://go.dev/dl/) and [Node.js 24+](https://nodejs.or
 ```powershell
 cd _kaynak
 node web_src/build.mjs web/index.html                                   # UI (Turkish + English)
-go run ./tools/rsrc -ico app.ico -ver 3.0 -out rsrc_windows_amd64.syso   # exe icon + version info
+go run ./tools/rsrc -ico app.ico -ver 3.1 -out rsrc_windows_amd64.syso   # exe icon + version info
 go build -trimpath -ldflags "-H=windowsgui" -o ../Anchorbox.exe .
 node test/calistir.mjs ../Anchorbox.exe                                 # end-to-end tests (needs Chrome)
 ```
@@ -94,7 +96,8 @@ internet gerekmez.
 - Şifreli belgeler ve araçlar.
 - **Aktar:** cihazdan cihaza dosya ve yazı gönderme; LocalSend uyumlu.
 - **Android uygulaması:** kilitliyken bildirim, Paylaş menüsü, galeriye kaydetme.
-- Pano, telefondan yükleme, kaldığın yeri eşitleme, gece modu.
+- Açık, koyu ve gece (vardiya için kırmızı tonlu) tema; cihaz ayarını izler. Silmede "Geri al".
+- Pano, telefondan yükleme, kaldığın yeri eşitleme, "izlendi" işareti, slayt gösterisi.
 - Türkçe/İngilizce arayüz, USB'ye yedekleme.
 
 **Kullanım:**

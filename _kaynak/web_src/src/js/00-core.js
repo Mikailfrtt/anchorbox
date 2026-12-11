@@ -89,6 +89,8 @@ function hue(s){ let h=0; for(const c of String(s)) h=(h*31 + c.codePointAt(0))>
 function pad2(n){ return String(n).padStart(2,'0'); }
 function epLabel(e){ return e.season && e.episode ? `S${pad2(e.season)}E${pad2(e.episode)}` : (e.episode ? `Bölüm ${e.episode}` : ''); }
 function epName(e){ return e.title || (e.episode ? `Bölüm ${e.episode}` : e.path.split('/').pop().replace(/\.[^.]+$/,'')); }
+// Parça adı: dosya adındaki baştaki sıra numarası ("01 ", "02-", "3. ") liste numarasıyla çakışmasın
+const trackName = t => String(t || '').replace(/^\s*(?:0\d{1,2}\s+|\d{1,3}\s*[-._)]\s*)(?=\S)/, '') || t;
 const initial = n => (String(n||'?').trim()[0] || '?').toLocaleUpperCase('tr');
 
 // Afiş / kapak: yer tutucu her zaman altta durur, görsel yüklenince yumuşakça belirir. Küçük resim ucu kullanılır (orijinal dosya değil).
@@ -100,10 +102,19 @@ document.addEventListener('load', e => { const t = e.target; if (t && t.tagName 
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('im')) t.remove(); }, true);
 
 // ---------- Bildirim, onay penceresi ----------
-function toast(msg, ms, ic){
-  const t = $('#toast'); t.innerHTML = (ic ? icon(ic) : '') + `<span>${esc(msg)}</span>`; t.hidden = false;
+function toast(msg, ms, ic, act){
+  const t = $('#toast'); t.innerHTML = (ic ? icon(ic) : '') + `<span>${esc(msg)}</span>` + (act ? `<button class="undo" type="button">${esc(act.label)}</button>` : ''); t.hidden = false;
   t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+  if (act) t.querySelector('.undo').onclick = () => { clearTimeout(toast._t); t.hidden = true; act.fn(); };
   clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, ms || 2600);
+}
+// Yıkıcı işlem: hemen uygulanmış gibi görünür, 5 sn içinde "Geri al" denmezse gerçekten yapılır (sunucuda çöp kutusu yok).
+function later(msg, run, undo){
+  let off = false;
+  const go = () => { if (off) return; off = true; window.removeEventListener('pagehide', go); run(); };
+  const t = setTimeout(go, 5000);
+  window.addEventListener('pagehide', go);
+  toast(msg, 5000, 'trash', {label: 'Geri al', fn: () => { if (off) return; off = true; clearTimeout(t); window.removeEventListener('pagehide', go); if (undo) undo(); toast('Geri alındı', 1800, 'check'); }});
 }
 function ask(o){
   return new Promise(res => {
@@ -118,12 +129,31 @@ function ask(o){
     const f = w.querySelector('[data-r="1"]'); if (f) f.focus();
   });
 }
-// Alt sayfa (telefon) / ortada pencere (laptop)
+// Alt sayfa (telefon) / ortada pencere (laptop). Esc ile kapanır, odak içeri alınır ve kapanınca geri döner.
 function openSheet(html, onClose){
-  const w = $('#sheet'); w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
-  w.hidden = false; document.body.classList.add('noscroll'); openSheet._cb = onClose || null; return w;
+  const w = $('#sheet'), was = !w.hidden;
+  if (!was) openSheet._ret = document.activeElement;
+  w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="grab"></div><button class="ibtn sm x" type="button" data-x aria-label="Kapat">${icon('x')}</button>${html}</div>`;
+  w.hidden = false; document.body.classList.add('noscroll'); openSheet._cb = onClose || null;
+  const d = w.firstElementChild, h = d.querySelector('h3'); if (h){ h.id = 'shT'; d.setAttribute('aria-labelledby', 'shT'); }
+  d.querySelector('[data-x]').onclick = closeSheet;
+  requestAnimationFrame(() => { const f = d.querySelector('input:not([type=hidden]),textarea,select'); (f && !('ontouchstart' in window) ? f : d).focus({preventScroll: true}); });
+  return w;
 }
-function closeSheet(){ const w = $('#sheet'); if (w.hidden) return; w.hidden = true; w.innerHTML = ''; document.body.classList.remove('noscroll'); const cb = openSheet._cb; openSheet._cb = null; if (cb) cb(); }
+function closeSheet(){
+  const w = $('#sheet'); if (w.hidden) return; w.hidden = true; w.innerHTML = ''; document.body.classList.remove('noscroll');
+  const cb = openSheet._cb; openSheet._cb = null; if (cb) cb();
+  const r = openSheet._ret; openSheet._ret = null; if (r && r.isConnected && r.focus) r.focus({preventScroll: true});
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#sheet').hidden && $('#dlg').hidden){ e.preventDefault(); closeSheet(); }
+  if (e.key === 'Tab' && !$('#sheet').hidden && $('#dlg').hidden){ // odak alt sayfanın içinde kalır
+    const els = $$('#sheet a[href],#sheet button:not([disabled]),#sheet input,#sheet select,#sheet textarea').filter(x => x.offsetParent);
+    if (!els.length) return; const f = els[0], l = els[els.length - 1];
+    if (e.shiftKey && (document.activeElement === f || document.activeElement.classList.contains('sheet'))){ e.preventDefault(); l.focus(); }
+    else if (!e.shiftKey && document.activeElement === l){ e.preventDefault(); f.focus(); }
+  }
+});
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 
 // ---------- Cihazda saklanan küçük veriler ----------
@@ -162,7 +192,7 @@ async function api(u, opt){
 }
 function setOffline(on){
   const o = $('#offline');
-  if (on){ o.innerHTML = `${icon('wifi')}<span>Portala ulaşılamıyor. Laptop kapanmış ya da ağ değişmiş olabilir.</span><button type="button" id="retry">Tekrar dene</button>`; o.hidden = false; const b = $('#retry'); if (b) b.onclick = () => softRefresh(true); }
+  if (on){ o.innerHTML = `${icon('wifi')}<span>Portala ulaşılamıyor. Laptop açık ve aynı Wi-Fi'de mi?</span><button type="button" id="retry">Tekrar dene</button>`; o.hidden = false; const b = $('#retry'); if (b) b.onclick = () => softRefresh(true); }
   else o.hidden = true;
 }
 async function refreshInfo(){ try{ S.info = await api('/api/info'); setOffline(false); }catch(e){ setOffline(true); } }
@@ -236,8 +266,11 @@ function emptyBox(ic, title, body, actions){ return `<div class="empty"><div cla
 // D: bölümün laptoptaki gerçek klasör adı (Türkçe kurulumda Filmler, İngilizcede Movies…)
 const DIRN = {films:'Filmler', series:'Diziler', music:'Müzik', photos:'Fotoğraflar', books:'Kitaplar', docs:'Belgeler', tools:'Araçlar', uploads:'Yüklenenler', inbox:'Gelen Dosyalar'};
 function D(k){ return (S.info && S.info.dirs && S.info.dirs[k]) || DIRN[k]; }
-function folderHint(dir, ex){ return `Laptopta portal klasöründeki <code>${dir}</code> klasörüne dosya koy, sonra yenile düğmesine bas.${ex?`<br><br>Örnek: <code>${ex}</code>`:''}`; }
-function skeleton(){ return `<div class="sk-page sk-page"><div class="sk sk-h"></div><div class="sk-grid">${'<div><div class="sk sk-c"></div><div class="sk sk-l"></div></div>'.repeat(9)}</div></div>`; }
+function folderHint(dir, ex){
+  if (!isLocal) return `Laptoptaki portal klasörüne (<code>${dir}</code>) dosya eklenince burada kendiliğinden görünür.`;
+  return `Portal klasöründeki <code>${dir}</code> klasörüne dosya koy; liste birkaç saniye içinde güncellenir.${ex?`<br>Örnek: <code>${ex}</code>`:''}`;
+}
+function skeleton(){ return `<div class="sk-page"><div class="sk sk-h"></div><div class="sk-grid">${'<div><div class="sk sk-c"></div><div class="sk sk-l"></div></div>'.repeat(9)}</div></div>`; }
 function pageHead(ic, title, count, sub, right){
-  return `<div class="pgh"><div style="min-width:0"><h1>${icon(ic)}<span class="pt">${title}</span></h1>${count ? `<div class="cnt2">${count}</div>` : ''}${sub ? `<p class="sub">${sub}</p>` : ''}</div>${right || ''}</div>`;
+  return `<header class="lt"><div class="pt"><h1>${title}</h1>${count ? `<p class="lt-s">${count}</p>` : ''}</div>${right ? `<div class="lt-a">${right}</div>` : ''}</header>${sub ? `<p class="lt-d">${sub}</p>` : ''}`;
 }

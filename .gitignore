@@ -9,6 +9,7 @@
 !/README.md
 !/LICENSE
 !/docs/
+!/.github/
 /_kaynak/web_src/out/
 *.exe
 *.log

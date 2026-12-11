@@ -40,7 +40,7 @@ function navItems(){
     {k:'muzik', t:'Müzik', ic:'music', n:n(l => l.music.reduce((a,b) => a + b.tracks.length, 0))},
     {k:'fotograflar', t:'Fotoğraflar', ic:'camera', n:n(l => l.photos.reduce((a,b) => a + b.photos.length, 0))},
     {k:'kitaplar', t:'Kitaplar', ic:'book', n:n(l => l.books.length)},
-    {g:'İş ve belgeler', k:'belgeler', t:'Belgeler', ic:'doc', n:locked ? null : n(l => l.docs.length), lock:locked},
+    {g:'Belgeler', k:'belgeler', t:'Belgeler', ic:'doc', n:locked ? null : n(l => l.docs.length), lock:locked},
     {k:'araclar', t:'Araçlar', ic:'gauge', n:locked ? null : n(l => l.tools.length), lock:locked},
     {g:'Paylaşım', k:'aktar', t:'Aktar', ic:'swap', n:AK.pend || null},
     {k:'pano', t:'Pano', ic:'chat', on:!!info.board_on},
@@ -51,28 +51,25 @@ function navItems(){
   ].filter(i => i.on === undefined || i.on);
 }
 function drawSide(key){
-  let html = `<a class="sb-brand" href="#/"><span class="mark">${icon('anchor')}</span><span>Anchor<b style="color:var(--gold2)">box</b><small><span class="pulse"></span>Çevrimdışı çalışıyor</small></span></a>`;
+  let html = `<a class="sb-brand" href="#/"><span class="mark">${icon('anchor')}</span><span>Anchorbox<small><span class="pulse"></span>Çevrimdışı çalışıyor</small></span></a>`;
   let lastG = null;
   navItems().forEach(i => {
     if (i.g && i.g !== lastG){ html += `<div class="sg">${i.g}</div>`; lastG = i.g; }
     html += `<a class="ni ${key === i.k ? 'on' : ''}" href="#/${i.k}" ${key === i.k ? 'aria-current="page"' : ''}>${icon(i.ic)}<span>${i.t}</span>${i.lock ? icon('lock','lk') : (i.n != null ? `<span class="n">${i.n}</span>` : '')}</a>`;
   });
   html += `<div class="sb-foot"><button class="ni" id="sbQr">${icon('qr')}<span>Telefonla bağlan</span></button>
-    <button class="ni" id="sbSync">${icon('refresh')}<span>Kaldığın yeri eşitle</span>${S.prof ? `<span class="n">${esc(S.prof)}</span>` : ''}</button>
-    <button class="ni" id="sbLang">${icon('info')}<span>Dil / Language</span><span class="n">${LANG === 'en' ? 'EN' : 'TR'}</span></button>
-    <button class="ni" id="sbTheme">${icon('moon')}<span>Gece modu</span></button>
-    <button class="ni" id="sbRefresh">${icon('refresh')}<span>Kütüphaneyi yenile</span></button>
+    <button class="ni" id="sbPrefs">${icon('gear')}<span>Tercihler</span><span class="n">${esc(themeLabel())}</span></button>
     <div class="sb-ver">Sürüm ${esc((S.info && S.info.version) || '')} · internet gerekmez</div></div>`;
   $('#side').innerHTML = html;
-  $('#sbQr').onclick = openQR; $('#sbTheme').onclick = toggleTheme; $('#sbSync').onclick = openSync; $('#sbLang').onclick = () => setLang(LANG === 'en' ? 'tr' : 'en'); $('#sbRefresh').onclick = refreshAll;
+  $('#sbQr').onclick = openQR; $('#sbPrefs').onclick = openPrefs;
 }
 function drawBnav(key){
-  const tabs = [['', 'Ana Sayfa', 'home'], ['filmler', 'İzle', 'film'], ['muzik', 'Müzik', 'music'], ['fotograflar', 'Fotoğraf', 'camera']];
-  const more = !['', 'filmler', 'diziler', 'muzik', 'fotograflar'].includes(key);
+  const tabs = [['', 'Ana Sayfa', 'home'], ['filmler', 'İzle', 'film'], ['muzik', 'Müzik', 'music'], ['aktar', 'Aktar', 'swap']];
+  const more = !['', 'filmler', 'diziler', 'muzik', 'aktar'].includes(key);
   $('#bnav').innerHTML = tabs.map(([k, l, ic]) => {
     const on = k === 'filmler' ? (key === 'filmler' || key === 'diziler') : key === k;
-    return `<a class="bn ${on ? 'on' : ''}" href="#/${k}" ${on ? 'aria-current="page"' : ''}>${icon(ic)}<span>${l}</span></a>`;
-  }).join('') + `<button class="bn ${more ? 'on' : ''}" id="bnMore" aria-label="Menü">${icon('grid')}<span>Menü</span>${AK.pend && key !== 'aktar' ? '<i class="dot"></i>' : ''}</button>`;
+    return `<a class="bn ${on ? 'on' : ''}" href="#/${k}" ${on ? 'aria-current="page"' : ''}>${icon(ic)}<span>${l}</span>${k === 'aktar' && AK.pend && key !== 'aktar' ? '<i class="dot" aria-label="Bekleyen aktarım"></i>' : ''}</a>`;
+  }).join('') + `<button class="bn ${more ? 'on' : ''}" id="bnMore" aria-haspopup="dialog">${icon('menu')}<span>Daha Fazla</span></button>`;
   $('#bnMore').onclick = openMenu;
 }
 function drawChrome(){
@@ -81,16 +78,16 @@ function drawChrome(){
   $('#backBtn').hidden = !detail;
   const home = head === '' && !S.q;
   $('#top').classList.toggle('home', home);
-  $('#brand').hidden = detail;
+  $('#brand').hidden = detail || !(head === '' && !S.q);
   $('#brand').classList.toggle('compact', !home);
   $('#ttl').parentElement.classList.toggle('tt-on', head === 'izle' || !!S.q);
-  $('#searchBtn').innerHTML = icon($('#top').classList.contains('searching') ? 'x' : 'search');
+  $('#searchBtn').innerHTML = $('#top').classList.contains('searching') ? 'Vazgeç' : icon('search');
   document.body.classList.toggle('hasmini', !$('#mini').hidden);
 }
 $('#brand').innerHTML = `<span class="mark">${icon('anchor')}</span><span class="bt">Anchor<b>box</b></span>`;
 $('#backBtn').innerHTML = icon('back'); $('#backBtn').onclick = goBack;
 $('#searchIc').innerHTML = icon('search'); $('#qClr').innerHTML = icon('x');
-$('#qrBtn').innerHTML = icon('qr'); $('#refreshBtn').innerHTML = icon('refresh');
+$('#qrBtn').innerHTML = icon('qr');
 // aynı sekmeye tekrar dokununca en üste kaydır (uygulama alışkanlığı)
 document.addEventListener('click', e => {
   const a = e.target.closest('#bnav a, #side a'); if (!a) return;
@@ -112,6 +109,7 @@ function render(){
   if (S.info && !AK.es) akStart();
   if (!S.lib){ view.innerHTML = skeleton(); return; }
   if (S.q) return renderSearch();
+  if (S.recentOn && store.get('gp_recent', []).length) return renderRecent();
   switch(head){
     case '': return renderHome();
     case 'filmler': return renderFilms();
@@ -140,6 +138,7 @@ window.addEventListener('hashchange', () => {
   const back = S.hist.length >= 2 && S.hist[S.hist.length - 2] === h;
   if (back) S.hist.pop(); else S.hist.push(h);
   S.restoreY = back ? (S.scroll[h] || 0) : 0;
+  S.recentOn = false;
   if (S.q){ S.q = ''; $('#q').value = ''; $('#qClr').hidden = true; }
   $('#top').classList.remove('searching');
   closeSheet(); if (!$('#lb').hidden) closeLB();
@@ -160,12 +159,16 @@ window.addEventListener('scroll', () => {
   q.addEventListener('input', () => {
     $('#qClr').hidden = !q.value;
     clearTimeout(q._t); q._t = setTimeout(() => { S.q = q.value.trim(); render(); }, 170);
+    clearTimeout(q._r); q._r = setTimeout(() => addRecent(q.value.trim()), 1500);
   });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') addRecent(q.value.trim()); });
+  q.addEventListener('focus', () => { if (!q.value && !S.recentOn && store.get('gp_recent', []).length){ S.recentOn = true; render(); } });
+  q.addEventListener('blur', () => setTimeout(() => { if (S.recentOn && !q.value && !top.classList.contains('searching')){ S.recentOn = false; render(); } }, 200));
   $('#qClr').onclick = () => { q.value = ''; S.q = ''; $('#qClr').hidden = true; render(); q.focus(); };
   $('#searchBtn').onclick = () => {
     const on = top.classList.toggle('searching');
-    if (on) q.focus(); else { q.value = ''; S.q = ''; $('#qClr').hidden = true; render(); }
-    $('#searchBtn').innerHTML = icon(on ? 'x' : 'search');
+    if (on) q.focus(); else { q.value = ''; S.q = ''; S.recentOn = false; $('#qClr').hidden = true; render(); }
+    $('#searchBtn').innerHTML = on ? 'Vazgeç' : icon('search');
   };
   q.addEventListener('keydown', e => { if (e.key === 'Escape'){ q.value = ''; S.q = ''; $('#qClr').hidden = true; q.blur(); top.classList.remove('searching'); render(); } });
   document.addEventListener('keydown', e => {
@@ -173,13 +176,26 @@ window.addEventListener('scroll', () => {
   });
 })();
 
+function addRecent(t){
+  if (!t || t.length < 2) return;
+  const r = store.get('gp_recent', []).filter(x => x.toLocaleLowerCase('tr') !== t.toLocaleLowerCase('tr'));
+  r.unshift(t); store.set('gp_recent', r.slice(0, 8));
+}
+function renderRecent(){
+  const r = store.get('gp_recent', []);
+  view.innerHTML = `<div class="sh" style="margin-top:8px"><h2>Son aramalar</h2><button type="button" id="rcClr">Temizle</button></div>
+    <div class="group">${r.map(t => `<button type="button" class="cell" data-rq="${esc(t)}">${icon('search', 'chev')}<span class="ct"><b>${esc(t)}</b></span></button>`).join('')}</div>`;
+  $$('[data-rq]').forEach(b => b.onmousedown = e => e.preventDefault());
+  $$('[data-rq]').forEach(b => b.onclick = () => { const q = $('#q'); q.value = b.dataset.rq; $('#qClr').hidden = false; S.q = b.dataset.rq; addRecent(S.q); render(); });
+  $('#rcClr').onmousedown = e => e.preventDefault();
+  $('#rcClr').onclick = () => { store.set('gp_recent', []); S.recentOn = false; render(); };
+}
+
 // ---------- Yenile ----------
 async function refreshAll(){
-  const b = $('#refreshBtn'); b.classList.add('spin');
-  try{ await refreshInfo(); await loadLib(true); render(); toast('Kütüphane yenilendi', 2200, 'check'); }
-  finally{ b.classList.remove('spin'); }
+  toast('Kütüphane yenileniyor…', 1500, 'refresh');
+  await refreshInfo(); await loadLib(true); render(); toast('Kütüphane yenilendi', 2000, 'check');
 }
-$('#refreshBtn').onclick = refreshAll;
 
 // ---------- QR, tema, menü, kurulum rehberi ----------
 function qrSVG(text){ try{ const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize:4, margin:1, scalable:true}); }catch(e){ return ''; } }
@@ -202,35 +218,64 @@ async function openQR(){
 // Sabit ad (mDNS): laptopun IP'si değişse de çalışan adres. iPhone .local adlarını her zaman çözer; Android'de sürüme bağlı.
 function stableURL(){ return S.info && S.info.mdns ? `http://${S.info.mdns}:${S.info.port}` : ''; }
 function stableNote(){ const u = stableURL(); return u ? `<p class="hint" style="text-align:left">${icon('anchor')}<span>Sabit adres: <b>${esc(u)}</b> · laptopun IP'si değişse de çalışır (iPhone'da kesin, Android'de sürüme bağlı).</span></p>` : ''; }
-function themeNow(){ return document.documentElement.dataset.theme === 'night' ? 'night' : 'dark'; }
-function setTheme(t){
+// Tema: Otomatik (sistem) · Açık · Koyu · Gece. Tercih gp_theme'de; otomatikte anahtar silinir.
+const THEMES = [['auto', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu'], ['night', 'Gece']];
+function themePref(){ return document.documentElement.dataset.pref || 'auto'; }
+function themeNow(){ return document.documentElement.dataset.theme; }
+function themeLabel(){ return (THEMES.find(t => t[0] === themePref()) || THEMES[0])[1]; }
+function applyTheme(){
+  const p = themePref(), t = p === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : p;
   document.documentElement.dataset.theme = t;
-  try{ localStorage.setItem('gp_theme', t); }catch(e){}
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'night' ? '#080304' : '#070d18';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'light' ? '#F2F3F6' : t === 'night' ? '#0E0607' : '#0C1017';
 }
-function toggleTheme(){ const n = themeNow() === 'night' ? 'dark' : 'night'; setTheme(n); toast(n === 'night' ? 'Gece modu açık: göz yormayan kırmızı tonlar' : 'Gece modu kapalı', 2400, 'moon'); const s = $('#mlTheme .r'); if (s) s.textContent = n === 'night' ? 'Açık' : 'Kapalı'; }
+function setTheme(p){
+  document.documentElement.dataset.pref = p;
+  try{ if (p === 'auto') localStorage.removeItem('gp_theme'); else localStorage.setItem('gp_theme', p); }catch(e){}
+  applyTheme(); drawChrome();
+}
+if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themePref() === 'auto') applyTheme(); });
+function themeSeg(){ return `<div class="seg-c wide" role="radiogroup" aria-label="Görünüm">${THEMES.map(([k, l]) => `<button type="button" role="radio" aria-checked="${themePref() === k}" class="${themePref() === k ? 'on' : ''}" data-theme-p="${k}">${l}</button>`).join('')}</div>`; }
+function bindThemeSeg(root){ $$('[data-theme-p]', root).forEach(b => b.onclick = () => { setTheme(b.dataset.themeP); $$('[data-theme-p]', root).forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); }); }); }
+// Tercihler: görünüm, dil, eşitleme, yenileme (laptop yan menüsü ve "Daha Fazla")
+function openPrefs(){
+  const w = openSheet(`<h3>Tercihler</h3>
+    <p class="gh" style="margin-top:16px">Görünüm</p>${themeSeg()}
+    <p class="gf">Gece modu, gece vardiyası için kırmızı tonlu ve düşük parlaklıktadır. Seçim yalnızca bu cihazda geçerli.</p>
+    <p class="gh">Genel</p>
+    <div class="group">
+      <button class="cell ic-l" id="pfLang"><span class="ib" style="--c:var(--blue)">${icon('info')}</span><span class="ct"><b>Dil / Language</b></span><span class="v">${LANG === 'en' ? 'English' : 'Türkçe'}</span>${icon('chev', 'chev')}</button>
+      <button class="cell ic-l" id="pfSync"><span class="ib" style="--c:var(--green)">${icon('clock')}</span><span class="ct"><b>Kaldığın yeri eşitle</b></span><span class="v">${S.prof ? esc(S.prof) : 'Kapalı'}</span>${icon('chev', 'chev')}</button>
+      <button class="cell ic-l" id="pfRefresh"><span class="ib" style="--c:var(--label-3)">${icon('refresh')}</span><span class="ct"><b>Kütüphaneyi yenile</b></span></button>
+    </div>
+    <p class="gf" style="text-align:center;margin-top:20px">Anchorbox ${esc((S.info && S.info.version) || '')} · internet gerekmez</p>`);
+  bindThemeSeg(w);
+  $('#pfLang').onclick = () => setLang(LANG === 'en' ? 'tr' : 'en');
+  $('#pfSync').onclick = openSync;
+  $('#pfRefresh').onclick = () => { closeSheet(); refreshAll(); };
+}
+// "Daha Fazla" (telefon): gruplanmış liste
 function openMenu(){
-  const keys = ['aktar', 'kitaplar', 'belgeler', 'araclar', 'pano', 'yukle', 'yuklenenler', 'donustur', 'ayarlar'];
-  const items = navItems().filter(i => keys.includes(i.k));
-  const tile = i => `<a class="mt ${i.k === 'donustur' || i.k === 'ayarlar' ? 'adm' : ''}" href="#/${i.k}"><span class="ib">${icon(i.ic)}</span>${i.t}${i.lock ? '<small>Şifreli</small>' : (i.n != null ? `<small>${i.n}</small>` : '')}</a>`;
-  const w = openSheet(`<h3>Menü</h3><div class="menu-grid">${items.map(tile).join('')}</div>
-    <div class="menu-list">
-      <button class="ml" id="mlQr">${icon('phone')}Telefonla bağlan<span class="r">QR kod</span></button>
-      ${APP ? `<button class="ml" id="mlOffline">${icon('download')}İndirdiklerim<span class="r">çevrimdışı</span></button>` : ''}
-      ${isAndroid && !APP ? `<a class="ml" href="/app.apk">${icon('phone')}Android uygulaması<span class="r">İndir</span></a>` : ''}
-      <button class="ml" id="mlLang">${icon('info')}Dil / Language<span class="r">${LANG === 'en' ? 'English' : 'Türkçe'}</span></button>
-      <button class="ml" id="mlSync">${icon('refresh')}Kaldığın yeri eşitle<span class="r">${S.prof ? esc(S.prof) : 'Kapalı'}</span></button>
-      <button class="ml" id="mlTheme">${icon('moon')}Gece modu<span class="r">${themeNow() === 'night' ? 'Açık' : 'Kapalı'}</span></button>
-      <button class="ml" id="mlRefresh">${icon('refresh')}Kütüphaneyi yenile</button>
-      ${!standalone() ? `<button class="ml" id="mlInstall">${icon('share')}Ana ekrana ekle<span class="r">Rehber</span></button>` : ''}
-    </div><p class="hint" style="justify-content:center">${icon('anchor')} Sürüm ${esc((S.info && S.info.version) || '')} · internet gerekmez</p>`);
-  w.onclick = e => { if (e.target === w) closeSheet(); if (e.target.closest('a.mt')) closeSheet(); };
+  const items = navItems();
+  const cell = (i, c) => `<a class="cell ic-l" href="#/${i.k}"><span class="ib" style="--c:${c}">${icon(i.ic)}</span><span class="ct"><b>${i.t}</b></span>${i.lock ? icon('lock', 'chev') : (i.n != null ? `<span class="v">${i.n}</span>` : '')}${icon('chev', 'chev')}</a>`;
+  const pick = (keys, c) => items.filter(i => keys.includes(i.k)).map(i => cell(i, c)).join('');
+  const grp = (title, html) => html ? `<p class="gh">${title}</p><div class="group">${html}</div>` : '';
+  const w = openSheet(`<h3>Daha Fazla</h3>
+    ${grp('Kütüphane', pick(['fotograflar', 'diziler', 'kitaplar'], 'var(--orange)'))}
+    ${grp('Belgeler', pick(['belgeler', 'araclar'], 'var(--blue)'))}
+    ${grp('Paylaşım', pick(['pano', 'yukle', 'yuklenenler'], 'var(--green)'))}
+    ${grp('Laptop', pick(['donustur', 'ayarlar'], 'var(--label-3)'))}
+    <p class="gh">Bu cihaz</p><div class="group">
+      <button class="cell ic-l" id="mlQr"><span class="ib" style="--c:var(--tint)">${icon('qr')}</span><span class="ct"><b>Başka telefonu bağla</b><small>QR kodu göster</small></span>${icon('chev', 'chev')}</button>
+      ${APP ? `<button class="cell ic-l" id="mlOffline"><span class="ib" style="--c:var(--blue)">${icon('download')}</span><span class="ct"><b>İndirdiklerim</b><small>Çevrimdışı izle</small></span>${icon('chev', 'chev')}</button>` : ''}
+      ${isAndroid && !APP ? `<a class="cell ic-l" href="/app.apk"><span class="ib" style="--c:var(--green)">${icon('phone')}</span><span class="ct"><b>Android uygulaması</b><small>Bildirim, Paylaş menüsü, galeriye kaydet</small></span>${icon('download', 'chev')}</a>` : ''}
+      ${!standalone() && !APP ? `<button class="cell ic-l" id="mlInstall"><span class="ib" style="--c:var(--label-3)">${icon('share')}</span><span class="ct"><b>Ana ekrana ekle</b></span>${icon('chev', 'chev')}</button>` : ''}
+      <button class="cell ic-l" id="mlPrefs"><span class="ib" style="--c:var(--label-3)">${icon('gear')}</span><span class="ct"><b>Tercihler</b><small>Görünüm, dil, eşitleme</small></span><span class="v">${esc(themeLabel())}</span>${icon('chev', 'chev')}</button>
+    </div>
+    <p class="gf" style="text-align:center;margin-top:20px">Anchorbox ${esc((S.info && S.info.version) || '')} · internet gerekmez</p>`);
+  w.onclick = e => { if (e.target === w || e.target.closest('a.cell[href^="#/"]')) closeSheet(); };
   $('#mlQr').onclick = openQR;
-  $('#mlTheme').onclick = toggleTheme;
-  $('#mlSync').onclick = openSync;
-  $('#mlLang').onclick = () => setLang(LANG === 'en' ? 'tr' : 'en');
+  $('#mlPrefs').onclick = openPrefs;
   const mo = $('#mlOffline'); if (mo) mo.onclick = () => { closeSheet(); APP.offline(); };
-  $('#mlRefresh').onclick = () => { closeSheet(); refreshAll(); };
   const mi = $('#mlInstall'); if (mi) mi.onclick = openInstall;
 }
 function openInstall(){
@@ -253,7 +298,7 @@ function openInstall(){
 // ---------- Çek-yenile (telefon) ----------
 (function(){
   const el = $('#ptr'); let y0 = null, x0 = 0, dy = 0, on = false;
-  const skip = () => ['izle','pano','yukle','donustur','ayarlar'].includes(route().head) || document.body.classList.contains('noscroll') || !$('#np').hidden || !$('#lb').hidden;
+  const skip = () => ['izle','pano','yukle','donustur','ayarlar','aktar'].includes(route().head) || document.body.classList.contains('noscroll') || !$('#np').hidden || !$('#lb').hidden;
   const reset = () => { on = false; y0 = null; el.classList.remove('pull', 'spin'); el.style.height = '0px'; el.innerHTML = ''; };
   window.addEventListener('touchstart', e => {
     if (e.touches.length !== 1 || window.scrollY > 0 || skip() || e.target.closest('.row, .chip-row, input, textarea')){ y0 = null; return; }

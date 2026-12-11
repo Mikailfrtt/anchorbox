@@ -15,11 +15,15 @@ function fileRow(f, canDel){
     ${canDel ? `<button class="fa del" data-del="${esc(f.path)}" title="Sil" aria-label="Sil">${icon('trash')}</button>` : ''}</div>`;
 }
 function renderFiles(list, title, ic, dir, hint, canDel){
-  if (!list.length){ view.innerHTML = pageHead(ic, title) + emptyBox(ic, 'Burada henüz bir şey yok', hint + '<br><br>' + folderHint(dir)); return; }
+  if (!list.length){
+    const t = {Kitaplar: 'Henüz kitap yok', Belgeler: 'Henüz belge yok', 'Yüklenenler': 'Henüz yüklenen dosya yok'}[title] || 'Burada henüz bir şey yok';
+    const act = title === 'Yüklenenler' && S.info && S.info.uploads_on && !isLocal ? `<a class="btn" href="#/yukle">${icon('upload')} Dosya yükle</a>` : '';
+    view.innerHTML = pageHead(ic, title) + emptyBox(ic, t, hint + '<br>' + folderHint(dir), act); return;
+  }
   let q = '', sort = store.get('gp_filesort', 'name');
   view.innerHTML = pageHead(ic, title, `${list.length} dosya`, hint) +
     `<div class="toolbar"><label class="search">${icon('search')}<input id="flq" type="search" placeholder="Bu listede ara…" autocomplete="off" aria-label="Listede ara"></label>
-      <div class="chip-row" style="margin:0;padding:0">${[['name', 'Ada göre'], ['new', 'Yeni'], ['size', 'Boyut']].map(([k, l]) => `<button class="cp ${sort === k ? 'on' : ''}" data-fs="${k}">${l}</button>`).join('')}</div></div>
+      <div class="seg-c" role="radiogroup" aria-label="Sırala">${[['name', 'Ada göre'], ['new', 'Yeni'], ['size', 'Boyut']].map(([k, l]) => `<button type="button" class="${sort === k ? 'on' : ''}" data-fs="${k}">${l}</button>`).join('')}</div></div>
     <div id="fl"></div>`;
   const draw = () => {
     const m = q.toLocaleLowerCase('tr');
@@ -36,8 +40,9 @@ function renderFiles(list, title, ic, dir, hint, canDel){
     }).join('');
     $$('[data-del]', el).forEach(b => b.onclick = async () => {
       const name = b.dataset.del.split('/').pop();
-      if (!await ask({title: 'Dosya silinsin mi?', msg: `"${name}" laptoptan kalıcı olarak silinecek.`, ok: 'Sil', danger: true})) return;
-      try{ await api('/api/admin/delete', {json: {path: b.dataset.del}}); await loadLib(true); render(); toast('Silindi', 2000, 'check'); }catch(e){ toast(e.message); }
+      if (!await ask({title: 'Dosya silinsin mi?', msg: `"${name}" laptoptan silinecek. 5 saniye içinde geri alabilirsin.`, ok: 'Sil', danger: true})) return;
+      const row = b.closest('.fr'); row.hidden = true;
+      later(`"${name}" silindi`, async () => { try{ await api('/api/admin/delete', {json: {path: b.dataset.del}}); await loadLib(true); if (route().head === 'yuklenenler') render(); }catch(e){ row.hidden = false; toast(e.message, 3000, 'alert'); } }, () => { row.hidden = false; });
     });
   };
   $('#flq').addEventListener('input', e => { q = e.target.value.trim(); draw(); });

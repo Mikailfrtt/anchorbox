@@ -1,11 +1,11 @@
 // ---------- Pano ----------
 async function renderBoard(){
   const name = store.get('gp_name', '');
-  view.innerHTML = pageHead('chat', 'Pano', '', 'Duyurular ve mesajlar. Bu ağdaki herkes görür, internet gerekmez.', isLocal ? `<button class="btn sm danger" id="bclear">Panoyu temizle</button>` : '') +
+  view.innerHTML = pageHead('chat', 'Pano', '', 'Duyurular ve mesajlar. Bu ağdaki herkes görür, internet gerekmez.', isLocal ? `<button class="btn sm gray" id="bclear">Temizle</button>` : '') +
     `<div id="pinned" class="pinned"></div><div class="posts" id="posts"><div class="sk sk-h" style="width:60%"></div><div class="sk" style="height:64px"></div><div class="sk" style="height:64px;width:80%"></div></div>
     <form class="compose" id="bf"><div class="who">${icon('edit')}<span>Yazan:</span><input id="bn" maxlength="40" placeholder="Adın" value="${esc(name)}" aria-label="Adın"></div>
       <div class="crow"><textarea class="inp" id="bt" maxlength="1000" rows="1" placeholder="Bir mesaj yaz…" aria-label="Mesaj"></textarea><button class="btn send" aria-label="Gönder">${icon('send')}</button></div></form>`;
-  let sig = '', first = true;
+  let sig = null, first = true;
   const draw = (posts, toBottom) => {
     const s = posts.map(p => p.id + ':' + (p.pinned ? 1 : 0)).join(',');
     if (s === sig && !toBottom) return; sig = s;
@@ -18,7 +18,10 @@ async function renderBoard(){
     el.innerHTML = rest.length ? rest.map(p => `<div class="msg"><div class="av" style="--h:${hue(p.name)}">${esc(initial(p.name))}</div><div class="bub ${p.laptop ? 'lap' : ''}"><div class="bh"><b>${esc(p.name)}</b>${lapTag(p)}<span>${ago(p.time)}</span></div><div class="tx">${esc(p.text)}</div>${acts(p)}</div></div>`).join('')
       : (posts.some(p => p.pinned) ? '' : emptyBox('chat', 'Pano boş', 'İlk mesajı sen yaz.'));
     $$('[data-pin]', view).forEach(b => b.onclick = async () => draw((await api('/api/admin/board', {json: {action: b.dataset.on === '1' ? 'unpin' : 'pin', id: +b.dataset.pin}})).posts, false));
-    $$('[data-pdel]', view).forEach(b => b.onclick = async () => { if (await ask({title: 'Mesaj silinsin mi?', msg: 'Bu mesaj panodan kaldırılacak.', ok: 'Sil', danger: true})) draw((await api('/api/admin/board', {json: {action: 'delete', id: +b.dataset.pdel}})).posts, false); });
+    $$('[data-pdel]', view).forEach(b => b.onclick = () => {
+      const box = b.closest('.msg, .pinmsg'); if (box) box.hidden = true;
+      later('Mesaj silindi', async () => { try{ draw((await api('/api/admin/board', {json: {action: 'delete', id: +b.dataset.pdel}})).posts, false); }catch(e){ if (box) box.hidden = false; toast(e.message, 3000, 'alert'); } }, () => { if (box) box.hidden = false; });
+    });
     if (first || toBottom || nearBottom){ first = false; setTimeout(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: toBottom ? 'smooth' : 'auto'}), 30); }
   };
   const load = async () => { try{ draw((await api('/api/board')).posts || [], false); }catch(e){ const el = $('#posts'); if (el) el.innerHTML = emptyBox('chat', 'Pano açılamadı', esc(e.message)); } };
@@ -31,7 +34,11 @@ async function renderBoard(){
     store.set('gp_name', n);
     try{ const r = await api('/api/board', {json: {name: n, text: t}}); bt.value = ''; grow(); draw(r.posts, true); }catch(err){ toast(err.message, 3000, 'alert'); }
   };
-  const bc = $('#bclear'); if (bc) bc.onclick = async () => { if (await ask({title: 'Pano temizlensin mi?', msg: 'Sabitlenmemiş tüm mesajlar silinecek.', ok: 'Temizle', danger: true})) draw((await api('/api/admin/board', {json: {action: 'clear'}})).posts, false); };
+  const bc = $('#bclear'); if (bc) bc.onclick = async () => {
+    if (!await ask({title: 'Pano temizlensin mi?', msg: 'Sabitlenmemiş tüm mesajlar silinecek.', ok: 'Temizle', danger: true})) return;
+    const ms = $$('#posts .msg'); ms.forEach(m => m.hidden = true);
+    later('Pano temizlendi', async () => { try{ draw((await api('/api/admin/board', {json: {action: 'clear'}})).posts, false); }catch(e){ ms.forEach(m => m.hidden = false); toast(e.message, 3000, 'alert'); } }, () => ms.forEach(m => m.hidden = false));
+  };
   await load();
   every(8000, load);
 }
@@ -40,7 +47,7 @@ async function renderBoard(){
 function renderUpload(){
   const max = S.info.upload_max_mb;
   view.innerHTML = pageHead('upload', 'Yükle', '', `Telefonundaki film, fotoğraf, belge… laptopa gönder. İnternet kullanmaz.${!isLocal && max ? ` Dosya başına en fazla <b>${max >= 1024 ? (max / 1024).toFixed(max % 1024 ? 1 : 0) + ' GB' : max + ' MB'}</b>.` : ''}`) +
-    `<div class="seg" role="radiogroup" aria-label="Nereye yüklensin"><label><input type="radio" name="dest" value="" checked><span>Yüklenenler</span></label><label><input type="radio" name="dest" value="foto"><span>Fotoğraflar (Paylaşılanlar)</span></label></div>
+    `<div class="seg-c wide" role="radiogroup" aria-label="Nereye yüklensin" style="margin-bottom:20px"><label><input type="radio" name="dest" value="" checked><span>Yüklenenler</span></label><label><input type="radio" name="dest" value="foto"><span>Fotoğraflar (Paylaşılanlar)</span></label></div>
     <div class="up-opts">
       <label class="uo cam"><span class="ib">${icon('camera')}</span>Kamera<small>Çek ve gönder</small><input type="file" id="fCam" accept="image/*,video/*" capture="environment"></label>
       <label class="uo"><span class="ib">${icon('film')}</span>Galeri<small>Foto ve videolar</small><input type="file" id="fGal" accept="image/*,video/*" multiple></label>

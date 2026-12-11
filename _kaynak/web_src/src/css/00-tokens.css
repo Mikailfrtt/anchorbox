@@ -1,0 +1,77 @@
+/* ============ Tasarım değişkenleri (tek kaynak; ayrıntı: docs/tasarim/TASARIM.md) ============ */
+:root{
+  /* yazı */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Inter,Roboto,"Noto Sans",system-ui,sans-serif;
+  --font-d:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Noto Sans",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --t-lt:700 34px/41px var(--font-d);   --t-t1:700 28px/34px var(--font-d);   --t-t2:700 22px/28px var(--font-d);
+  --t-t3:600 20px/25px var(--font-d);   --t-hl:600 17px/22px var(--font);     --t-body:400 17px/22px var(--font);
+  --t-call:400 16px/21px var(--font);   --t-sub:400 15px/20px var(--font);    --t-fn:400 13px/18px var(--font);
+  --t-cap:500 12px/16px var(--font);
+  /* boşluk (4/8 ızgarası) */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-7:32px;--sp-8:44px;
+  --gut:16px;
+  /* köşe */
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-pill:999px;
+  /* hareket */
+  --spring:cubic-bezier(.32,.72,0,1);--ease-out:cubic-bezier(.2,.8,.2,1);
+  --d-fast:200ms;--d-mid:280ms;--d-slow:350ms;
+  /* ölçüler */
+  --hit:44px;--navh:50px;--toph:52px;--side:260px;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  --hair:1px;
+
+  /* ---- Açık ---- */
+  color-scheme:light;
+  --bg:#F2F3F6;--bg-2:#FFFFFF;--bg-3:#E9EBEF;--bg-elev:#FFFFFF;
+  --fill:rgba(118,128,148,.12);--fill-2:rgba(118,128,148,.2);--fill-3:rgba(118,128,148,.28);
+  --sep:rgba(60,67,80,.16);--sep-strong:rgba(60,67,80,.26);
+  --label:#12151B;--label-2:#4E5562;--label-3:#666D7B;--label-4:rgba(60,67,80,.32);
+  --tint:#94600A;--tint-hi:#7E5106;--on-tint:#FFFFFF;--tint-soft:rgba(148,96,10,.12);--tint-line:rgba(148,96,10,.35);
+  --red:#D70015;--red-soft:rgba(215,0,21,.1);--green:#1F8A3B;--green-soft:rgba(31,138,59,.12);
+  --blue:#0063D1;--blue-soft:rgba(0,99,209,.1);--orange:#B25000;--orange-soft:rgba(178,80,0,.1);
+  --material:rgba(248,249,251,.78);--material-thick:rgba(248,249,251,.92);
+  --scrim:rgba(18,21,27,.32);
+  --shadow-1:0 1px 2px rgba(18,21,27,.05),0 1px 1px rgba(18,21,27,.03);
+  --shadow-2:0 10px 40px rgba(18,21,27,.16),0 2px 6px rgba(18,21,27,.06);
+  --poster-line:rgba(0,0,0,.08);
+  --brand-a:#F2CC7A;--brand-b:#C8932F;--brand-ink:#1A1203;
+}
+@media (min-resolution:2dppx){:root{--hair:.5px}}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0C1017;--bg-2:#161B24;--bg-3:#20262F;--bg-elev:#1A1F29;
+  --fill:rgba(140,155,180,.16);--fill-2:rgba(140,155,180,.24);--fill-3:rgba(140,155,180,.32);
+  --sep:rgba(170,185,210,.14);--sep-strong:rgba(170,185,210,.24);
+  --label:#F3F5F8;--label-2:#A9B1BE;--label-3:#8C94A1;--label-4:rgba(170,185,210,.3);
+  --tint:#E9B44C;--tint-hi:#F3C86E;--on-tint:#1A1203;--tint-soft:rgba(233,180,76,.16);--tint-line:rgba(233,180,76,.4);
+  --red:#FF6961;--red-soft:rgba(255,105,97,.14);--green:#30D158;--green-soft:rgba(48,209,88,.14);
+  --blue:#409CFF;--blue-soft:rgba(64,156,255,.14);--orange:#FFB340;--orange-soft:rgba(255,179,64,.14);
+  --material:rgba(20,25,33,.74);--material-thick:rgba(22,27,36,.94);
+  --scrim:rgba(0,0,0,.5);
+  --shadow-1:none;
+  --shadow-2:0 18px 60px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.3);
+  --poster-line:rgba(255,255,255,.08);
+}
+/* Gece modu: gece vardiyası için düşük parlaklık, kırmızı-kehribar tonlar */
+html[data-theme=night]{
+  color-scheme:dark;
+  --bg:#0E0607;--bg-2:#1A0C0E;--bg-3:#251214;--bg-elev:#1D0E10;
+  --fill:rgba(210,120,100,.13);--fill-2:rgba(210,120,100,.2);--fill-3:rgba(210,120,100,.28);
+  --sep:rgba(255,140,120,.13);--sep-strong:rgba(255,140,120,.22);
+  --label:#F1D9D2;--label-2:#C4A198;--label-3:#9A7870;--label-4:rgba(255,140,120,.28);
+  --tint:#E08A5A;--tint-hi:#F0AB82;--on-tint:#1C0B05;--tint-soft:rgba(224,138,90,.16);--tint-line:rgba(224,138,90,.4);
+  --red:#E8705F;--red-soft:rgba(232,112,95,.14);--green:#C9A45A;--green-soft:rgba(201,164,90,.14);
+  --blue:#D98A6A;--blue-soft:rgba(217,138,106,.14);--orange:#E8A060;--orange-soft:rgba(232,160,96,.14);
+  --material:rgba(20,8,10,.8);--material-thick:rgba(24,10,12,.95);
+  --scrim:rgba(0,0,0,.55);
+  --shadow-1:none;--shadow-2:0 18px 60px rgba(0,0,0,.6);
+  --poster-line:rgba(255,140,120,.1);
+  --brand-a:#F0AB82;--brand-b:#B8663A;--brand-ink:#1C0B05;
+}
+html[data-theme=night] .im,html[data-theme=night] video,html[data-theme=night] .lb-img{filter:saturate(.55) brightness(.82) sepia(.4) hue-rotate(-28deg)}
+/* eski adlar (JS içindeki satır içi stiller için) */
+:root,html[data-theme]{--gold:var(--tint);--gold2:var(--tint);--ink:var(--on-tint);--tx:var(--label);--tx2:var(--label-2);--tx3:var(--label-3);--ok:var(--green);--bad:var(--red);--info:var(--blue);--warn:var(--orange);--ln:var(--sep);--ln2:var(--sep-strong);--s1:var(--bg-2);--s2:var(--bg-3)}
+@media (min-width:700px){:root{--gut:20px}}
+@media (min-width:960px){:root{--gut:32px}}

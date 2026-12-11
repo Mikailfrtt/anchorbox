@@ -322,11 +322,14 @@ log('11) İngilizce arayüz');
 {
   const E = await page(`http://127.0.0.7:${PORT}/#/aktar`, 'android', null, 'en-US');
   await sleep(1500);
-  const t = await E.ev(`({h: document.querySelector('.pgh h1') && document.querySelector('.pgh h1').textContent, me: (document.querySelector('#akMe small')||{}).textContent, lang: document.documentElement.lang, nav: [...document.querySelectorAll('#bnav span')].map(s=>s.textContent).join(',')})`);
+  const t = await E.ev(`({h: document.querySelector('.lt h1') && document.querySelector('.lt h1').textContent, me: (document.querySelector('#akMe small')||{}).textContent, lang: document.documentElement.lang, nav: [...document.querySelectorAll('#bnav span')].map(s=>s.textContent).join(',')})`);
   ok(t.lang === 'en' && t.h.includes('Transfer') && t.me === 'This device’s name' && t.nav.includes('Home'), `İngilizce sayfa: başlık "${t.h.trim()}", alt menü "${t.nav}"`);
   await E.click('#bnMore'); await sleep(400);
-  const mt = await E.ev(`[...document.querySelectorAll('#sheet .ml')].map(b=>b.textContent).join(' | ')`);
-  ok(/Language \/ Dil|Dil \/ Language/.test(mt) && mt.includes('Night mode'), 'İngilizce menüde dil seçeneği ve çevrilmiş öğeler var');
+  const mt = await E.ev(`[...document.querySelectorAll('#sheet .cell')].map(b=>b.textContent).join(' | ')`);
+  ok(mt.includes('Photos') && mt.includes('Preferences') && !/[çğışöüÇĞİŞÖÜ]/.test(mt.replace(/Türkçe/g, '')), `İngilizce "More" menüsü çevrilmiş: ${mt.slice(0, 90)}…`);
+  await E.click('#mlPrefs'); await sleep(400);
+  const pf = await E.ev(`document.querySelector('#sheet').textContent`);
+  ok(/Language \/ Dil|Dil \/ Language/.test(pf) && pf.includes('Night') && pf.includes('Automatic'), 'İngilizce Tercihler: dil ve görünüm seçenekleri var');
   ok(!E.errors.length, `İngilizce sayfa hatasız${E.errors.length ? ': ' + E.errors.join(' | ') : ''}`);
   await E.shot(path.join(SP, 'shots/en_aktar.png'), true);
 }

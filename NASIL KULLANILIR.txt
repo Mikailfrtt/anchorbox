@@ -1,4 +1,4 @@
-﻿ANCHORBOX v3.0 — NASIL KULLANILIR
+﻿ANCHORBOX v3.1 — NASIL KULLANILIR
 =================================
 İnternetsiz film, müzik, belge ve dosya paylaşım portalı: gemi, şantiye, kamp, okul… internetin
 olmadığı her yerde. (English: see README.md)

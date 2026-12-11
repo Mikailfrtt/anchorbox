@@ -104,7 +104,7 @@ async function renderSettings(){
         <button class="btn sm danger" data-rm="${esc(x.id)}">Kaldır</button></div>`).join('') || '<p class="hint">Henüz ek klasör yok.</p>'}
       <div class="actions" style="margin-bottom:0"><button class="btn" id="sadd">${icon('plus')} Klasör ekle</button></div></div>
     <div class="card"><h3>${icon('moon')}Görünüm</h3>
-      <div class="setrow"><div class="sl"><b>Gece modu</b><span>Kırmızı/kehribar tonlu, düşük parlaklık. Bu cihazda saklanır; gece vardiyasında gözü yormaz.</span></div>${sw('snight', themeNow() === 'night')}</div></div>
+      <p class="lead" style="margin:4px 0 12px">Bu cihazda geçerli. Otomatik, Windows'un açık/koyu ayarını izler. Gece modu, gece vardiyası için kırmızı tonlu ve düşük parlaklıktadır.</p>${themeSeg()}</div>
     <div class="card"><h3>${icon('anchor')}Bilgi</h3>
       <p class="hint" style="margin-top:6px">Portal klasörü: <code>${esc(s.base_dir)}</code></p>
       <p class="hint">ffmpeg: ${s.ffmpeg ? '✓ hazır' : '✗ bulunamadı'} · Sürüm ${esc(s.version)}</p></div>
@@ -123,7 +123,7 @@ async function renderSettings(){
   $('#sup').onchange = e => save({uploads_on: e.target.checked});
   $('#sboard').onchange = e => save({board_on: e.target.checked});
   $('#sawake').onchange = e => save({keep_awake: e.target.checked});
-  $('#snight').onchange = e => { setTheme(e.target.checked ? 'night' : 'dark'); };
+  bindThemeSeg($('#sv'));
   const sysSet = async (body, msg) => { try{ await api('/api/admin/system', {json: body}); toast(msg, 2400, 'check'); }catch(e){ toast(e.message, 3500, 'alert'); renderSettings(); } };
   const sa = $('#sauto'); if (sa) sa.onchange = e => sysSet({autostart: e.target.checked}, e.target.checked ? 'Portal Windows açılınca kendiliğinden başlayacak' : 'Windows açılınca başlatma kapatıldı');
   const sl = $('#slid'); if (sl) sl.onchange = e => sysSet({lid_stay: e.target.checked}, e.target.checked ? 'Fişe takılıyken kapak kapanınca uyumayacak' : 'Kapak kapanınca yine uyuyacak');
@@ -146,7 +146,7 @@ async function renderSettings(){
   $('#sadd').onclick = () => openBrowser(secs);
 }
 async function openBrowser(secs){
-  const setSheet = html => { if ($('#sheet').hidden) openSheet(html); else $('#sheet .sheet').innerHTML = '<div class="grab"></div>' + html; };
+  const setSheet = html => openSheet(html);
   const go = async path => {
     let d;
     try{ d = await api('/api/admin/browse?path=' + encodeURIComponent(path || '')); }catch(e){ toast(e.message); return; }

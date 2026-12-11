@@ -122,14 +122,14 @@ function closeNP(instant){
 function drawQueue(){
   const q = $('#npQ'); if (!q || q.hidden) return;
   q.innerHTML = `<div class="tracks">${AP.order.map((qi, pos) => { const t = AP.queue[qi];
-    return `<button class="trk ${pos === AP.pos ? 'on' : ''}" data-pos="${pos}" data-p="${esc(t.path)}"><span class="tn"><span class="tn-n">${pos + 1}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="tt"><b>${esc(t.title)}</b><span>${esc(t.album || '')}</span></span></button>`; }).join('')}</div>`;
+    return `<button class="trk ${pos === AP.pos ? 'on' : ''}" data-pos="${pos}" data-p="${esc(t.path)}"><span class="tn"><span class="tn-n">${pos + 1}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="tt"><b>${esc(trackName(t.title))}</b><span>${esc(t.album || '')}</span></span></button>`; }).join('')}</div>`;
   $$('.trk', q).forEach(b => b.onclick = () => { AP.pos = +b.dataset.pos; loadTrack(); });
 }
 function updateNP(first){
   const np = $('#np'); if (np.hidden) return;
   const t = curTrack(); if (!t) return;
   np.classList.toggle('paused', audio.paused);
-  $('#npTitle').textContent = t.title; $('#npAlbum').textContent = `${t.album || ''} · ${AP.pos + 1}/${AP.queue.length}`;
+  $('#npTitle').textContent = trackName(t.title); $('#npAlbum').textContent = `${t.album || ''} · ${AP.pos + 1}/${AP.queue.length}`;
   const cv = $('#npCover');
   if (cv.dataset.p !== (t.cover || '')){ cv.dataset.p = t.cover || ''; cv.innerHTML = coverHTML(t.cover, t.album || t.title); $('#npBg').style.backgroundImage = t.cover ? cssUrl(thumbURL(t.cover)) : 'none'; $('#npBg').style.backgroundColor = t.cover ? '' : `hsl(${hue(t.album || t.title)} 40% 22%)`; }
   $('#npPlay').innerHTML = icon(audio.paused ? 'play' : 'pause');
@@ -141,15 +141,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#np').
 
 // ---------- Müzik sayfaları ----------
 function trackRow(t, j, extra){
-  return `<button class="trk" data-j="${j}" data-p="${esc(t.path)}"><span class="tn"><span class="tn-n">${j + 1}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="tt"><b>${esc(t.title)}</b>${extra ? `<span>${esc(extra)}</span>` : ''}</span><span class="fsize">${fmtSize(t.size)}</span></button>`;
+  return `<button class="trk" data-j="${j}" data-p="${esc(t.path)}"><span class="tn"><span class="tn-n">${j + 1}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="tt"><b>${esc(trackName(t.title))}</b>${extra ? `<span>${esc(extra)}</span>` : ''}</span><span class="fsize">${fmtSize(t.size)}</span></button>`;
 }
 function renderMusic(){
   const L = S.lib.music;
   if (!L.length){ view.innerHTML = pageHead('music', 'Müzik') + emptyBox('music', 'Henüz müzik yok', folderHint(D('music'), D('music') + '/' + 'Albüm Adı/01 Şarkı.mp3')); return; }
-  const n = L.reduce((a, b) => a + b.tracks.length, 0);
-  view.innerHTML = pageHead('music', 'Müzik', `${L.length} albüm · ${n} şarkı`, null, `<button class="btn" id="shufAll">${icon('shuffle')} Tümünü karıştır</button>`) +
-    `<div class="albums">${L.map((a, i) => `<a class="pc" href="#/album/${i}"><div class="pc-poster sq">${posterHTML(a.cover, a.name)}<div class="pc-play"><span>${icon('play')}</span></div></div>
+  const n = L.reduce((a, b) => a + b.tracks.length, 0), msort = store.get('gp_msort', 'az');
+  const order = L.map((a, i) => ({a, i}));
+  if (msort === 'new') order.sort((x, y) => (y.a.mtime || 0) - (x.a.mtime || 0)); else order.sort((x, y) => x.a.name.localeCompare(y.a.name, 'tr'));
+  view.innerHTML = pageHead('music', 'Müzik', `${L.length} albüm · ${n} şarkı`, null, `<button class="btn sm gray" id="shufAll">${icon('shuffle')} Tümünü karıştır</button>`) +
+    `<div class="seg-c" style="margin-bottom:20px" role="radiogroup" aria-label="Sırala">${[['az', 'A–Z'], ['new', 'Yeni eklenen']].map(([k, l]) => `<button type="button" class="${msort === k ? 'on' : ''}" data-msort="${k}">${l}</button>`).join('')}</div>
+    <div class="albums">${order.map(({a, i}) => `<a class="pc" href="#/album/${i}"><div class="pc-poster sq">${posterHTML(a.cover, a.name)}<div class="pc-play"><span>${icon('play')}</span></div></div>
       <div class="pc-t">${esc(a.name)}</div><div class="pc-s">${a.tracks.length} şarkı</div></a>`).join('')}</div>`;
+  $$('[data-msort]').forEach(b => b.onclick = () => { store.set('gp_msort', b.dataset.msort); renderMusic(); });
   $('#shufAll').onclick = () => {
     const all = []; L.forEach(a => a.tracks.forEach(t => all.push(Object.assign({}, t, {album: a.name, cover: a.cover}))));
     playQueue(all, Math.floor(Math.random() * all.length), 'Tüm müzik', '', true);
@@ -159,8 +163,8 @@ function renderAlbum(i){
   const a = S.lib.music[i];
   if (!a){ view.innerHTML = emptyBox('music', 'Albüm bulunamadı', 'Silinmiş ya da taşınmış olabilir.', '<a class="btn" href="#/muzik">Müziğe dön</a>'); return; }
   setTitle(a.name);
-  view.innerHTML = `<div class="ahero"><div class="pc-poster sq">${posterHTML(a.cover, a.name, true)}</div><div style="min-width:0"><h1>${esc(a.name)}</h1><p class="sub">${a.tracks.length} şarkı</p>
-      <div class="actions" style="margin:14px 0 0"><button class="btn" id="playAll">${icon('play')} Çal</button><button class="btn ghost" id="shuffle">${icon('shuffle')} Karışık</button></div></div></div>
+  view.innerHTML = `<div class="ahero"><div class="pc-poster sq">${posterHTML(a.cover, a.name, true)}</div><div style="min-width:0;width:100%"><h1>${esc(a.name)}</h1><p class="sub">${a.tracks.length} şarkı · ${fmtSize(a.tracks.reduce((x, t) => x + (t.size || 0), 0))}</p>
+      <div class="actions"><button class="btn" id="playAll">${icon('play')} Çal</button><button class="btn ghost" id="shuffle">${icon('shuffle')} Karışık</button></div></div></div>
     <div class="tracks">${a.tracks.map((t, j) => trackRow(t, j)).join('')}</div>`;
   $$('.trk').forEach(b => b.onclick = () => playQueue(a.tracks, +b.dataset.j, a.name, a.cover));
   $('#playAll').onclick = () => playQueue(a.tracks, 0, a.name, a.cover);

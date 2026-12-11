@@ -5,7 +5,7 @@
 //
 // Derleme (siyah konsol penceresi olmadan; portal saat yanındaki çapa simgesinden yönetilir):
 //
-//	go run ./tools/rsrc -ico app.ico -ver 3.0 -out rsrc_windows_amd64.syso   (exe simgesi + sürüm bilgisi)
+//	go run ./tools/rsrc -ico app.ico -ver 3.1 -out rsrc_windows_amd64.syso   (exe simgesi + sürüm bilgisi)
 //	go build -trimpath -ldflags "-H=windowsgui" -o Anchorbox_yeni.exe .
 //	node test/calistir.mjs ../Anchorbox_yeni.exe                            (test paketi)
 package main
@@ -47,7 +47,7 @@ import (
 //go:embed web
 var webFS embed.FS
 
-const version = "3.0"
+const version = "3.1"
 
 // snapFormat: _veri\library.json kaydının biçimi. Sürümden ayrıdır: güncellemeden sonra ilk açılış, eski kayıt
 // hâlâ okunabildiği için taramayı beklemeden hızlı açılır. Library yapısı değişirse bu değeri artır.
@@ -2021,7 +2021,7 @@ func main() {
 	startLocalSend()
 
 	fmt.Println("==============================================")
-	fmt.Printf("  GEMİ PORTALI  v%s\n", version)
+	fmt.Printf("  ANCHORBOX  v%s\n", version)
 	fmt.Println("==============================================")
 	fmt.Println("  Klasör :", baseDir)
 	fmt.Println()

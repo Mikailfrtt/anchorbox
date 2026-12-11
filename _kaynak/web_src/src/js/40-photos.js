@@ -11,17 +11,32 @@ function renderPhotoAlbum(i){
   const a = S.lib.photos[i];
   if (!a){ view.innerHTML = emptyBox('camera', 'Albüm bulunamadı', 'Silinmiş ya da taşınmış olabilir.', '<a class="btn" href="#/fotograflar">Fotoğraflara dön</a>'); return; }
   setTitle(a.name);
+  const mk = p => p.mtime ? new Date(p.mtime * 1000).toLocaleDateString('tr-TR', {month: 'long', year: 'numeric'}) : '';
+  const months = new Set(a.photos.map(mk));
+  const list = months.size > 1 ? [...a.photos].sort((x, y) => (x.mtime || 0) - (y.mtime || 0)) : a.photos;
   view.innerHTML = pageHead('camera', esc(a.name), `${a.photos.length} fotoğraf`) + `<div class="pgrid" id="pgrid"></div>`;
   const pg = $('#pgrid');
-  chunked(pg, a.photos.map((p, j) => ({p, j})), ({p, j}) => `<button data-j="${j}" title="${esc(p.name)}" aria-label="${esc(p.name)}"><img class="im" loading="lazy" decoding="async" alt="" src="${thumbURL(p.path)}"></button>`, 150);
-  pg.onclick = e => { const b = e.target.closest('button[data-j]'); if (b) openLB(a.photos, +b.dataset.j, a.name); };
+  let last = null;
+  chunked(pg, list.map((p, j) => ({p, j})), ({p, j}) => {
+    const m = months.size > 1 ? mk(p) : null, head = m !== null && m !== last ? `<h3 class="pmonth">${esc(m || 'Tarihsiz')}</h3>` : '';
+    last = m;
+    return head + `<button data-j="${j}" title="${esc(p.name)}" aria-label="${esc(p.name)}"><img class="im" loading="lazy" decoding="async" alt="" src="${thumbURL(p.path)}"></button>`;
+  }, 150);
+  pg.onclick = e => { const b = e.target.closest('button[data-j]'); if (b) openLB(list, +b.dataset.j, a.name); };
 }
 
 // ---------- Görüntüleyici: yakınlaştırma, kaydırma, sürükleyip kapatma ----------
 const LB = { list: [], i: 0, name: '', sc: 1, tx: 0, ty: 0 };
 const lbEl = $('#lb'), lbImg = $('#lbImg'), lbStage = $('#lbStage');
 $('#lbClose').innerHTML = icon('x'); $('#lbDl').innerHTML = icon('download');
-$('#lbPrev').innerHTML = icon('left'); $('#lbNext').innerHTML = icon('right');
+$('#lbPrev').innerHTML = icon('left'); $('#lbNext').innerHTML = icon('right'); $('#lbPlay').innerHTML = icon('play');
+// Slayt gösterisi: 4 sn'de bir sonraki fotoğraf; elle gezinince, yakınlaşınca ya da kapanınca durur
+function lbSlide(on){
+  clearInterval(LB.show); LB.show = 0;
+  if (on){ LB.show = setInterval(() => { if (LB.sc === 1 && !stepLB(1)) lbSlide(false); }, 4000); }
+  const b = $('#lbPlay'); b.innerHTML = icon(on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Slayt gösterisini durdur' : 'Slayt gösterisi');
+}
+$('#lbPlay').onclick = () => lbSlide(!LB.show);
 const lbBox = () => ({w: lbEl.clientWidth || innerWidth, h: lbEl.clientHeight || innerHeight});
 function lbApply(anim){
   lbImg.classList.toggle('anim', !!anim);
@@ -46,11 +61,12 @@ function lbShow(){
   [LB.list[LB.i + 1], LB.list[LB.i - 1]].forEach(n => { if (n){ const im = new Image(); im.src = thumbURL(n.path, true); } });
 }
 function stepLB(d){ const n = LB.i + d; if (n >= 0 && n < LB.list.length){ LB.i = n; lbShow(); return true; } return false; }
-function closeLB(){ lbEl.hidden = true; lbImg.removeAttribute('src'); if ($('#sheet').hidden && $('#dlg').hidden && $('#np').hidden) document.body.classList.remove('noscroll'); }
-$('#lbClose').onclick = closeLB; $('#lbPrev').onclick = () => stepLB(-1); $('#lbNext').onclick = () => stepLB(1);
+function closeLB(){ lbSlide(false); lbEl.hidden = true; lbImg.removeAttribute('src'); if ($('#sheet').hidden && $('#dlg').hidden && $('#np').hidden) document.body.classList.remove('noscroll'); }
+$('#lbClose').onclick = closeLB; $('#lbPrev').onclick = () => { lbSlide(false); stepLB(-1); }; $('#lbNext').onclick = () => { lbSlide(false); stepLB(1); };
 document.addEventListener('keydown', e => {
   if (lbEl.hidden) return;
-  if (e.key === 'ArrowRight') stepLB(1); else if (e.key === 'ArrowLeft') stepLB(-1); else if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowRight'){ lbSlide(false); stepLB(1); } else if (e.key === 'ArrowLeft'){ lbSlide(false); stepLB(-1); } else if (e.key === 'Escape') closeLB();
+  else if (e.key === ' '){ e.preventDefault(); lbSlide(!LB.show); }
   else if (e.key === '+' || e.key === '=') { LB.sc = Math.min(5, LB.sc * 1.3); lbClamp(); lbApply(true); }
   else if (e.key === '-') { LB.sc = Math.max(1, LB.sc / 1.3); if (LB.sc === 1){ LB.tx = LB.ty = 0; } lbClamp(); lbApply(true); }
 });

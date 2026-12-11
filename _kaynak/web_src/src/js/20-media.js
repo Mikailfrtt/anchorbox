@@ -67,7 +67,7 @@ function featHTML(c, kicker, label){
 function greeting(){
   const h = new Date().getHours(), n = store.get('gp_name', '');
   const g = h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : 'İyi akşamlar';
-  return n ? `${g}, <em>${esc(n)}</em>` : `${g} <em>⚓</em>`;
+  return n ? `${g}, <em>${esc(n)}</em>` : g;
 }
 function connectCard(){
   const url = connectURL();
@@ -125,16 +125,21 @@ function renderHome(){
 }
 
 // ---------- Filmler / Diziler ----------
-function mediaTabs(cur){ return `<div class="stab" role="tablist"><a href="#/filmler" class="${cur === 'f' ? 'on' : ''}" role="tab">Filmler</a><a href="#/diziler" class="${cur === 'd' ? 'on' : ''}" role="tab">Diziler</a></div>`; }
+function mediaTabs(cur){ return `<div class="seg-c" role="tablist"><a href="#/filmler" class="${cur === 'f' ? 'on' : ''}" role="tab">Filmler</a><a href="#/diziler" class="${cur === 'd' ? 'on' : ''}" role="tab">Diziler</a></div>`; }
 function renderFilms(){
   const L = S.lib.films;
   if (!L.length){ view.innerHTML = pageHead('film', 'Filmler') + emptyBox('film', 'Henüz film yok', folderHint(D('films'), 'Esaretin Bedeli (1994).mp4')); return; }
-  const sort = store.get('gp_fsort', 'az');
-  const list = [...L].sort(sort === 'new' ? (a, b) => b.mtime - a.mtime : sort === 'year' ? (a, b) => (b.year || 0) - (a.year || 0) : () => 0);
+  const sort = store.get('gp_fsort', 'az'), flt = store.get('gp_ffilter', 'all');
+  const st = f => { const p = prog(f.path); return p && p.done ? 'done' : p && p.t > 15 ? 'cont' : 'new'; };
+  const list = [...L].filter(f => flt === 'all' || (flt === 'new' ? st(f) === 'new' : st(f) === 'cont'))
+    .sort(sort === 'new' ? (a, b) => b.mtime - a.mtime : sort === 'year' ? (a, b) => (b.year || 0) - (a.year || 0) : () => 0);
+  const nCont = L.filter(f => st(f) === 'cont').length, nNew = L.filter(f => st(f) === 'new').length;
   view.innerHTML = pageHead('film', 'Filmler', `${L.length} film`, null, mediaTabs('f')) +
-    `<div class="chip-row" style="margin-bottom:14px">${[['az', 'A–Z'], ['new', 'Yeni eklenen'], ['year', 'Yıl']].map(([k, l]) => `<button class="cp ${sort === k ? 'on' : ''}" data-sort="${k}">${l}</button>`).join('')}</div>
-    <div class="grid" id="fgrid"></div>`;
+    `<div class="chip-row" style="margin:-4px calc(-1 * var(--gut)) 12px" role="radiogroup" aria-label="Süz">${[['all', 'Tümü', L.length], ['new', 'İzlenmedi', nNew], ['cont', 'Devam eden', nCont]].map(([k, l, n]) => `<button type="button" class="cp ${flt === k ? 'on' : ''}" role="radio" aria-checked="${flt === k}" data-flt="${k}">${l}<span class="cnt" style="color:inherit;opacity:.7">${n}</span></button>`).join('')}</div>` +
+    `<div class="seg-c wide" style="margin-bottom:20px;max-width:420px" role="radiogroup" aria-label="Sırala">${[['az', 'A–Z'], ['new', 'Yeni eklenen'], ['year', 'Yıl']].map(([k, l]) => `<button type="button" class="${sort === k ? 'on' : ''}" data-sort="${k}">${l}</button>`).join('')}</div>
+    <div class="grid" id="fgrid"></div>${list.length ? '' : emptyBox(flt === 'cont' ? 'play' : 'check', flt === 'cont' ? 'Yarıda kalan film yok' : 'Hepsini izlemişsin', flt === 'cont' ? 'İzlemeye başlayıp bıraktığın filmler burada görünür.' : 'İzlenmemiş film kalmadı.')}`;
   chunked($('#fgrid'), list, filmCard);
+  $$('[data-flt]').forEach(b => b.onclick = () => { store.set('gp_ffilter', b.dataset.flt); renderFilms(); });
   $$('[data-sort]').forEach(b => b.onclick = () => { store.set('gp_fsort', b.dataset.sort); renderFilms(); });
 }
 function renderShows(){
@@ -162,7 +167,7 @@ function renderShow(name){
   }).join('');
   view.innerHTML = `<div class="dhero">${bg}<div class="dhero-in"><div class="pc-poster">${posterHTML(s.poster, s.name, true)}</div><div style="min-width:0">
       <h1>${esc(s.name)}</h1><p class="sub">${s.episodes.length} bölüm${seasons.size > 1 ? ` · ${seasons.size} sezon` : ''}</p>
-      <div class="actions" style="margin:14px 0 0"><a class="btn" href="#/izle/dizi/${encodeURIComponent(nextEp.path)}">${icon('play')} ${started ? 'Devam et' : 'Başla'} · ${esc(epLabel(nextEp) || epName(nextEp))}</a></div></div></div></div>
+      <div class="actions"><a class="btn" href="#/izle/dizi/${encodeURIComponent(nextEp.path)}">${icon('play')} ${started ? 'Devam et' : 'Başla'} · ${esc(epLabel(nextEp) || epName(nextEp))}</a></div></div></div></div>
     ${seasons.size > 1 ? `<div class="chip-row" style="margin-top:18px" id="seasons">${[...seasons.keys()].map(k => `<button class="cp ${k === cur ? 'on' : ''}" data-s="${k}">${k ? 'Sezon ' + k : 'Bölümler'}</button>`).join('')}</div>` : ''}
     <div class="sh"><h2>${seasons.size > 1 ? (cur ? 'Sezon ' + cur : 'Bölümler') : 'Bölümler'}</h2><span class="cnt">${(seasons.get(cur) || []).length} bölüm</span></div>
     <div class="eps" id="eps">${epHTML()}</div>`;
@@ -204,17 +209,18 @@ function renderPlayer(arg){
         <button class="tb" id="tRate" aria-label="Oynatma hızı">${icon('speed')}<span id="tRateL">${rate}×</span></button>
         ${canPip ? `<button class="tb" id="tPip" aria-label="Küçük pencere">${icon('pip')}</button>` : ''}
         ${vlcBtn.replace('class="btn vlc"', 'class="btn vlc sm"')}
+        <button class="tb" id="tDone" aria-pressed="${!!(prog(it.path) || {}).done}">${icon('check')}<span id="tDoneL">${(prog(it.path) || {}).done ? 'İzlendi' : 'İzlendi say'}</span></button>
         <a class="tb" href="${fileURL(it.path)}?dl=1">${icon('download')}<span>İndir</span></a>
         <button class="tb" data-aksend="${esc(it.path)}" data-akname="${esc(it.path.split('/').pop())}" data-aksize="${it.size || 0}" aria-label="Aktar ile başka cihaza gönder">${icon('send')}<span>Gönder</span></button>
       </div>
       <div id="vmsg" class="vmsg" hidden></div>
       <div id="resume" class="resume" hidden></div>
       <div class="wt"><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div>
-      ${(prev || next) ? `<div style="display:grid;gap:10px">${next ? `<a class="nextup" href="${href(next)}"><div><div class="k">Sıradaki bölüm</div><b>${esc([epLabel(next), epName(next)].filter(Boolean).join(' · '))}</b></div><span style="margin-left:auto;color:var(--gold2)">${icon('next')}</span></a>` : ''}${prev ? `<a class="nextup" href="${href(prev)}"><div><div class="k" style="color:var(--tx3)">Önceki bölüm</div><b>${esc([epLabel(prev), epName(prev)].filter(Boolean).join(' · '))}</b></div><span style="margin-left:auto;color:var(--tx3)">${icon('prev')}</span></a>` : ''}</div>` : ''}
+      ${(prev || next) ? `<div style="display:grid;gap:10px">${next ? `<a class="nextup" href="${href(next)}"><div><div class="k">Sıradaki bölüm</div><b>${esc([epLabel(next), epName(next)].filter(Boolean).join(' · '))}</b></div><span style="margin-left:auto;color:var(--tint)">${icon('next')}</span></a>` : ''}${prev ? `<a class="nextup" href="${href(prev)}"><div><div class="k">Önceki bölüm</div><b>${esc([epLabel(prev), epName(prev)].filter(Boolean).join(' · '))}</b></div><span style="margin-left:auto;color:var(--label-3)">${icon('prev')}</span></a>` : ''}</div>` : ''}
       ${it.subs && it.subs.length ? `<p class="hint">${icon('cc')}<span>${it.subs.length} altyazı: ${it.subs.map(s => esc(s.label)).join(', ')}. Oynatıcının menüsünden açıp kapatabilirsin.</span></p>` : ''}
       ${risky ? `<p class="hint">${icon('vlc')}<span>${it.ext.toUpperCase()} dosyalarında bazen tarayıcıda ses ya da görüntü çıkmaz. ${vlcBtn ? "Öyle olursa <b>VLC'de aç</b> düğmesini kullan." : ''}${isLocal ? ' Kalıcı çözüm: <a href="#/donustur" style="color:var(--gold2)">Dönüştür</a>.' : ''}</span></p>` : ''}
     </div>
-    ${seasonEps.length > 1 ? `<div class="wside"><div class="sh" style="margin-top:0"><h2>${it.season ? 'Sezon ' + it.season : 'Bölümler'}</h2></div><div class="eps">${seasonEps.map(e => { const p = A[e.path]; return `<a class="ep" href="${href(e)}" ${e.path === it.path ? 'style="border-color:var(--gold);background:rgba(224,180,90,.08)"' : ''}><span class="no">${esc(epLabel(e) || '•')}</span><div class="et"><b>${esc(epName(e))}</b></div><span class="st">${p && p.done ? icon('check') : ''}</span></a>`; }).join('')}</div></div>` : ''}</div>`;
+    ${seasonEps.length > 1 ? `<div class="wside"><div class="sh" style="margin-top:0"><h2>${it.season ? 'Sezon ' + it.season : 'Bölümler'}</h2></div><div class="eps">${seasonEps.map(e => { const p = A[e.path]; return `<a class="ep" href="${href(e)}" ${e.path === it.path ? 'aria-current="true"' : ''}><span class="no">${esc(epLabel(e) || '•')}</span><div class="et"><b>${esc(epName(e))}</b></div><span class="st">${p && p.done ? icon('check') : ''}</span></a>`; }).join('')}</div></div>` : ''}</div>`;
   const vid = $('#vid');
   try{ $('#audio').pause(); }catch(e){}
   vid.playbackRate = rate;
@@ -249,6 +255,12 @@ function renderPlayer(arg){
   }
   const seek = d => { if (isFinite(vid.duration)) vid.currentTime = Math.max(0, Math.min(vid.duration, vid.currentTime + d)); };
   $('#tRew').onclick = () => seek(-10); $('#tFwd').onclick = () => seek(10);
+  $('#tDone').onclick = () => {
+    const on = !(prog(it.path) || {}).done, d = vid.duration || (prog(it.path) || {}).d || 0;
+    progSet(it.path, on ? {done: true, t: d, d} : {done: false, t: 0});
+    $('#tDone').setAttribute('aria-pressed', on); $('#tDoneL').textContent = on ? 'İzlendi' : 'İzlendi say';
+    toast(on ? 'İzlendi olarak işaretlendi' : 'İzlenmedi olarak işaretlendi', 1800, 'check');
+  };
   $('#tRate').onclick = () => { const r = [1, 1.25, 1.5, 2, .75]; vid.playbackRate = r[(r.indexOf(vid.playbackRate) + 1) % r.length] || 1; };
   const pip = $('#tPip'); if (pip) pip.onclick = async () => { try{ if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await vid.requestPictureInPicture(); }catch(e){ toast('Küçük pencere açılamadı'); } };
   // klavye kısayolları (laptop): boşluk/K oynat-durdur, ←/→ ±10 sn (J/L), F tam ekran, M sessiz

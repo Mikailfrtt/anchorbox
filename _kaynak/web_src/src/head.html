@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d18">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#F2F3F6">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Anchorbox">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem('gp_theme');if(t==='night'){document.documentElement.dataset.theme='night';}}catch(e){}</script>
+<script>(function(){var p='auto';try{p=localStorage.getItem('gp_theme')||'auto';}catch(e){}var t=p;if(p!=='light'&&p!=='dark'&&p!=='night'){p='auto';t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var d=document.documentElement;d.dataset.theme=t;d.dataset.pref=p;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#F2F3F6':t==='night'?'#0E0607':'#0C1017';})();</script>
 <style>
 /*CSS*/
 </style>
@@ -29,10 +29,10 @@
       <button class="ibtn" id="backBtn" aria-label="Geri" hidden></button>
       <a class="brand" id="brand" href="#/" aria-label="Ana sayfa"></a>
       <h1 class="ttl" id="ttl"></h1>
+      <span class="sp"></span>
       <form class="search" id="searchbox" role="search" onsubmit="return false"><span id="searchIc"></span><input id="q" type="search" placeholder="Film, dizi, şarkı, belge ara…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Ara"><button type="button" class="ibtn sm" id="qClr" aria-label="Aramayı temizle" hidden></button></form>
       <button class="ibtn" id="searchBtn" aria-label="Ara"></button>
       <button class="ibtn dsk" id="qrBtn" aria-label="Telefonla bağlan"></button>
-      <button class="ibtn" id="refreshBtn" aria-label="Yenile"></button>
     </header>
     <div class="ptr" id="ptr" aria-hidden="true"></div>
     <main id="view" tabindex="-1"></main>
@@ -49,7 +49,7 @@
 <div id="np" class="np" hidden role="dialog" aria-label="Şimdi çalıyor"></div>
 <div id="lb" class="lb" hidden role="dialog" aria-label="Fotoğraf görüntüleyici">
   <div class="lb-stage" id="lbStage"><img id="lbImg" class="lb-img" alt="" draggable="false"></div>
-  <div class="lb-top"><button class="ibtn" id="lbClose" aria-label="Kapat"></button><span id="lbInfo" class="lb-info"></span><a class="ibtn" id="lbDl" aria-label="İndir" download></a></div>
+  <div class="lb-top"><button class="ibtn" id="lbClose" aria-label="Kapat"></button><span id="lbInfo" class="lb-info"></span><button class="ibtn" id="lbPlay" aria-label="Slayt gösterisi"></button><a class="ibtn" id="lbDl" aria-label="İndir" download></a></div>
   <button class="lb-nav l" id="lbPrev" aria-label="Önceki"></button><button class="lb-nav r" id="lbNext" aria-label="Sonraki"></button>
 </div>
 <div id="sheet" class="sheet-wrap" hidden></div>
